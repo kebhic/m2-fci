@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Deux cours miroirs, Python et R, à partir de zéro : huit chapitres de 1 h 30, chacun avec son Beamer, et un polycopié qui reprend tout. Le TP de 2 h ouvre le cours de Python.">
 
-<title>Langages – M2 FCI — Deep learning</title>
+<title>Langages – M2 FCI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -33,20 +34,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-984f82ec3af2e81943cc797a0f7c048c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d93287393493c45a1b902bfa209656b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f9a92ffa386a09aba9bdfc94ed31d954.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d93287393493c45a1b902bfa209656b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-a8b84b14579816dbc8c240ecf3ea1bf4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4c559ecbae24910f16cc895a5ca5ad91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-29b20f2e7f38eef4b564a5fffe4ac372.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4c559ecbae24910f16cc895a5ca5ad91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +76,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -244,12 +247,16 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo light-content">
+    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 FCI — Deep learning</span>
+    <span class="navbar-title">M2 FCI</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,10 +265,6 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
-  </li>  
   <li class="nav-item">
     <a class="nav-link" href="./programme.html"> 
 <span class="menu-text">Programme</span></a>
@@ -283,12 +286,15 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Deep learning</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./manuel/index.html"> 
-<span class="menu-text">Manuel</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./memoires.html"> 
 <span class="menu-text">Mémoires</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./manuel/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Manuel</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -299,145 +305,212 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Langages</h1>
+            <p class="subtitle lead">Étape 2 sur 5 du semestre</p>
+                  <div>
+        <div class="description">
+          Deux cours miroirs, Python et R, à partir de zéro : huit chapitres de 1 h 30, chacun avec son Beamer, et un polycopié qui reprend tout. Le TP de 2 h ouvre le cours de Python.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Sur cette page</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#python" id="toc-python" class="nav-link active" data-scroll-target="#python">Python</a></li>
   <li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r">R</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Langages</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <!-- Page écrite par outils/site.py : ne pas la modifier. -->
-<p>Deux cours miroirs, Python et R, à partir de zéro : huit chapitres de 1 h 30, chacun avec son Beamer, et un polycopié qui reprend tout. Le TP de 2 h ouvre le cours de Python.</p>
 <section id="python" class="level2">
 <h2 class="anchored" data-anchor-id="python">Python</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Python à partir de zéro : TP de 2 heures</strong><br>Installation, premiers pas, bibliothèques.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_clair.pdf">clair</a> · <a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_sombre.pdf">sombre</a> · <a href="animations/py_tp_2h/python_tp_2h.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Polycopié du cours de Python</strong><br>Les huit chapitres, les exercices et leurs corrigés.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/tp_et_polycopie/python_polycopie.pdf">polycopié</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 1 — Installer Python et choisir un IDE</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch1/python_ch1_installer_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch1/python_ch1_installer_sombre.pdf">sombre</a> · <a href="animations/py_ch1/python_ch1_installer.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 2 — Premiers pas : calculer, nommer, afficher</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch2/python_ch2_premiers_pas_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch2/python_ch2_premiers_pas_sombre.pdf">sombre</a> · <a href="animations/py_ch2/python_ch2_premiers_pas.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 3 — Listes, dictionnaires, boucles et fonctions</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch3/python_ch3_listes_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch3/python_ch3_listes_sombre.pdf">sombre</a> · <a href="animations/py_ch3/python_ch3_listes.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 4 — NumPy : vecteurs et matrices</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch4/python_ch4_numpy_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch4/python_ch4_numpy_sombre.pdf">sombre</a> · <a href="animations/py_ch4/python_ch4_numpy.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 5 — pandas : tableaux et séries temporelles</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch5/python_ch5_pandas_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch5/python_ch5_pandas_sombre.pdf">sombre</a> · <a href="animations/py_ch5/python_ch5_pandas.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 6 — matplotlib : tracer et enregistrer</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch6/python_ch6_matplotlib_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch6/python_ch6_matplotlib_sombre.pdf">sombre</a> · <a href="animations/py_ch6/python_ch6_matplotlib.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 7 — statsmodels : la régression et l’AR(1)</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch7/python_ch7_statsmodels_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch7/python_ch7_statsmodels_sombre.pdf">sombre</a> · <a href="animations/py_ch7/python_ch7_statsmodels.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 8 — Vers le deep learning : scikit-learn et PyTorch</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/python/ch8/python_ch8_deep_clair.pdf">clair</a> · <a href="pdf/01_langages/python/ch8/python_ch8_deep_sombre.pdf">sombre</a> · <a href="animations/py_ch8/python_ch8_deep.html">animé</a></td>
-</tr>
-</tbody>
-</table>
+<div class="supports">
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Python à partir de zéro : TP de 2 heures</span> <span class="support-desc">Installation, premiers pas, bibliothèques.</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/tp_et_polycopie/python_tp_2h_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_tp_2h/python_tp_2h.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Polycopié du cours de Python</span> <span class="support-desc">Les huit chapitres, les exercices et leurs corrigés.</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/tp_et_polycopie/python_polycopie.pdf" class="puce"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>polycopié</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 1 : Installer Python et choisir un IDE</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch1/python_ch1_installer_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch1/python_ch1_installer_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch1/python_ch1_installer.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 2 : Premiers pas : calculer, nommer, afficher</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch2/python_ch2_premiers_pas_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch2/python_ch2_premiers_pas_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch2/python_ch2_premiers_pas.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 3 : Listes, dictionnaires, boucles et fonctions</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch3/python_ch3_listes_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch3/python_ch3_listes_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch3/python_ch3_listes.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 4 : NumPy : vecteurs et matrices</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch4/python_ch4_numpy_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch4/python_ch4_numpy_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch4/python_ch4_numpy.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 5 : pandas : tableaux et séries temporelles</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch5/python_ch5_pandas_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch5/python_ch5_pandas_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch5/python_ch5_pandas.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 6 : matplotlib : tracer et enregistrer</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch6/python_ch6_matplotlib_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch6/python_ch6_matplotlib_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch6/python_ch6_matplotlib.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 7 : statsmodels : la régression et l’AR(1)</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch7/python_ch7_statsmodels_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch7/python_ch7_statsmodels_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch7/python_ch7_statsmodels.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 8 : Vers le deep learning : scikit-learn et PyTorch</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/python/ch8/python_ch8_deep_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/python/ch8/python_ch8_deep_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/py_ch8/python_ch8_deep.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="r" class="level2">
 <h2 class="anchored" data-anchor-id="r">R</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Polycopié du cours de R</strong><br>Les huit chapitres, les exercices et leurs corrigés.</td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/polycopie/r_polycopie.pdf">polycopié</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 1 — Installer R et choisir un IDE</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch1/r_ch1_installer_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch1/r_ch1_installer_sombre.pdf">sombre</a> · <a href="animations/r_ch1/r_ch1_installer.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 2 — Premiers pas : calculer, nommer, afficher</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch2/r_ch2_premiers_pas_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch2/r_ch2_premiers_pas_sombre.pdf">sombre</a> · <a href="animations/r_ch2/r_ch2_premiers_pas.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 3 — Vecteurs, listes, boucles et fonctions</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch3/r_ch3_vecteurs_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch3/r_ch3_vecteurs_sombre.pdf">sombre</a> · <a href="animations/r_ch3/r_ch3_vecteurs.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 4 — Le calcul matriciel : vecteurs et matrices</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch4/r_ch4_matrices_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch4/r_ch4_matrices_sombre.pdf">sombre</a> · <a href="animations/r_ch4/r_ch4_matrices.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 5 — data.frame : tableaux et séries temporelles</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch5/r_ch5_tableaux_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch5/r_ch5_tableaux_sombre.pdf">sombre</a> · <a href="animations/r_ch5/r_ch5_tableaux.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 6 — Les graphiques : tracer et enregistrer</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch6/r_ch6_graphiques_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch6/r_ch6_graphiques_sombre.pdf">sombre</a> · <a href="animations/r_ch6/r_ch6_graphiques.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Chapitre 7 — lm et arima : la régression et l’AR(1)</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch7/r_ch7_econometrie_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch7/r_ch7_econometrie_sombre.pdf">sombre</a> · <a href="animations/r_ch7/r_ch7_econometrie.html">animé</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Chapitre 8 — Vers l’apprentissage automatique et le deep learning</strong></td>
-<td style="text-align: left;"><a href="pdf/01_langages/r/ch8/r_ch8_apprentissage_clair.pdf">clair</a> · <a href="pdf/01_langages/r/ch8/r_ch8_apprentissage_sombre.pdf">sombre</a> · <a href="animations/r_ch8/r_ch8_apprentissage.html">animé</a></td>
-</tr>
-</tbody>
-</table>
+<div class="supports">
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Polycopié du cours de R</span> <span class="support-desc">Les huit chapitres, les exercices et leurs corrigés.</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/polycopie/r_polycopie.pdf" class="puce"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>polycopié</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 1 : Installer R et choisir un IDE</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch1/r_ch1_installer_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch1/r_ch1_installer_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch1/r_ch1_installer.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 2 : Premiers pas : calculer, nommer, afficher</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch2/r_ch2_premiers_pas_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch2/r_ch2_premiers_pas_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch2/r_ch2_premiers_pas.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 3 : Vecteurs, listes, boucles et fonctions</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch3/r_ch3_vecteurs_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch3/r_ch3_vecteurs_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch3/r_ch3_vecteurs.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 4 : Le calcul matriciel : vecteurs et matrices</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch4/r_ch4_matrices_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch4/r_ch4_matrices_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch4/r_ch4_matrices.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 5 : data.frame : tableaux et séries temporelles</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch5/r_ch5_tableaux_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch5/r_ch5_tableaux_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch5/r_ch5_tableaux.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 6 : Les graphiques : tracer et enregistrer</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch6/r_ch6_graphiques_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch6/r_ch6_graphiques_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch6/r_ch6_graphiques.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 7 : lm et arima : la régression et l’AR(1)</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch7/r_ch7_econometrie_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch7/r_ch7_econometrie_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch7/r_ch7_econometrie.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Chapitre 8 : Vers l’apprentissage automatique et le deep learning</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/01_langages/r/ch8/r_ch8_apprentissage_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/01_langages/r/ch8/r_ch8_apprentissage_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/r_ch8/r_ch8_apprentissage.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+</div>
+<nav class="suite" aria-label="Étapes du semestre"><a class="precedent" href="environnement.html"><small>Étape précédente</small><strong>Environnement</strong></a><a class="suivant" href="econometrie.html"><small>Étape suivante</small><strong>Économétrie</strong></a></nav>
 
 
 </section>
@@ -543,6 +616,11 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -860,18 +938,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche, Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Année universitaire 2026-2027</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

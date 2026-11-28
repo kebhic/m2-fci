@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME) avec son gabarit Quarto.">
 
-<title>Mémoires – M2 FCI — Deep learning</title>
+<title>Mémoires – M2 FCI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -33,20 +34,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-984f82ec3af2e81943cc797a0f7c048c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d93287393493c45a1b902bfa209656b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f9a92ffa386a09aba9bdfc94ed31d954.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d93287393493c45a1b902bfa209656b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-a8b84b14579816dbc8c240ecf3ea1bf4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4c559ecbae24910f16cc895a5ca5ad91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-29b20f2e7f38eef4b564a5fffe4ac372.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4c559ecbae24910f16cc895a5ca5ad91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +76,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -244,12 +247,16 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo light-content">
+    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 FCI — Deep learning</span>
+    <span class="navbar-title">M2 FCI</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,10 +265,6 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Accueil</span></a>
-  </li>  
   <li class="nav-item">
     <a class="nav-link" href="./programme.html"> 
 <span class="menu-text">Programme</span></a>
@@ -283,12 +286,15 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Deep learning</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./manuel/index.html"> 
-<span class="menu-text">Manuel</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link active" href="./memoires.html" aria-current="page"> 
 <span class="menu-text">Mémoires</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./manuel/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Manuel</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -299,81 +305,84 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Mémoires</h1>
+            <p class="subtitle lead">Étape 5 sur 5 du semestre</p>
+                  <div>
+        <div class="description">
+          Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME) avec son gabarit Quarto.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Sur cette page</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#les-thèmes" id="toc-les-thèmes" class="nav-link active" data-scroll-target="#les-thèmes">Les thèmes</a></li>
   <li><a href="#le-mémoire-projet-dentreprise" id="toc-le-mémoire-projet-dentreprise" class="nav-link" data-scroll-target="#le-mémoire-projet-dentreprise">Le mémoire « projet d’entreprise »</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Mémoires</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <!-- Page écrite par outils/site.py : ne pas la modifier. -->
-<p>Les thèmes de mémoire des trois Master 2 (EQS, EA, FCI), et le parcours du mémoire « projet d’entreprise » (Startup ou PME) avec son gabarit Quarto.</p>
 <section id="les-thèmes" class="level2">
 <h2 class="anchored" data-anchor-id="les-thèmes">Les thèmes</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Thèmes de mémoire</strong><br>24 thèmes adossés aux modules, les projets d’entreprise, la première liste.</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/themes/themes_memoires.pdf">polycopié</a> · <a href="pdf/04_memoires/themes/themes_memoires_beamer_clair.pdf">clair</a> · <a href="pdf/04_memoires/themes/themes_memoires_beamer_sombre.pdf">sombre</a> · <a href="animations/mem_themes/themes_memoires_beamer.html">animé</a></td>
-</tr>
-</tbody>
-</table>
+<div class="supports">
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Thèmes de mémoire</span> <span class="support-desc">24 thèmes adossés aux modules, les projets d’entreprise, la première liste.</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/04_memoires/themes/themes_memoires.pdf" class="puce"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>polycopié</a> <a href="pdf/04_memoires/themes/themes_memoires_beamer_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/04_memoires/themes/themes_memoires_beamer_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/mem_themes/themes_memoires_beamer.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="le-mémoire-projet-dentreprise" class="level2">
 <h2 class="anchored" data-anchor-id="le-mémoire-projet-dentreprise">Le mémoire « projet d’entreprise »</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Support</th>
-<th style="text-align: left;">Fichiers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Guide du mémoire et catalogue des projets FCI</strong><br>Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise.pdf">guide</a> · <a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_clair.pdf">clair</a> · <a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_sombre.pdf">sombre</a> · <a href="animations/mem_projet/guide_projet_entreprise_beamer.html">animé</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Gabarit Quarto du mémoire</strong><br>Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.</td>
-<td style="text-align: left;"><a href="pdf/04_memoires/gabarit_memoire_projet_entreprise.zip">gabarit (.zip)</a> · <a href="pdf/04_memoires/projet_entreprise/gabarit/memoire_projet_entreprise.pdf">exemple compilé</a></td>
-</tr>
-</tbody>
-</table>
+<div class="supports">
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Guide du mémoire et catalogue des projets FCI</span> <span class="support-desc">Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise.pdf" class="puce"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>guide</a> <a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_clair.pdf" class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</a> <a href="pdf/04_memoires/projet_entreprise/guide_projet_entreprise_beamer_sombre.pdf" class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</a> <a href="animations/mem_projet/guide_projet_entreprise_beamer.html" class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</a></p>
+</div>
+</div>
+<div class="support">
+<div class="support-texte">
+<p><span class="support-titre">Gabarit Quarto du mémoire</span> <span class="support-desc">Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.</span></p>
+</div>
+<div class="support-liens">
+<p><a href="pdf/04_memoires/gabarit_memoire_projet_entreprise.zip" class="puce"><i class="bi bi-file-earmark-zip" aria-hidden="true"></i>gabarit (.zip)</a> <a href="pdf/04_memoires/projet_entreprise/gabarit/memoire_projet_entreprise.pdf" class="puce"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>exemple compilé</a></p>
+</div>
+</div>
+</div>
+<nav class="suite" aria-label="Étapes du semestre"><a class="precedent" href="deep_learning.html"><small>Étape précédente</small><strong>Deep learning</strong></a></nav>
 
 
 </section>
@@ -479,6 +488,11 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -796,18 +810,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche, Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Année universitaire 2026-2027</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

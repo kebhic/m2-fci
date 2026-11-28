@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Réseau à trois couches">
+  <g stroke="#E8C55A" stroke-width="1.6" stroke-opacity="0.75" fill="none">
+    <path d="M7 12 L20 8 M7 12 L20 20 M7 12 L20 32 M7 28 L20 8 M7 28 L20 20 M7 28 L20 32 M20 8 L33 20 M20 20 L33 20 M20 32 L33 20"/>
+  </g>
+  <g fill="#0B1F4B" stroke="#E6EAF2" stroke-width="1.6">
+    <circle cx="7" cy="12" r="3.2"/><circle cx="7" cy="28" r="3.2"/>
+    <circle cx="20" cy="8" r="3.2"/><circle cx="20" cy="20" r="3.2"/><circle cx="20" cy="32" r="3.2"/>
+  </g>
+  <circle cx="33" cy="20" r="4.2" fill="#E8C55A"/>
+</svg>

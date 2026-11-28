@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Deep learning, langages et économétrie – M2 FCI — Deep learning</title>
+<title>M2 FCI — Deep learning, langages et économétrie – M2 FCI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -33,20 +33,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-984f82ec3af2e81943cc797a0f7c048c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d93287393493c45a1b902bfa209656b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f9a92ffa386a09aba9bdfc94ed31d954.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d93287393493c45a1b902bfa209656b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-a8b84b14579816dbc8c240ecf3ea1bf4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4c559ecbae24910f16cc895a5ca5ad91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-29b20f2e7f38eef4b564a5fffe4ac372.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4c559ecbae24910f16cc895a5ca5ad91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,12 +75,13 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Recherche"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -248,8 +250,12 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo light-content">
+    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">M2 FCI — Deep learning</span>
+    <span class="navbar-title">M2 FCI</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Recherche"></div>
@@ -258,10 +264,6 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Accueil</span></a>
-  </li>  
   <li class="nav-item">
     <a class="nav-link" href="./programme.html"> 
 <span class="menu-text">Programme</span></a>
@@ -283,12 +285,15 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Deep learning</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./manuel/index.html"> 
-<span class="menu-text">Manuel</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./memoires.html"> 
 <span class="menu-text">Mémoires</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./manuel/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Manuel</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -299,62 +304,157 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Deep learning, langages et économétrie</h1>
-<p class="subtitle lead">Master 2 Finance et Commerce International (FCI) — Université Abderrahmane Mira de Béjaïa</p>
-</div>
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
+
+<div class="accueil">
+<section class="accueil-hero">
+  <div class="cadre">
+    <div>
+      <h1>Deep learning appliqué à la finance et au commerce international</h1>
+      <p class="intro">Le manuel, les cours de Python et de R, les séances d'économétrie, les guides d'installation et les mémoires&nbsp;: tout le semestre, au même endroit.</p>
+      <p class="lieu">Master 2 FCI, Université Abderrahmane Mira de Béjaïa, 2026-2027</p>
+      <div class="actions">
+        <a class="bouton bouton-or" href="programme.html"><i class="bi bi-calendar3" aria-hidden="true"></i>Voir le programme</a>
+        <a class="bouton bouton-ligne" href="manuel/index.html"><i class="bi bi-book" aria-hidden="true"></i>Lire le manuel</a>
+      </div>
+    </div>
+    <div class="reseau">
+<svg viewbox="0 0 600 270" role="img" aria-labelledby="reseau-titre">
+<title id="reseau-titre">Le semestre comme un réseau de neurones&nbsp;: cinq couches, de l'environnement au mémoire</title>
+<g aria-hidden="true">
+<line class="arete" x1="60" y1="85" x2="180" y2="60"></line>
+<line class="arete" x1="60" y1="85" x2="180" y2="110"></line>
+<line class="arete" x1="60" y1="85" x2="180" y2="160"></line>
+<line class="arete" x1="60" y1="85" x2="180" y2="210"></line>
+<line class="arete" x1="60" y1="135" x2="180" y2="60"></line>
+<line class="arete" x1="60" y1="135" x2="180" y2="110"></line>
+<line class="arete" x1="60" y1="135" x2="180" y2="160"></line>
+<line class="arete" x1="60" y1="135" x2="180" y2="210"></line>
+<line class="arete" x1="60" y1="185" x2="180" y2="60"></line>
+<line class="arete" x1="60" y1="185" x2="180" y2="110"></line>
+<line class="arete" x1="60" y1="185" x2="180" y2="160"></line>
+<line class="arete" x1="60" y1="185" x2="180" y2="210"></line>
+<line class="arete" x1="180" y1="60" x2="300" y2="35"></line>
+<line class="arete" x1="180" y1="60" x2="300" y2="85"></line>
+<line class="arete" x1="180" y1="60" x2="300" y2="135"></line>
+<line class="arete" x1="180" y1="60" x2="300" y2="185"></line>
+<line class="arete" x1="180" y1="60" x2="300" y2="235"></line>
+<line class="arete" x1="180" y1="110" x2="300" y2="35"></line>
+<line class="arete" x1="180" y1="110" x2="300" y2="85"></line>
+<line class="arete" x1="180" y1="110" x2="300" y2="135"></line>
+<line class="arete" x1="180" y1="110" x2="300" y2="185"></line>
+<line class="arete" x1="180" y1="110" x2="300" y2="235"></line>
+<line class="arete" x1="180" y1="160" x2="300" y2="35"></line>
+<line class="arete" x1="180" y1="160" x2="300" y2="85"></line>
+<line class="arete" x1="180" y1="160" x2="300" y2="135"></line>
+<line class="arete" x1="180" y1="160" x2="300" y2="185"></line>
+<line class="arete" x1="180" y1="160" x2="300" y2="235"></line>
+<line class="arete" x1="180" y1="210" x2="300" y2="35"></line>
+<line class="arete" x1="180" y1="210" x2="300" y2="85"></line>
+<line class="arete" x1="180" y1="210" x2="300" y2="135"></line>
+<line class="arete" x1="180" y1="210" x2="300" y2="185"></line>
+<line class="arete" x1="180" y1="210" x2="300" y2="235"></line>
+<line class="arete" x1="300" y1="35" x2="420" y2="60"></line>
+<line class="arete" x1="300" y1="35" x2="420" y2="110"></line>
+<line class="arete" x1="300" y1="35" x2="420" y2="160"></line>
+<line class="arete" x1="300" y1="35" x2="420" y2="210"></line>
+<line class="arete" x1="300" y1="85" x2="420" y2="60"></line>
+<line class="arete" x1="300" y1="85" x2="420" y2="110"></line>
+<line class="arete" x1="300" y1="85" x2="420" y2="160"></line>
+<line class="arete" x1="300" y1="85" x2="420" y2="210"></line>
+<line class="arete" x1="300" y1="135" x2="420" y2="60"></line>
+<line class="arete" x1="300" y1="135" x2="420" y2="110"></line>
+<line class="arete" x1="300" y1="135" x2="420" y2="160"></line>
+<line class="arete" x1="300" y1="135" x2="420" y2="210"></line>
+<line class="arete" x1="300" y1="185" x2="420" y2="60"></line>
+<line class="arete" x1="300" y1="185" x2="420" y2="110"></line>
+<line class="arete" x1="300" y1="185" x2="420" y2="160"></line>
+<line class="arete" x1="300" y1="185" x2="420" y2="210"></line>
+<line class="arete" x1="300" y1="235" x2="420" y2="60"></line>
+<line class="arete" x1="300" y1="235" x2="420" y2="110"></line>
+<line class="arete" x1="300" y1="235" x2="420" y2="160"></line>
+<line class="arete" x1="300" y1="235" x2="420" y2="210"></line>
+<line class="arete" x1="420" y1="60" x2="540" y2="135"></line>
+<line class="arete" x1="420" y1="110" x2="540" y2="135"></line>
+<line class="arete" x1="420" y1="160" x2="540" y2="135"></line>
+<line class="arete" x1="420" y1="210" x2="540" y2="135"></line>
+<path class="signal" d="M60 135 L180 160 L300 85 L420 160 L540 135"></path>
+<circle class="noeud" cx="60" cy="85" r="9"></circle>
+<circle class="noeud" cx="60" cy="135" r="9"></circle>
+<circle class="noeud" cx="60" cy="185" r="9"></circle>
+<circle class="noeud" cx="180" cy="60" r="9"></circle>
+<circle class="noeud" cx="180" cy="110" r="9"></circle>
+<circle class="noeud" cx="180" cy="160" r="9"></circle>
+<circle class="noeud" cx="180" cy="210" r="9"></circle>
+<circle class="noeud" cx="300" cy="35" r="9"></circle>
+<circle class="noeud" cx="300" cy="85" r="9"></circle>
+<circle class="noeud" cx="300" cy="135" r="9"></circle>
+<circle class="noeud" cx="300" cy="185" r="9"></circle>
+<circle class="noeud" cx="300" cy="235" r="9"></circle>
+<circle class="noeud" cx="420" cy="60" r="9"></circle>
+<circle class="noeud" cx="420" cy="110" r="9"></circle>
+<circle class="noeud" cx="420" cy="160" r="9"></circle>
+<circle class="noeud" cx="420" cy="210" r="9"></circle>
+<circle class="sortie" cx="540" cy="135" r="13"></circle>
+</g></svg>
+<ol class="couches"><li><a href="environnement.html"><span class="num">1</span><span class="nom">Environnement</span></a></li><li><a href="langages.html"><span class="num">2</span><span class="nom">Langages</span></a></li><li><a href="econometrie.html"><span class="num">3</span><span class="nom">Économétrie</span></a></li><li><a href="deep_learning.html"><span class="num">4</span><span class="nom">Deep learning</span></a></li><li><a href="memoires.html"><span class="num">5</span><span class="nom">Mémoires</span></a></li></ol>
+    </div>
   </div>
-  
+</section>
 
-
-</header>
-
-
-<p>Ce site réunit tout l’enseignement du semestre : le manuel de deep learning, à lire en ligne ou en PDF ; les cours de Python et de R, avec leurs polycopiés ; les TP d’économétrie ; les guides d’installation ; les documents sur les mémoires de fin d’études.</p>
-<div class="grid">
-<section id="commencer" class="level3 g-col-12 g-col-md-6">
-<h3 class="anchored" data-anchor-id="commencer">Commencer</h3>
-<ol type="1">
-<li><strong>Préparer son ordinateur</strong> avec l’un des deux <a href="./environnement.html">guides d’installation</a>.</li>
-<li><strong>Suivre le <a href="./programme.html">programme du semestre</a></strong> : chaque séance, son support, sa durée.</li>
-<li><strong>Lire le <a href="manuel/index.html">manuel</a></strong> avant chaque séance de cours.</li>
+<div class="accueil-corps">
+<h2 id="semestre">Le semestre en cinq étapes</h2>
+<p>Comme un réseau, le semestre avance couche après couche&nbsp;: chaque étape nourrit la suivante, jusqu'au mémoire. Les mémoires se lancent en parallèle, dès les premières semaines.</p>
+<ol class="etapes">
+  <li><a class="nom" href="environnement.html">Environnement</a>
+    <p>Installer Python et R, puis écrire ses documents avec Quarto.</p>
+    <span class="compte"><i class="bi bi-tools" aria-hidden="true"></i>3 guides et une séance</span></li>
+  <li><a class="nom" href="langages.html">Langages</a>
+    <p>Python et R à partir de zéro, en huit chapitres chacun.</p>
+    <span class="compte"><i class="bi bi-code-slash" aria-hidden="true"></i>17 Beamer, 2 polycopiés</span></li>
+  <li><a class="nom" href="econometrie.html">Économétrie</a>
+    <p>Séries temporelles, régression et logit&nbsp;: le pont vers les réseaux.</p>
+    <span class="compte"><i class="bi bi-graph-up" aria-hidden="true"></i>3 séances</span></li>
+  <li><a class="nom" href="deep_learning.html">Deep learning</a>
+    <p>Le manuel en cinq chapitres, ses Beamer et ses fiches de TD.</p>
+    <span class="compte"><i class="bi bi-diagram-3" aria-hidden="true"></i>6 Beamer, 5 fiches</span></li>
+  <li><a class="nom" href="memoires.html">Mémoires</a>
+    <p>Choisir un thème de recherche, ou monter un projet d'entreprise.</p>
+    <span class="compte"><i class="bi bi-mortarboard" aria-hidden="true"></i>24 thèmes, un gabarit</span></li>
 </ol>
-</section>
-<section id="les-cinq-blocs" class="level3 g-col-12 g-col-md-6">
-<h3 class="anchored" data-anchor-id="les-cinq-blocs">Les cinq blocs</h3>
-<ul>
-<li><a href="./environnement.html">Environnement</a> : guides VS Code, Spyder et RStudio, séance Quarto</li>
-<li><a href="./langages.html">Langages</a> : Python et R, à partir de zéro</li>
-<li><a href="./econometrie.html">Économétrie</a> : séries temporelles, régression, du logit au réseau</li>
-<li><a href="./deep_learning.html">Deep learning</a> : manuel, Beamer, fiches de TD</li>
-<li><a href="./memoires.html">Mémoires</a> : thèmes et projets d’entreprise</li>
-</ul>
-</section>
+
+<div class="deux-colonnes">
+<div>
+<h2 id="commencer">Commencer</h2>
+<ol class="commencer">
+  <li><strong>Préparer son ordinateur</strong> avec l'un des <a href="environnement.html">guides d'installation</a> : Visual Studio Code ou Spyder pour Python, RStudio pour R.</li>
+  <li><strong>Suivre le <a href="programme.html">programme</a></strong> : chaque semaine, la séance, son support et ce qu'il faut préparer.</li>
+  <li><strong>Lire le <a href="manuel/index.html">manuel</a></strong> avant chaque séance de cours.</li>
+</ol>
 </div>
-<p>Chaque Beamer existe en deux thèmes : <strong>clair</strong> pour une salle éclairée, <strong>sombre</strong> pour un écran dans une salle sombre. Il existe aussi en <strong>présentation animée</strong> (lien « animé ») : elle s’ouvre dans le navigateur, sans rien installer, et avance étape par étape (flèche droite : étape suivante ; flèche gauche : étape précédente ; F : plein écran). Les versions des logiciels, les données et les notations sont les mêmes dans tous les supports.</p>
+<div>
+<h2 id="beamer">Ouvrir un Beamer</h2>
+<p>Chaque Beamer existe de trois façons. Les données, les notations et les nombres sont les mêmes partout.</p>
+<div class="trois-facons">
+  <div class="facon"><span class="puce"><i class="bi bi-sun" aria-hidden="true"></i>clair</span><p>Le PDF pour une salle éclairée, ou pour l'imprimer.</p></div>
+  <div class="facon"><span class="puce"><i class="bi bi-moon-stars" aria-hidden="true"></i>sombre</span><p>Le PDF pour un écran dans une salle sombre.</p></div>
+  <div class="facon"><span class="puce puce-anime"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>animé</span><p>La présentation animée, dans le navigateur&nbsp;: <kbd>→</kbd> étape suivante, <kbd>←</kbd> étape précédente, <kbd>F</kbd> plein écran.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
 
-</main> <!-- /main -->
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -455,6 +555,11 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -772,18 +877,19 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Hicham Kebieche, Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+</div>   
     <div class="nav-footer-center">
-<p>Hicham Kebieche — Université Abderrahmane Mira de Béjaïa, FSECSG — Année universitaire 2026-2027</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Année universitaire 2026-2027</p>
+</div>
   </div>
 </footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
