@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Annexe D — Démonstrations – Deep Learning appliqué à la Finance et au Commerce International</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./annexe_E.html" rel="next">
+<link href="./annexe_C.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8315636155880e269ff9a8c50aeb6a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/dlfci.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annexe_A.html">Annexes</a></li><li class="breadcrumb-item"><a href="./annexe_D.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Démonstrations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Deep Learning appliqué à la Finance et au Commerce International</a> 
+        <div class="sidebar-tools-main">
+    <a href="./manuel_v08.pdf" title="Télécharger PDF" class="quarto-navigation-tool px-1" aria-label="Télécharger PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comment lire ce livre</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction_generale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction générale</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Du logit au réseau de neurones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Prévoir une série : des modèles AR aux réseaux récurrents</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lire des textes : du sac de mots à l’attention</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Apprendre sur un réseau : des voisins aux réseaux de neurones sur graphes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Prévoir des intervalles, expliquer les modèles, générer des scénarios</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">R pour ce livre</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_B.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python pour ce livre</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_C.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Rappels de mathématiques et de statistique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_D.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Démonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_E.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Cours de langage : Python à partir de zéro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_F.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Cours de langage : R à partir de zéro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliographie</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-D-vraisemblance" id="toc-sec-D-vraisemblance" class="nav-link active" data-scroll-target="#sec-D-vraisemblance"><span class="header-section-number">D.1</span> Pertes et maximum de vraisemblance (résultat clé 1.1)</a></li>
+  <li><a href="#sec-D-relu" id="toc-sec-D-relu" class="nav-link" data-scroll-target="#sec-D-relu"><span class="header-section-number">D.2</span> Réseaux linéaires et réseaux ReLU (résultat clé 1.2)</a></li>
+  <li><a href="#sec-D-retro" id="toc-sec-D-retro" class="nav-link" data-scroll-target="#sec-D-retro"><span class="header-section-number">D.3</span> Rétropropagation et pas de la descente (résultat clé 1.3)</a></li>
+  <li><a href="#sec-D-seuil" id="toc-sec-D-seuil" class="nav-link" data-scroll-target="#sec-D-seuil"><span class="header-section-number">D.4</span> Seuil de décision et pénalité ridge (résultat clé 1.4)</a></li>
+  <li><a href="#sec-D-ar1" id="toc-sec-D-ar1" class="nav-link" data-scroll-target="#sec-D-ar1"><span class="header-section-number">D.5</span> Prévision d’un AR(1) (résultat clé 2.1)</a></li>
+  <li><a href="#sec-D-gradients" id="toc-sec-D-gradients" class="nav-link" data-scroll-target="#sec-D-gradients"><span class="header-section-number">D.6</span> Gradients dans un réseau récurrent (résultat clé 2.2)</a></li>
+  <li><a href="#sec-D-cellule" id="toc-sec-D-cellule" class="nav-link" data-scroll-target="#sec-D-cellule"><span class="header-section-number">D.7</span> Le chemin de la mémoire d’un LSTM (résultat clé 2.3)</a></li>
+  <li><a href="#sec-D-dm" id="toc-sec-D-dm" class="nav-link" data-scroll-target="#sec-D-dm"><span class="header-section-number">D.8</span> Le test de Diebold-Mariano (résultat clé 2.4)</a></li>
+  <li><a href="#sec-D-negation" id="toc-sec-D-negation" class="nav-link" data-scroll-target="#sec-D-negation"><span class="header-section-number">D.9</span> La négation et les modèles en comptes de mots (résultat clé 3.1)</a></li>
+  <li><a href="#sec-D-plongement" id="toc-sec-D-plongement" class="nav-link" data-scroll-target="#sec-D-plongement"><span class="header-section-number">D.10</span> Plongements et modèles linéaires (résultat clé 3.2)</a></li>
+  <li><a href="#sec-D-permutation" id="toc-sec-D-permutation" class="nav-link" data-scroll-target="#sec-D-permutation"><span class="header-section-number">D.11</span> L’attention et l’ordre des mots (résultat clé 3.3)</a></li>
+  <li><a href="#sec-D-attenuation" id="toc-sec-D-attenuation" class="nav-link" data-scroll-target="#sec-D-attenuation"><span class="header-section-number">D.12</span> Le biais d’atténuation (résultat clé 3.4)</a></li>
+  <li><a href="#sec-D-chemins" id="toc-sec-D-chemins" class="nav-link" data-scroll-target="#sec-D-chemins"><span class="header-section-number">D.13</span> Les chemins d’un réseau (résultat clé 4.1)</a></li>
+  <li><a href="#sec-D-multiplicateur" id="toc-sec-D-multiplicateur" class="nav-link" data-scroll-target="#sec-D-multiplicateur"><span class="header-section-number">D.14</span> Le multiplicateur de réseau (résultat clé 4.2)</a></li>
+  <li><a href="#sec-D-champ" id="toc-sec-D-champ" class="nav-link" data-scroll-target="#sec-D-champ"><span class="header-section-number">D.15</span> Une couche, un pas (résultat clé 4.3)</a></li>
+  <li><a href="#sec-D-cascade" id="toc-sec-D-cascade" class="nav-link" data-scroll-target="#sec-D-cascade"><span class="header-section-number">D.16</span> La cascade de défauts (résultat clé 4.4)</a></li>
+  <li><a href="#sec-D-quantile" id="toc-sec-D-quantile" class="nav-link" data-scroll-target="#sec-D-quantile"><span class="header-section-number">D.17</span> La perte quantile et le quantile (résultat clé 5.1)</a></li>
+  <li><a href="#sec-D-horizon" id="toc-sec-D-horizon" class="nav-link" data-scroll-target="#sec-D-horizon"><span class="header-section-number">D.18</span> L’erreur d’un AR(1) selon l’horizon (résultat clé 5.2)</a></li>
+  <li><a href="#sec-D-shapley" id="toc-sec-D-shapley" class="nav-link" data-scroll-target="#sec-D-shapley"><span class="header-section-number">D.19</span> Valeurs de Shapley d’un modèle linéaire (résultat clé 5.3)</a></li>
+  <li><a href="#sec-D-gan" id="toc-sec-D-gan" class="nav-link" data-scroll-target="#sec-D-gan"><span class="header-section-number">D.20</span> Le discriminateur optimal d’un GAN (résultat clé 5.4)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annexe_A.html">Annexes</a></li><li class="breadcrumb-item"><a href="./annexe_D.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Démonstrations</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-annexe-D" class="quarto-section-identifier">Annexe D — Démonstrations</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Cette annexe démontre les vingt résultats clés des chapitres, dans leur ordre : quatre par chapitre, des sections D.1 à D.20. Chaque section reprend l’énoncé exact, avec toutes ses hypothèses, puis le démontre. Les démonstrations s’appuient sur l’annexe C, sur les propriétés de l’espérance et sur quelques résultats classiques, cités quand ils sont admis. Elles ne sont pas nécessaires pour suivre les chapitres, où chaque résultat clé est vérifié sur un exemple chiffré ; elles disent <strong>pourquoi</strong> il est vrai.</p>
+<section id="sec-D-vraisemblance" class="level2" data-number="D.1">
+<h2 data-number="D.1" class="anchored" data-anchor-id="sec-D-vraisemblance"><span class="header-section-number">D.1</span> Pertes et maximum de vraisemblance (résultat clé 1.1)</h2>
+<p><strong>Énoncé exact.</strong> (a) Si les <span class="math inline">\(Y_i\mid\mathbf x_i\)</span> sont indépendantes et suivent des lois de Bernoulli de paramètres <span class="math inline">\(\hat p_i=\sigma\big(z_{\boldsymbol\theta}(\mathbf x_i)\big)\)</span>, alors <span class="math inline">\(-\frac1n\ln\mathcal L(\boldsymbol\theta)=\frac1n\sum_{i=1}^{n}\ell_{\text{BCE}}(y_i,\hat p_i)\)</span>. (b) Si <span class="math inline">\(Y\in\{0,1\}\)</span> et <span class="math inline">\(0&lt;\pi(\mathbf x)&lt;1\)</span>, la fonction à valeurs dans <span class="math inline">\(]0,1[\)</span> qui minimise <span class="math inline">\(\mathbb E\big[\ell_{\text{BCE}}(Y,f(\mathbf X))\big]\)</span> est la probabilité conditionnelle <span class="math inline">\(\pi(\mathbf x)=\Pr(Y=1\mid\mathbf X=\mathbf x)\)</span>. (c) Si <span class="math inline">\(Y_i=f_{\boldsymbol\theta}(\mathbf x_i)+\varepsilon_i\)</span> avec <span class="math inline">\(\varepsilon_i\)</span> i.i.d. <span class="math inline">\(\mathcal N(0,s^2)\)</span>, maximiser la vraisemblance en <span class="math inline">\(\boldsymbol\theta\)</span> équivaut à minimiser l’erreur quadratique moyenne.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p>La probabilité d’observer <span class="math inline">\(y_i\)</span> s’écrit <span class="math inline">\(\hat p_i^{\,y_i}(1-\hat p_i)^{1-y_i}\)</span> : elle vaut <span class="math inline">\(\hat p_i\)</span> si <span class="math inline">\(y_i=1\)</span> et <span class="math inline">\(1-\hat p_i\)</span> si <span class="math inline">\(y_i=0\)</span>. Par indépendance, la vraisemblance est le produit de ces probabilités et son logarithme la somme de leurs logarithmes : <span class="math inline">\(\ln\mathcal L=\sum_i[y_i\ln\hat p_i+(1-y_i)\ln(1-\hat p_i)]=-\sum_i\ell_{\text{BCE}}(y_i,\hat p_i)\)</span>. On divise par <span class="math inline">\(-n\)</span>.</p></li>
+<li><p>Il suffit de minimiser, pour chaque <span class="math inline">\(\mathbf x\)</span>, l’espérance conditionnelle de la perte ; on note <span class="math inline">\(\pi=\pi(\mathbf x)\)</span>. Pour <span class="math inline">\(q\in\,]0,1[\)</span>, cette espérance vaut <span class="math inline">\(h(q)=-\pi\ln q-(1-\pi)\ln(1-q)\)</span>, de dérivée <span class="math display">\[
+h'(q)=-\frac{\pi}{q}+\frac{1-\pi}{1-q}=\frac{q-\pi}{q(1-q)} .
+\]</span> Elle est négative pour <span class="math inline">\(q&lt;\pi\)</span> et positive pour <span class="math inline">\(q&gt;\pi\)</span> : le minimum unique est atteint en <span class="math inline">\(q=\pi\)</span>. La loi des espérances itérées étend le résultat de chaque <span class="math inline">\(\mathbf x\)</span> à l’espérance totale.</p></li>
+<li><p>La densité gaussienne de <span class="math inline">\(y_i\)</span> est <span class="math inline">\((2\pi s^2)^{-1/2}\exp\{-(y_i-f_{\boldsymbol\theta}(\mathbf x_i))^2/(2s^2)\}\)</span>. Par indépendance, <span class="math inline">\(\ln\mathcal L(\boldsymbol\theta)=-\frac n2\ln(2\pi s^2)-\frac{n}{2s^2}\,\text{MSE}(\boldsymbol\theta)\)</span>. Le premier terme ne dépend pas de <span class="math inline">\(\boldsymbol\theta\)</span> et <span class="math inline">\(\frac{n}{2s^2}&gt;0\)</span> : maximiser <span class="math inline">\(\ln\mathcal L\)</span> revient à minimiser la MSE.</p></li>
+</ol>
+</div>
+<p><strong>Remarque.</strong> Le point (b) fait de l’entropie croisée une règle de score strictement propre <span class="citation" data-cites="gneiting2007">(<a href="references.html#ref-gneiting2007" role="doc-biblioref">Gneiting &amp; Raftery, 2007</a>)</span>. Sur un échantillon fini, un réseau surajusté peut néanmoins être mal calibré : la calibration se vérifie hors échantillon (chapitre 1, section 1.4).</p>
+</section>
+<section id="sec-D-relu" class="level2" data-number="D.2">
+<h2 data-number="D.2" class="anchored" data-anchor-id="sec-D-relu"><span class="header-section-number">D.2</span> Réseaux linéaires et réseaux ReLU (résultat clé 1.2)</h2>
+<p><strong>Énoncé exact.</strong> (a) Si toutes les activations d’un MLP sont l’identité, le réseau est affine : <span class="math inline">\(f(\mathbf x)=\mathbf x\widetilde{\mathbf W}+\tilde{\mathbf b}\)</span> avec <span class="math inline">\(\widetilde{\mathbf W}=\mathbf W^{(1)}\cdots\mathbf W^{(L)}\)</span>. (b) Pour des points <span class="math inline">\(x_1&lt;\dots&lt;x_n\)</span> et des valeurs <span class="math inline">\(y_1,\dots,y_n\)</span>, de pentes <span class="math inline">\(s_k=(y_{k+1}-y_k)/(x_{k+1}-x_k)\)</span>, le réseau <span class="math inline">\(f(x)=y_1+\sum_{k=1}^{n-1}c_k\max(0,x-x_k)\)</span> avec <span class="math inline">\(c_1=s_1\)</span> et <span class="math inline">\(c_k=s_k-s_{k-1}\)</span> (<span class="math inline">\(k\ge2\)</span>) vérifie <span class="math inline">\(f(x_k)=y_k\)</span> pour tout <span class="math inline">\(k\)</span>. (c) Toute fonction continue sur <span class="math inline">\([a,b]\)</span> est limite uniforme de tels réseaux. (d) Version à plusieurs variables, admise : si <span class="math inline">\(\phi\)</span> est continue et non polynomiale, toute fonction continue sur un compact <span class="math inline">\(K\subset\mathbb R^{p}\)</span> est approchée uniformément par <span class="math inline">\(\sum_{j=1}^{N}\alpha_j\phi(\mathbf x\mathbf w_j+b_j)\)</span> <span class="citation" data-cites="cybenko1989 hornik1989">(<a href="references.html#ref-cybenko1989" role="doc-biblioref">Cybenko, 1989</a>; <a href="references.html#ref-hornik1989" role="doc-biblioref">Hornik et al., 1989</a>)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p>Par récurrence sur les couches : si <span class="math inline">\(\mathbf h^{(\ell)}=\mathbf x\mathbf A_\ell+\mathbf c_\ell\)</span>, alors <span class="math inline">\(\mathbf h^{(\ell+1)}=\mathbf h^{(\ell)}\mathbf W^{(\ell+1)}+\mathbf b^{(\ell+1)}=\mathbf x(\mathbf A_\ell\mathbf W^{(\ell+1)})+(\mathbf c_\ell\mathbf W^{(\ell+1)}+\mathbf b^{(\ell+1)})\)</span>, encore affine.</p></li>
+<li><p>Sur <span class="math inline">\([x_m,x_{m+1}]\)</span>, les neurones <span class="math inline">\(k\le m\)</span> sont actifs et les autres éteints ; <span class="math inline">\(f\)</span> y est affine, de pente <span class="math inline">\(c_1+\dots+c_m=s_1+(s_2-s_1)+\dots+(s_m-s_{m-1})=s_m\)</span> (somme télescopique). Comme <span class="math inline">\(f(x_1)=y_1\)</span>, on obtient de proche en proche <span class="math inline">\(f(x_{m+1})=f(x_m)+s_m(x_{m+1}-x_m)=y_{m+1}\)</span>.</p></li>
+<li><p>Une fonction continue sur <span class="math inline">\([a,b]\)</span> y est uniformément continue (théorème de Heine) : pour <span class="math inline">\(\varepsilon&gt;0\)</span>, il existe <span class="math inline">\(\eta&gt;0\)</span> tel que <span class="math inline">\(|g(x)-g(x')|&lt;\varepsilon\)</span> dès que <span class="math inline">\(|x-x'|&lt;\eta\)</span>. On prend des nœuds espacés de moins de <span class="math inline">\(\eta\)</span> et <span class="math inline">\(y_k=g(x_k)\)</span>. Sur chaque intervalle, le réseau de (b) est compris entre <span class="math inline">\(g(x_m)\)</span> et <span class="math inline">\(g(x_{m+1})\)</span>, qui sont tous deux à moins de <span class="math inline">\(\varepsilon\)</span> de <span class="math inline">\(g(x)\)</span> ; donc <span class="math inline">\(|f(x)-g(x)|&lt;\varepsilon\)</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-retro" class="level2" data-number="D.3">
+<h2 data-number="D.3" class="anchored" data-anchor-id="sec-D-retro"><span class="header-section-number">D.3</span> Rétropropagation et pas de la descente (résultat clé 1.3)</h2>
+<p><strong>Énoncé exact.</strong> (a) <span class="math inline">\(\sigma'(z)=\sigma(z)(1-\sigma(z))\le\frac14\)</span>, <span class="math inline">\(\operatorname{ReLU}'(z)=\mathbb 1\{z&gt;0\}\)</span> pour <span class="math inline">\(z\neq0\)</span>. (b) Avec <span class="math inline">\(\hat p=\sigma(z)\)</span> et l’entropie croisée, <span class="math inline">\(\partial\ell/\partial z=\hat p-y\)</span>. (c) Si <span class="math inline">\(\mathbf z=\mathbf h\mathbf W+\mathbf b\)</span> et <span class="math inline">\(\boldsymbol\delta=\partial\ell/\partial\mathbf z\)</span>, alors <span class="math inline">\(\partial\ell/\partial\mathbf W=\mathbf h^{\top}\boldsymbol\delta\)</span>, <span class="math inline">\(\partial\ell/\partial\mathbf b=\boldsymbol\delta\)</span> et <span class="math inline">\(\partial\ell/\partial\mathbf h=\boldsymbol\delta\mathbf W^{\top}\)</span>. (d) Par conséquent <span class="math inline">\(\boldsymbol\delta^{(\ell)}=(\boldsymbol\delta^{(\ell+1)}\mathbf W^{(\ell+1)\top})\odot\phi'(\mathbf z^{(\ell)})\)</span>. (e) Pour <span class="math inline">\(J(\theta)=\frac a2\theta^2\)</span> avec <span class="math inline">\(a&gt;0\)</span>, la descente <span class="math inline">\(\theta_{t+1}=\theta_t-\eta J'(\theta_t)\)</span> converge vers 0 pour tout départ si et seulement si <span class="math inline">\(0&lt;\eta&lt;2/a\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p><span class="math inline">\(\sigma=1/u\)</span> avec <span class="math inline">\(u=1+e^{-z}\)</span>, donc <span class="math inline">\(\sigma'=e^{-z}/u^2=\sigma(1-\sigma)\)</span> ; avec <span class="math inline">\(s=\sigma(z)\)</span>, <span class="math inline">\(s(1-s)=\frac14-(s-\frac12)^2\le\frac14\)</span>. La ReLU vaut <span class="math inline">\(z\)</span> pour <span class="math inline">\(z&gt;0\)</span> et 0 pour <span class="math inline">\(z&lt;0\)</span>.</p></li>
+<li><p><span class="math inline">\(\dfrac{\partial\ell}{\partial\hat p}=-\dfrac y{\hat p}+\dfrac{1-y}{1-\hat p}\)</span> et <span class="math inline">\(\dfrac{\mathrm d\hat p}{\mathrm dz}=\hat p(1-\hat p)\)</span> ; le produit vaut <span class="math inline">\(-y(1-\hat p)+(1-y)\hat p=\hat p-y\)</span>.</p></li>
+<li><p>En composantes, <span class="math inline">\(z_j=\sum_kh_kW_{kj}+b_j\)</span> : le poids <span class="math inline">\(W_{kr}\)</span> n’intervient que dans <span class="math inline">\(z_r\)</span>, avec <span class="math inline">\(\partial z_r/\partial W_{kr}=h_k\)</span>. La règle de la chaîne donne <span class="math inline">\(\partial\ell/\partial W_{kr}=h_k\delta_r\)</span>, élément <span class="math inline">\((k,r)\)</span> de <span class="math inline">\(\mathbf h^{\top}\boldsymbol\delta\)</span>. De même <span class="math inline">\(\partial\ell/\partial b_r=\delta_r\)</span> et <span class="math inline">\(\partial\ell/\partial h_k=\sum_j\delta_jW_{kj}\)</span>.</p></li>
+<li><p>D’après (c) appliqué à la couche <span class="math inline">\(\ell+1\)</span>, <span class="math inline">\(\partial\ell/\partial\mathbf h^{(\ell)}=\boldsymbol\delta^{(\ell+1)}\mathbf W^{(\ell+1)\top}\)</span>. Comme <span class="math inline">\(h^{(\ell)}_j=\phi(z^{(\ell)}_j)\)</span> ne dépend que de <span class="math inline">\(z^{(\ell)}_j\)</span>, la règle de la chaîne multiplie chaque composante par <span class="math inline">\(\phi'(z^{(\ell)}_j)\)</span>.</p></li>
+<li><p><span class="math inline">\(\theta_{t+1}=\theta_t-\eta a\theta_t=(1-\eta a)\theta_t\)</span>, donc <span class="math inline">\(\theta_t=(1-\eta a)^t\theta_0\)</span>, qui tend vers 0 pour tout <span class="math inline">\(\theta_0\)</span> si et seulement si <span class="math inline">\(|1-\eta a|&lt;1\)</span>, soit <span class="math inline">\(0&lt;\eta&lt;2/a\)</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-seuil" class="level2" data-number="D.4">
+<h2 data-number="D.4" class="anchored" data-anchor-id="sec-D-seuil"><span class="header-section-number">D.4</span> Seuil de décision et pénalité ridge (résultat clé 1.4)</h2>
+<p><strong>Énoncé exact.</strong> (a) Si accorder un crédit qui fera défaut coûte <span class="math inline">\(c_{FN}&gt;0\)</span>, si refuser un bon client coûte <span class="math inline">\(c_{FP}&gt;0\)</span> et si la probabilité de défaut <span class="math inline">\(\pi\)</span> est connue, la décision qui minimise le coût espéré est de refuser si et seulement si <span class="math inline">\(\pi\ge c_{FP}/(c_{FP}+c_{FN})\)</span>. (b) Pour un modèle linéaire <span class="math inline">\(\hat{\mathbf y}=\mathbf X\boldsymbol\beta\)</span> et <span class="math inline">\(J_\lambda(\boldsymbol\beta)=\frac1{2n}\lVert\mathbf y-\mathbf X\boldsymbol\beta\rVert^2+\frac\lambda2\lVert\boldsymbol\beta\rVert^2\)</span> avec <span class="math inline">\(\lambda&gt;0\)</span>, l’unique minimiseur est <span class="math inline">\(\widehat{\boldsymbol\beta}_\lambda=(\mathbf X^{\top}\mathbf X+n\lambda\mathbf I)^{-1}\mathbf X^{\top}\mathbf y\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p>Accorder coûte <span class="math inline">\(c_{FN}\)</span> avec probabilité <span class="math inline">\(\pi\)</span>, soit <span class="math inline">\(\pi c_{FN}\)</span> en espérance ; refuser coûte <span class="math inline">\(c_{FP}\)</span> avec probabilité <span class="math inline">\(1-\pi\)</span>. Refuser est préférable si <span class="math inline">\((1-\pi)c_{FP}\le\pi c_{FN}\)</span>, soit <span class="math inline">\(c_{FP}\le\pi(c_{FP}+c_{FN})\)</span> ; on divise par <span class="math inline">\(c_{FP}+c_{FN}&gt;0\)</span>.</p></li>
+<li><p>Le gradient <span class="math inline">\(-\frac1n\mathbf X^{\top}(\mathbf y-\mathbf X\boldsymbol\beta)+\lambda\boldsymbol\beta\)</span> s’annule pour <span class="math inline">\((\mathbf X^{\top}\mathbf X+n\lambda\mathbf I)\boldsymbol\beta=\mathbf X^{\top}\mathbf y\)</span>. Pour tout <span class="math inline">\(\mathbf u\neq\mathbf 0\)</span>, <span class="math inline">\(\mathbf u^{\top}(\mathbf X^{\top}\mathbf X+n\lambda\mathbf I)\mathbf u=\lVert\mathbf X\mathbf u\rVert^2+n\lambda\lVert\mathbf u\rVert^2&gt;0\)</span> : la matrice est définie positive, donc inversible, et <span class="math inline">\(J_\lambda\)</span> est strictement convexe ; le point critique est l’unique minimum.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-ar1" class="level2" data-number="D.5">
+<h2 data-number="D.5" class="anchored" data-anchor-id="sec-D-ar1"><span class="header-section-number">D.5</span> Prévision d’un AR(1) (résultat clé 2.1)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(y_t=c+\phi\,y_{t-1}+\varepsilon_t\)</span> avec <span class="math inline">\(|\phi|&lt;1\)</span>, où les chocs <span class="math inline">\(\varepsilon_t\)</span> sont indépendants, de moyenne nulle et de variance <span class="math inline">\(\sigma^2\)</span>, et où <span class="math inline">\(\varepsilon_t\)</span> est indépendant de <span class="math inline">\(y_{t-1},y_{t-2},\dots\)</span> On note <span class="math inline">\(\mu=c/(1-\phi)\)</span> et <span class="math inline">\(\mathcal F_T\)</span> l’information disponible à la date <span class="math inline">\(T\)</span>. (a) <span class="math inline">\(\mathbb E[y_{T+h}\mid\mathcal F_T]=\mu+\phi^h(y_T-\mu)\)</span>. (b) L’erreur de cette prévision a pour variance <span class="math inline">\(\sigma^2(1-\phi^{2h})/(1-\phi^2)\)</span>, qui tend vers <span class="math inline">\(\sigma^2/(1-\phi^2)\)</span>. (c) Parmi toutes les prévisions fonctions de <span class="math inline">\(\mathcal F_T\)</span>, l’espérance conditionnelle rend l’erreur quadratique moyenne minimale.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p>Comme <span class="math inline">\(c=\mu(1-\phi)\)</span>, le modèle s’écrit <span class="math inline">\(y_t-\mu=\phi\,(y_{t-1}-\mu)+\varepsilon_t\)</span>. En itérant <span class="math inline">\(h\)</span> fois : <span class="math display">\[
+y_{T+h}-\mu=\phi^h(y_T-\mu)+\sum_{k=0}^{h-1}\phi^k\,\varepsilon_{T+h-k}.
+\]</span> Les chocs futurs sont indépendants de <span class="math inline">\(\mathcal F_T\)</span> et de moyenne nulle : leur espérance conditionnelle est nulle, d’où (a).</p></li>
+<li><p>L’erreur est la somme <span class="math inline">\(\sum_{k=0}^{h-1}\phi^k\varepsilon_{T+h-k}\)</span>. Les chocs étant indépendants, sa variance vaut <span class="math inline">\(\sigma^2\sum_{k=0}^{h-1}\phi^{2k}=\sigma^2(1-\phi^{2h})/(1-\phi^2)\)</span> (somme géométrique). Comme <span class="math inline">\(|\phi|&lt;1\)</span>, <span class="math inline">\(\phi^{2h}\to0\)</span>.</p></li>
+<li><p>Pour toute prévision <span class="math inline">\(g\)</span> fonction de <span class="math inline">\(\mathcal F_T\)</span>, notons <span class="math inline">\(m=\mathbb E[y_{T+h}\mid\mathcal F_T]\)</span>. Alors <span class="math inline">\(\mathbb E[(y_{T+h}-g)^2]=\mathbb E[(y_{T+h}-m)^2]+\mathbb E[(m-g)^2]\)</span>, car le terme croisé <span class="math inline">\(2\,\mathbb E[(y_{T+h}-m)(m-g)]\)</span> est nul (on conditionne par <span class="math inline">\(\mathcal F_T\)</span>, où <span class="math inline">\(m-g\)</span> est connu). Le minimum est atteint pour <span class="math inline">\(g=m\)</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-gradients" class="level2" data-number="D.6">
+<h2 data-number="D.6" class="anchored" data-anchor-id="sec-D-gradients"><span class="header-section-number">D.6</span> Gradients dans un réseau récurrent (résultat clé 2.2)</h2>
+<p><strong>Énoncé exact.</strong> (a) Pour un réseau à un neurone, <span class="math inline">\(h_k=\tanh(w\,x_k+u\,h_{k-1}+b)\)</span>, on a <span class="math inline">\(\partial h_T/\partial h_t=\prod_{k=t+1}^{T}u\,(1-h_k^2)\)</span> et donc <span class="math inline">\(|\partial h_T/\partial h_t|\le|u|^{T-t}\)</span>. (b) Sans activation, <span class="math inline">\(\partial h_T/\partial h_t=u^{T-t}\)</span> exactement. (c) Pour <span class="math inline">\(d\)</span> neurones, <span class="math inline">\(\mathbf h_k=\tanh(\mathbf x_k\mathbf W+\mathbf h_{k-1}\mathbf U+\mathbf b)\)</span>, la norme (d’opérateur) de la matrice jacobienne <span class="math inline">\(\partial\mathbf h_T/\partial\mathbf h_t\)</span> est au plus <span class="math inline">\(\lVert\mathbf U\rVert^{T-t}\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p><span class="math inline">\(h_k\)</span> ne dépend de <span class="math inline">\(h_{k-1}\)</span> qu’à travers <span class="math inline">\(z_k=w\,x_k+u\,h_{k-1}+b\)</span> ; donc <span class="math inline">\(\partial h_k/\partial h_{k-1}=\tanh'(z_k)\,u=(1-h_k^2)\,u\)</span>. La règle de la chaîne, appliquée de <span class="math inline">\(T\)</span> à <span class="math inline">\(t+1\)</span>, multiplie ces facteurs. Comme <span class="math inline">\(0&lt;1-h_k^2\le1\)</span>, chaque facteur est au plus <span class="math inline">\(|u|\)</span> en valeur absolue.</p></li>
+<li><p>Sans activation, <span class="math inline">\(\partial h_k/\partial h_{k-1}=u\)</span> à chaque date.</p></li>
+<li><p>La jacobienne d’une date à la suivante vaut <span class="math inline">\(\mathbf U\,\operatorname{diag}(1-\mathbf h_k^2)\)</span> (convention ligne : <span class="math inline">\(\partial h_{k,j}/\partial h_{k-1,i}=U_{ij}(1-h_{k,j}^2)\)</span>). La norme d’un produit est au plus le produit des normes, et la matrice diagonale a une norme au plus 1.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-cellule" class="level2" data-number="D.7">
+<h2 data-number="D.7" class="anchored" data-anchor-id="sec-D-cellule"><span class="header-section-number">D.7</span> Le chemin de la mémoire d’un LSTM (résultat clé 2.3)</h2>
+<p><strong>Énoncé exact.</strong> Dans une cellule LSTM, <span class="math inline">\(c_k=f_k\,c_{k-1}+i_k\,g_k\)</span>. Si l’on suit le seul chemin direct <span class="math inline">\(c_{t}\to c_{t+1}\to\dots\to c_T\)</span>, en traitant les portes <span class="math inline">\(f_k\)</span>, <span class="math inline">\(i_k\)</span> et le candidat <span class="math inline">\(g_k\)</span> comme fixés, alors <span class="math inline">\(\partial c_T/\partial c_t=\prod_{k=t+1}^{T}f_k\)</span>. La dérivée totale ajoute à ce terme les chemins qui passent par <span class="math inline">\(h_{k-1}\)</span> et par les portes.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Avec les portes fixées, <span class="math inline">\(c_k\)</span> est une fonction affine de <span class="math inline">\(c_{k-1}\)</span>, de pente <span class="math inline">\(f_k\)</span> : <span class="math inline">\(\partial c_k/\partial c_{k-1}=f_k\)</span>. La règle de la chaîne, de <span class="math inline">\(T\)</span> à <span class="math inline">\(t+1\)</span>, donne le produit. Dans le calcul complet, <span class="math inline">\(f_k\)</span>, <span class="math inline">\(i_k\)</span> et <span class="math inline">\(g_k\)</span> dépendent de <span class="math inline">\(h_{k-1}=o_{k-1}\tanh(c_{k-1})\)</span> : la dérivée totale <span class="math inline">\(\mathrm dc_k/\mathrm dc_{k-1}\)</span> vaut <span class="math inline">\(f_k\)</span> plus des termes proportionnels à <span class="math inline">\(\partial h_{k-1}/\partial c_{k-1}=o_{k-1}(1-\tanh^2c_{k-1})\)</span>. Le chemin direct ne contient ni poids récurrent ni dérivée de <span class="math inline">\(\tanh\)</span> : c’est lui qui permet au gradient de traverser de nombreuses dates quand <span class="math inline">\(f_k\)</span> reste proche de 1 <span class="citation" data-cites="hochreiter1997 gers2000">(<a href="references.html#ref-gers2000" role="doc-biblioref">Gers et al., 2000</a>; <a href="references.html#ref-hochreiter1997" role="doc-biblioref">Hochreiter &amp; Schmidhuber, 1997</a>)</span>.</p>
+</div>
+</section>
+<section id="sec-D-dm" class="level2" data-number="D.8">
+<h2 data-number="D.8" class="anchored" data-anchor-id="sec-D-dm"><span class="header-section-number">D.8</span> Le test de Diebold-Mariano (résultat clé 2.4)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(d_t=e_{1,t}^2-e_{2,t}^2\)</span>, <span class="math inline">\(t=1,\dots,n\)</span>, une série stationnaire et <span class="math inline">\((h-1)\)</span>-dépendante : deux valeurs séparées de <span class="math inline">\(h\)</span> dates ou plus sont indépendantes (c’est le cas pour des prévisions optimales à horizon <span class="math inline">\(h\)</span> dont les chocs sont indépendants). On suppose des moments d’ordre 4 finis et une variance de long terme <span class="math inline">\(V=\gamma_0+2\sum_{k=1}^{h-1}\gamma_k&gt;0\)</span>. Si <span class="math inline">\(\mathbb E[d_t]=0\)</span>, alors <span class="math inline">\(\text{DM}=\bar d\big/\sqrt{\hat V/n}\)</span>, avec <span class="math inline">\(\hat V=\hat\gamma_0+2\sum_{k=1}^{h-1}\hat\gamma_k\)</span>, converge en loi vers <span class="math inline">\(\mathcal N(0,1)\)</span> quand <span class="math inline">\(n\to\infty\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La variance de la moyenne vaut <span class="math inline">\(\operatorname{Var}(\bar d)=\frac1n\sum_{|k|&lt;n}\big(1-\frac{|k|}{n}\big)\gamma_k\)</span>, qui, multipliée par <span class="math inline">\(n\)</span>, tend vers la variance de long terme <span class="math inline">\(V=\gamma_0+2\sum_{k=1}^{h-1}\gamma_k\)</span>, puisque les autres autocovariances sont nulles. Le théorème central limite pour les suites stationnaires <span class="math inline">\(m\)</span>-dépendantes (admis ; <span class="citation" data-cites="hoeffding1948">Hoeffding &amp; Robbins (<a href="references.html#ref-hoeffding1948" role="doc-biblioref">1948</a>)</span>) donne <span class="math inline">\(\sqrt n\,\bar d\to\mathcal N(0,V)\)</span>. Les autocovariances empiriques convergent vers les vraies, donc <span class="math inline">\(\hat V\to V\)</span> ; le lemme de Slutsky permet de remplacer <span class="math inline">\(V\)</span> par <span class="math inline">\(\hat V\)</span>, d’où la loi normale centrée réduite <span class="citation" data-cites="diebold1995">(<a href="references.html#ref-diebold1995" role="doc-biblioref">Diebold &amp; Mariano, 1995</a>)</span>. Pour <span class="math inline">\(h=1\)</span>, <span class="math inline">\(\hat V=\hat\gamma_0\)</span>, la variance de l’exemple 2.9.</p>
+</div>
+<p><strong>Remarque.</strong> Sur de petits échantillons, le test rejette un peu trop souvent ; <span class="citation" data-cites="harvey1997">Harvey et al. (<a href="references.html#ref-harvey1997" role="doc-biblioref">1997</a>)</span> corrigent la statistique et utilisent une loi de Student.</p>
+</section>
+<section id="sec-D-negation" class="level2" data-number="D.9">
+<h2 data-number="D.9" class="anchored" data-anchor-id="sec-D-negation"><span class="header-section-number">D.9</span> La négation et les modèles en comptes de mots (résultat clé 3.1)</h2>
+<p><strong>Énoncé exact.</strong> On note <span class="math inline">\(\mathbf c(d)\)</span> le vecteur des comptes de mots d’une dépêche <span class="math inline">\(d\)</span>, et <span class="math inline">\(z(d)=b+\mathbf c(d)\,\mathbf w\)</span> un indice linéaire, où <span class="math inline">\(\mathbf w\)</span> peut inclure une pondération par l’idf. Pour les quatre dépêches <span class="math inline">\(d_1=\)</span> « augmentent », <span class="math inline">\(d_2=\)</span> « ne reculent pas », <span class="math inline">\(d_3=\)</span> « ne augmentent pas », <span class="math inline">\(d_4=\)</span> « reculent », on a <span class="math inline">\(z(d_1)+z(d_2)=z(d_3)+z(d_4)\)</span>. Il est donc impossible d’avoir à la fois <span class="math inline">\(z(d_1)&gt;0\)</span>, <span class="math inline">\(z(d_2)&gt;0\)</span>, <span class="math inline">\(z(d_3)&lt;0\)</span> et <span class="math inline">\(z(d_4)&lt;0\)</span>. La même impossibilité vaut pour le TF-IDF normalisé quand « augmentent » et « reculent » ont le même idf.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les dépêches <span class="math inline">\(d_1\)</span> et <span class="math inline">\(d_2\)</span> réunies contiennent les mots « augmentent », « ne », « reculent », « pas », une fois chacun ; <span class="math inline">\(d_3\)</span> et <span class="math inline">\(d_4\)</span> aussi. Donc <span class="math inline">\(\mathbf c(d_1)+\mathbf c(d_2)=\mathbf c(d_3)+\mathbf c(d_4)\)</span>, et, par linéarité, <span class="math inline">\(z(d_1)+z(d_2)=2b+(\mathbf c(d_1)+\mathbf c(d_2))\mathbf w=z(d_3)+z(d_4)\)</span>. Si les quatre signes voulus étaient obtenus, le membre de gauche serait positif et celui de droite négatif.</p>
+<p>Avec le TF-IDF normalisé, une dépêche d’un seul mot a pour vecteur l’indicatrice de ce mot : <span class="math inline">\(z(d_1)=b+w_a\)</span> et <span class="math inline">\(z(d_4)=b+w_r\)</span>, où <span class="math inline">\(w_a\)</span> et <span class="math inline">\(w_r\)</span> sont les poids des deux verbes. Si les deux verbes ont le même idf, <span class="math inline">\(d_2\)</span> et <span class="math inline">\(d_3\)</span> ont la même longueur <span class="math inline">\(N\)</span> après pondération, et <span class="math inline">\(z(d_2)=b+(\nu+i\,w_r)/N\)</span>, <span class="math inline">\(z(d_3)=b+(\nu+i\,w_a)/N\)</span>, où <span class="math inline">\(i\)</span> est l’idf commun et <span class="math inline">\(\nu\)</span> la contribution de « ne » et « pas ». Les conditions <span class="math inline">\(z(d_1)&gt;0&gt;z(d_4)\)</span> donnent <span class="math inline">\(w_a&gt;-b&gt;w_r\)</span> ; les conditions <span class="math inline">\(z(d_2)&gt;0&gt;z(d_3)\)</span> donnent <span class="math inline">\(i\,w_r&gt;-bN-\nu&gt;i\,w_a\)</span>, donc <span class="math inline">\(w_r&gt;w_a\)</span>. C’est contradictoire.</p>
+</div>
+</section>
+<section id="sec-D-plongement" class="level2" data-number="D.10">
+<h2 data-number="D.10" class="anchored" data-anchor-id="sec-D-plongement"><span class="header-section-number">D.10</span> Plongements et modèles linéaires (résultat clé 3.2)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(\mathbf E\)</span> une matrice <span class="math inline">\(V\times d\)</span> et <span class="math inline">\(\mathbf u_j\)</span> la ligne <span class="math inline">\(j\)</span> de la matrice identité <span class="math inline">\(V\times V\)</span>. (a) <span class="math inline">\(\mathbf u_j\mathbf E=\mathbf E_j\)</span>. (b) Pour une dépêche de <span class="math inline">\(n\)</span> mots de numéros <span class="math inline">\(j_1,\dots,j_n\)</span>, de vecteur de fréquences <span class="math inline">\(\mathbf f\)</span> (<span class="math inline">\(f_j\)</span> = nombre d’occurrences du mot <span class="math inline">\(j\)</span> divisé par <span class="math inline">\(n\)</span>), la moyenne des plongements vaut <span class="math inline">\(\bar{\mathbf e}=\mathbf f\,\mathbf E\)</span>, et l’indice d’un neurone <span class="math inline">\(z=\bar{\mathbf e}\cdot\mathbf w+b\)</span> vaut <span class="math inline">\(\sum_jf_js_j+b\)</span>, avec <span class="math inline">\(s_j=\mathbf E_j\cdot\mathbf w\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p>Le produit <span class="math inline">\(\mathbf u_j\mathbf E\)</span> est la combinaison des lignes de <span class="math inline">\(\mathbf E\)</span> de coefficients <span class="math inline">\(\mathbf u_j\)</span> : un seul coefficient vaut 1, celui de la ligne <span class="math inline">\(j\)</span>.</p></li>
+<li><p><span class="math inline">\(\bar{\mathbf e}=\frac1n\sum_k\mathbf E_{j_k}=\frac1n\sum_k\mathbf u_{j_k}\mathbf E=\big(\frac1n\sum_k\mathbf u_{j_k}\big)\mathbf E=\mathbf f\,\mathbf E\)</span>, car <span class="math inline">\(\frac1n\sum_k\mathbf u_{j_k}\)</span> compte, pour chaque mot, la part de ses occurrences. Alors <span class="math inline">\(z=\mathbf f\,\mathbf E\,\mathbf w+b=\sum_jf_j\,(\mathbf E_j\cdot\mathbf w)+b\)</span>. L’indice est linéaire en <span class="math inline">\(\mathbf f\)</span>, mais l’égalité de la section D.9 ne tient plus, car <span class="math inline">\(d_1\)</span> et <span class="math inline">\(d_4\)</span> ont un mot, <span class="math inline">\(d_2\)</span> et <span class="math inline">\(d_3\)</span> trois. L’argument du second paragraphe de D.9 s’applique en revanche, avec <span class="math inline">\(N=3\)</span> et <span class="math inline">\(i=1\)</span> : la négation reste impossible à représenter.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-permutation" class="level2" data-number="D.11">
+<h2 data-number="D.11" class="anchored" data-anchor-id="sec-D-permutation"><span class="header-section-number">D.11</span> L’attention et l’ordre des mots (résultat clé 3.3)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math display">\[
+\operatorname{Att}(\mathbf H)=\mathbf A\,\mathbf H\mathbf W_V,\qquad \mathbf A=\operatorname{softmax}\big(\mathbf H\mathbf W_Q\mathbf W_K^{\top}\mathbf H^{\top}/\sqrt d\big),
+\]</span> la softmax étant appliquée ligne par ligne, sans masque. Pour toute matrice de permutation <span class="math inline">\(\mathbf P\)</span> (<span class="math inline">\(L\times L\)</span>), <span class="math inline">\(\operatorname{Att}(\mathbf P\mathbf H)=\mathbf P\operatorname{Att}(\mathbf H)\)</span> et <span class="math inline">\(\mathbf 1^{\top}\operatorname{Att}(\mathbf P\mathbf H)=\mathbf 1^{\top}\operatorname{Att}(\mathbf H)\)</span>. Il en va de même avec la connexion résiduelle <span class="math inline">\(\mathbf H+\operatorname{Att}(\mathbf H)\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Notons <span class="math inline">\(\mathbf S=\mathbf H\mathbf W_Q\mathbf W_K^{\top}\mathbf H^{\top}/\sqrt d\)</span>. Pour <span class="math inline">\(\mathbf P\mathbf H\)</span>, la matrice des scores devient <span class="math inline">\(\mathbf P\mathbf S\mathbf P^{\top}\)</span> : ses lignes sont celles de <span class="math inline">\(\mathbf S\)</span> permutées, et, dans chaque ligne, les éléments sont permutés de la même façon. La softmax d’une ligne ne dépend pas de l’ordre de ses éléments (elle divise chaque exponentielle par leur somme) : <span class="math inline">\(\operatorname{softmax}(\mathbf P\mathbf S\mathbf P^{\top})=\mathbf P\mathbf A\mathbf P^{\top}\)</span>. Comme <span class="math inline">\(\mathbf P^{\top}\mathbf P=\mathbf I\)</span>, <span class="math inline">\(\operatorname{Att}(\mathbf P\mathbf H)=\mathbf P\mathbf A\mathbf P^{\top}\mathbf P\mathbf H\mathbf W_V=\mathbf P\,\mathbf A\mathbf H\mathbf W_V=\mathbf P\operatorname{Att}(\mathbf H)\)</span>. Enfin <span class="math inline">\(\mathbf 1^{\top}\mathbf P=\mathbf 1^{\top}\)</span> : la somme, donc la moyenne, des lignes ne change pas. Le terme résiduel <span class="math inline">\(\mathbf P\mathbf H\)</span> se permute de la même façon. Avec des biais, <span class="math inline">\(\mathbf H\mathbf W_Q\)</span> devient <span class="math inline">\(\mathbf H\mathbf W_Q+\mathbf 1\mathbf b_Q^{\top}\)</span> (de même pour les clés et les valeurs), et le calcul reste vrai, car <span class="math inline">\(\mathbf P\mathbf 1=\mathbf 1\)</span>. Ajouter des plongements de position, attachés aux places et non aux mots, rompt cette égalité.</p>
+</div>
+</section>
+<section id="sec-D-attenuation" class="level2" data-number="D.12">
+<h2 data-number="D.12" class="anchored" data-anchor-id="sec-D-attenuation"><span class="header-section-number">D.12</span> Le biais d’atténuation (résultat clé 3.4)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(r_t=\alpha+\beta\,m_t+u_t\)</span> et <span class="math inline">\(x_t=m_t+e_t\)</span>, pour <span class="math inline">\(t=1,\dots,T\)</span>, avec des triplets <span class="math inline">\((m_t,u_t,e_t)\)</span> indépendants et de même loi, de variances finies, <span class="math inline">\(\operatorname{Var}(m)&gt;0\)</span>, et <span class="math inline">\(e\)</span> indépendante de <span class="math inline">\(m\)</span> et de <span class="math inline">\(u\)</span>, <span class="math inline">\(u\)</span> non corrélée à <span class="math inline">\(m\)</span>, <span class="math inline">\(\mathbb E[e]=0\)</span>. Alors la pente des MCO de <span class="math inline">\(r\)</span> sur <span class="math inline">\(x\)</span> converge en probabilité vers <span class="math inline">\(\beta\,\operatorname{Var}(m)/(\operatorname{Var}(m)+\operatorname{Var}(e))\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La pente des MCO est <span class="math inline">\(\widehat{\operatorname{Cov}}(x,r)/\widehat{\operatorname{Var}}(x)\)</span>. Par la loi des grands nombres, les moments empiriques convergent vers <span class="math inline">\(\operatorname{Cov}(x,r)\)</span> et <span class="math inline">\(\operatorname{Var}(x)\)</span>, et le quotient converge (théorème de l’application continue, <span class="math inline">\(\operatorname{Var}(x)&gt;0\)</span>). Or <span class="math inline">\(\operatorname{Cov}(x,r)=\operatorname{Cov}(m+e,\ \beta m+u)=\beta\operatorname{Var}(m)\)</span>, les autres covariances étant nulles, et <span class="math inline">\(\operatorname{Var}(x)=\operatorname{Var}(m)+\operatorname{Var}(e)\)</span>.</p>
+</div>
+</section>
+<section id="sec-D-chemins" class="level2" data-number="D.13">
+<h2 data-number="D.13" class="anchored" data-anchor-id="sec-D-chemins"><span class="header-section-number">D.13</span> Les chemins d’un réseau (résultat clé 4.1)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(\mathbf A\)</span> une matrice <span class="math inline">\(n\times n\)</span> à coefficients positifs ou nuls. Pour tout <span class="math inline">\(k\ge1\)</span> et tous <span class="math inline">\(i,j\)</span>, <span class="math display">\[
+(\mathbf A^k)_{ij}=\sum_{l_1,\dots,l_{k-1}}A_{i\,l_1}A_{l_1l_2}\cdots A_{l_{k-1}\,j},
+\]</span> la somme portant sur toutes les suites de nœuds intermédiaires. Si <span class="math inline">\(\mathbf A\)</span> ne contient que des 0 et des 1, chaque produit vaut 1 si <span class="math inline">\(i\to l_1\to\dots\to l_{k-1}\to j\)</span> est un chemin du graphe, et 0 sinon : <span class="math inline">\((\mathbf A^k)_{ij}\)</span> est le nombre de ces chemins.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Par récurrence sur <span class="math inline">\(k\)</span>. Pour <span class="math inline">\(k=1\)</span>, la somme se réduit à <span class="math inline">\(A_{ij}\)</span>. Si la formule vaut pour <span class="math inline">\(k\)</span>, alors <span class="math inline">\((\mathbf A^{k+1})_{ij}=\sum_l(\mathbf A^k)_{il}A_{lj}\)</span> ; on remplace <span class="math inline">\((\mathbf A^k)_{il}\)</span> par sa somme, et <span class="math inline">\(l\)</span> devient le <span class="math inline">\(k\)</span>-ième nœud intermédiaire <span class="math inline">\(l_k\)</span>. Pour des 0 et des 1, un produit vaut 1 si et seulement si chacun de ses liens existe. Tout chemin de longueur <span class="math inline">\(k+1\)</span> de <span class="math inline">\(i\)</span> à <span class="math inline">\(j\)</span> s’écrit de façon unique comme un chemin de longueur <span class="math inline">\(k\)</span> de <span class="math inline">\(i\)</span> à son avant-dernier nœud <span class="math inline">\(l\)</span>, suivi du lien <span class="math inline">\(l\to j\)</span> : les deux comptes coïncident.</p>
+</div>
+</section>
+<section id="sec-D-multiplicateur" class="level2" data-number="D.14">
+<h2 data-number="D.14" class="anchored" data-anchor-id="sec-D-multiplicateur"><span class="header-section-number">D.14</span> Le multiplicateur de réseau (résultat clé 4.2)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(\mathbf W\)</span> une matrice <span class="math inline">\(n\times n\)</span> à coefficients positifs ou nuls, dont chaque ligne somme à 1 ou à 0, et <span class="math inline">\(|\beta|&lt;1\)</span>. Alors <span class="math inline">\(\mathbf I-\beta\mathbf W\)</span> est inversible, <span class="math inline">\((\mathbf I-\beta\mathbf W)^{-1}=\sum_{k\ge0}\beta^k\mathbf W^k\)</span>, et pour tout <span class="math inline">\(\mathbf s\)</span>, l’équation <span class="math inline">\(\mathbf x=\mathbf s+\beta\mathbf W\mathbf x\)</span> a pour unique solution <span class="math inline">\(\mathbf x=\sum_{k\ge0}\beta^k\mathbf W^k\mathbf s\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On note <span class="math inline">\(\lVert\mathbf M\rVert_\infty=\max_i\sum_j|M_{ij}|\)</span>, la norme matricielle associée au maximum des valeurs absolues ; elle vérifie <span class="math inline">\(\lVert\mathbf M\mathbf N\rVert_\infty\le\lVert\mathbf M\rVert_\infty\lVert\mathbf N\rVert_\infty\)</span>. Ici <span class="math inline">\(\lVert\beta\mathbf W\rVert_\infty\le|\beta|&lt;1\)</span>, donc <span class="math inline">\(\lVert(\beta\mathbf W)^k\rVert_\infty\le|\beta|^k\)</span> : la série <span class="math inline">\(\mathbf S=\sum_k(\beta\mathbf W)^k\)</span> converge, terme à terme, comme une série géométrique. Par télescopage, <span class="math inline">\((\mathbf I-\beta\mathbf W)\sum_{k=0}^{K}(\beta\mathbf W)^k=\mathbf I-(\beta\mathbf W)^{K+1}\)</span>, qui tend vers <span class="math inline">\(\mathbf I\)</span> ; donc <span class="math inline">\((\mathbf I-\beta\mathbf W)\mathbf S=\mathbf I\)</span>, et de même <span class="math inline">\(\mathbf S(\mathbf I-\beta\mathbf W)=\mathbf I\)</span>. L’équation s’écrit <span class="math inline">\((\mathbf I-\beta\mathbf W)\mathbf x=\mathbf s\)</span> ; on la multiplie par <span class="math inline">\(\mathbf S\)</span>.</p>
+</div>
+<p><strong>Remarque.</strong> C’est l’argument qui donne l’inverse de Leontief <span class="math inline">\((\mathbf I-\mathbf A)^{-1}=\sum_k\mathbf A^k\)</span> en analyse entrée-sortie, quand les colonnes de la matrice des coefficients techniques somment à moins de 1.</p>
+</section>
+<section id="sec-D-champ" class="level2" data-number="D.15">
+<h2 data-number="D.15" class="anchored" data-anchor-id="sec-D-champ"><span class="header-section-number">D.15</span> Une couche, un pas (résultat clé 4.3)</h2>
+<p><strong>Énoncé exact.</strong> On dit que <span class="math inline">\(i\)</span> écoute <span class="math inline">\(j\)</span> si <span class="math inline">\(M_{ij}\neq0\)</span>, et l’on note <span class="math inline">\(\delta(j,i)\)</span> le plus petit nombre de pas <span class="math inline">\(j=l_0,l_1,\dots,l_m=i\)</span> tels que chaque <span class="math inline">\(l_{r}\)</span> écoute <span class="math inline">\(l_{r-1}\)</span> (<span class="math inline">\(\delta(i,i)=0\)</span>, et <span class="math inline">\(\delta=\infty\)</span> s’il n’y a pas de tel chemin). Pour des couches de la forme de la définition 4.5, avec une activation qui agit nœud par nœud, <span class="math inline">\(\mathbf h_i^{(K)}\)</span> ne dépend que des variables <span class="math inline">\(\mathbf x_l\)</span> telles que <span class="math inline">\(\delta(l,i)\le K\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Par récurrence sur <span class="math inline">\(K\)</span>. Pour <span class="math inline">\(K=0\)</span>, <span class="math inline">\(\mathbf h_i^{(0)}=\mathbf x_i\)</span>. Supposons l’énoncé vrai pour <span class="math inline">\(K\)</span>. La couche <span class="math inline">\(K+1\)</span> calcule <span class="math inline">\(\mathbf h_i^{(K+1)}\)</span> à partir de <span class="math inline">\(\mathbf h_i^{(K)}\)</span> et des <span class="math inline">\(\mathbf h_j^{(K)}\)</span> tels que <span class="math inline">\(M_{ij}\neq0\)</span>, soit <span class="math inline">\(\delta(j,i)\le1\)</span>. Par hypothèse, <span class="math inline">\(\mathbf h_j^{(K)}\)</span> ne dépend que de variables <span class="math inline">\(\mathbf x_l\)</span> avec <span class="math inline">\(\delta(l,j)\le K\)</span> ; en ajoutant le pas <span class="math inline">\(j\to i\)</span>, <span class="math inline">\(\delta(l,i)\le K+1\)</span>. Il en va de même pour <span class="math inline">\(\mathbf h_i^{(K)}\)</span>. Pour une combinaison sans neurone, les coefficients de <span class="math inline">\(\hat{\mathbf A}\)</span> sont strictement positifs exactement là où ceux de <span class="math inline">\(\mathbf A+\mathbf I\)</span> valent 1, et nuls ailleurs : aucun terme ne peut s’annuler, et <span class="math inline">\((\hat{\mathbf A}^K)_{ij}\)</span> est nul si et seulement si <span class="math inline">\(((\mathbf A+\mathbf I)^K)_{ij}\)</span> l’est. Le résultat clé 4.1, appliqué à <span class="math inline">\(\mathbf A+\mathbf I\)</span>, montre que ce dernier compte les chemins de longueur <span class="math inline">\(K\)</span> qui peuvent rester sur place : il est nul dès que la distance entre <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> dépasse <span class="math inline">\(K\)</span>.</p>
+</div>
+</section>
+<section id="sec-D-cascade" class="level2" data-number="D.16">
+<h2 data-number="D.16" class="anchored" data-anchor-id="sec-D-cascade"><span class="header-section-number">D.16</span> La cascade de défauts (résultat clé 4.4)</h2>
+<p><strong>Énoncé exact.</strong> Soit une matrice de prêts <span class="math inline">\(\mathbf L\)</span> à coefficients positifs ou nuls, <span class="math inline">\(0\le R\le1\)</span>, des fonds propres <span class="math inline">\(\mathbf C\)</span> et un ensemble initial <span class="math inline">\(D_0\)</span>, avec la règle de la définition 4.7. (a) <span class="math inline">\(D_t\subseteq D_{t+1}\)</span> pour tout <span class="math inline">\(t\)</span>, et il existe <span class="math inline">\(t\le n-|D_0|\)</span> tel que <span class="math inline">\(D_{t+1}=D_t\)</span> ; la cascade s’arrête alors. (b) Si <span class="math inline">\(C_i'\ge C_i\)</span> pour tout <span class="math inline">\(i\)</span>, les cascades <span class="math inline">\(D_t'\)</span> (fonds propres <span class="math inline">\(\mathbf C'\)</span>) et <span class="math inline">\(D_t\)</span> (fonds propres <span class="math inline">\(\mathbf C\)</span>), parties du même <span class="math inline">\(D_0\)</span>, vérifient <span class="math inline">\(D_t'\subseteq D_t\)</span> pour tout <span class="math inline">\(t\)</span>, et donc pour leurs ensembles finals.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p><span class="math inline">\(D_{t+1}\)</span> est la réunion de <span class="math inline">\(D_t\)</span> et d’un autre ensemble, donc le contient. Si <span class="math inline">\(D_{t+1}=D_t\)</span>, les pertes du tour suivant sont les mêmes, aucun nouveau défaut n’apparaît, et la suite reste constante. Sinon <span class="math inline">\(|D_{t+1}|\ge|D_t|+1\)</span>. Comme <span class="math inline">\(|D_t|\le n\)</span>, il ne peut y avoir plus de <span class="math inline">\(n-|D_0|\)</span> augmentations strictes.</p></li>
+<li><p>Par récurrence sur <span class="math inline">\(t\)</span> : <span class="math inline">\(D_0'=D_0\)</span>. Si <span class="math inline">\(D_t'\subseteq D_t\)</span>, la perte de <span class="math inline">\(i\)</span> au tour <span class="math inline">\(t\)</span> vérifie <span class="math inline">\(\ell_i'^{(t)}=(1-R)\sum_{j\in D_t'}L_{ij}\le(1-R)\sum_{j\in D_t}L_{ij}=\ell_i^{(t)}\)</span>, car les termes ajoutés sont positifs ou nuls. Si <span class="math inline">\(i\)</span> entre dans <span class="math inline">\(D_{t+1}'\)</span> sans être dans <span class="math inline">\(D_t'\)</span>, alors <span class="math inline">\(\ell_i^{(t)}\ge\ell_i'^{(t)}&gt;C_i'\ge C_i\)</span>, donc <span class="math inline">\(i\in D_{t+1}\)</span>. Ainsi <span class="math inline">\(D_{t+1}'\subseteq D_{t+1}\)</span>. Les deux suites sont constantes au-delà d’un même rang, d’où l’inclusion des ensembles finals.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-quantile" class="level2" data-number="D.17">
+<h2 data-number="D.17" class="anchored" data-anchor-id="sec-D-quantile"><span class="header-section-number">D.17</span> La perte quantile et le quantile (résultat clé 5.1)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(Y\)</span> une variable de fonction de répartition <span class="math inline">\(F\)</span>, avec <span class="math inline">\(\mathbb E|Y|&lt;\infty\)</span>, et <span class="math inline">\(\tau\in(0,1)\)</span>. La fonction <span class="math inline">\(R(q)=\mathbb E[\rho_\tau(Y-q)]\)</span> est convexe ; si <span class="math inline">\(F\)</span> est continue, elle est dérivable, de dérivée <span class="math inline">\(R'(q)=F(q)-\tau\)</span>. Si de plus <span class="math inline">\(F\)</span> est strictement croissante au voisinage de <span class="math inline">\(F^{-1}(\tau)\)</span>, <span class="math inline">\(R\)</span> atteint son unique minimum en <span class="math inline">\(q^*=F^{-1}(\tau)\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Pour chaque <span class="math inline">\(y\)</span>, <span class="math inline">\(q\mapsto\rho_\tau(y-q)\)</span> est convexe (maximum de deux fonctions affines) ; une espérance de fonctions convexes est convexe. Écrivons <span class="math inline">\(\rho_\tau(y-q)=\tau(y-q)\)</span> si <span class="math inline">\(y&gt;q\)</span> et <span class="math inline">\((1-\tau)(q-y)\)</span> si <span class="math inline">\(y\le q\)</span>. La dérivée par rapport à <span class="math inline">\(q\)</span> vaut <span class="math inline">\(-\tau\)</span> si <span class="math inline">\(y&gt;q\)</span> et <span class="math inline">\(1-\tau\)</span> si <span class="math inline">\(y&lt;q\)</span> ; elle est bornée par 1, ce qui permet de dériver sous l’espérance (convergence dominée), le point <span class="math inline">\(y=q\)</span> étant de probabilité nulle quand <span class="math inline">\(F\)</span> est continue. D’où <span class="math inline">\(R'(q)=-\tau\,P(Y&gt;q)+(1-\tau)\,P(Y&lt;q)=-\tau(1-F(q))+(1-\tau)F(q)=F(q)-\tau\)</span>. Cette dérivée est négative pour <span class="math inline">\(q&lt;F^{-1}(\tau)\)</span>, positive au-delà, et s’annule en <span class="math inline">\(F^{-1}(\tau)\)</span> : c’est l’unique minimum. Pour un échantillon, <span class="math inline">\(F\)</span> est la fonction de répartition empirique, en escalier ; le même raisonnement, sur les pentes à gauche et à droite, montre que le minimum est atteint au quantile empirique.</p>
+</div>
+</section>
+<section id="sec-D-horizon" class="level2" data-number="D.18">
+<h2 data-number="D.18" class="anchored" data-anchor-id="sec-D-horizon"><span class="header-section-number">D.18</span> L’erreur d’un AR(1) selon l’horizon (résultat clé 5.2)</h2>
+<p><strong>Énoncé exact.</strong> Soit <span class="math inline">\(y_{t+1}=\phi\,y_t+\varepsilon_{t+1}\)</span> avec <span class="math inline">\(|\phi|&lt;1\)</span> et des chocs <span class="math inline">\(\varepsilon_t\)</span> indépendants, de moyenne nulle et de variance <span class="math inline">\(\sigma^2\)</span>, les chocs <span class="math inline">\(\varepsilon_{t+k}\)</span>, <span class="math inline">\(k\ge1\)</span>, étant indépendants du passé <span class="math inline">\((y_s)_{s\le t}\)</span>. L’erreur de la prévision <span class="math inline">\(\hat y_{t+h}=\phi^hy_t\)</span> a pour variance <span class="math inline">\(\sigma^2(1-\phi^{2h})/(1-\phi^2)\)</span>, qui croît avec <span class="math inline">\(h\)</span> et tend vers <span class="math inline">\(\sigma^2/(1-\phi^2)\)</span>, la variance stationnaire de <span class="math inline">\(y\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>En itérant, <span class="math inline">\(y_{t+h}=\phi^hy_t+\sum_{k=0}^{h-1}\phi^k\varepsilon_{t+h-k}\)</span>. L’erreur <span class="math inline">\(y_{t+h}-\phi^hy_t=\sum_{k=0}^{h-1}\phi^k\varepsilon_{t+h-k}\)</span> est une somme de chocs indépendants : sa variance vaut <span class="math inline">\(\sigma^2\sum_{k=0}^{h-1}\phi^{2k}=\sigma^2(1-\phi^{2h})/(1-\phi^2)\)</span> (série géométrique de raison <span class="math inline">\(\phi^2&lt;1\)</span>). Chaque nouvel horizon ajoute le terme positif <span class="math inline">\(\sigma^2\phi^{2h}\)</span> : la variance croît. Comme <span class="math inline">\(\phi^{2h}\to0\)</span>, elle tend vers <span class="math inline">\(\sigma^2/(1-\phi^2)\)</span>. Enfin, <span class="math inline">\(\phi^hy_t\)</span> est la meilleure prévision quadratique sachant tout le passé, car l’erreur est indépendante de <span class="math inline">\((y_s)_{s\le t}\)</span> et de moyenne nulle.</p>
+</div>
+</section>
+<section id="sec-D-shapley" class="level2" data-number="D.19">
+<h2 data-number="D.19" class="anchored" data-anchor-id="sec-D-shapley"><span class="header-section-number">D.19</span> Valeurs de Shapley d’un modèle linéaire (résultat clé 5.3)</h2>
+<p><strong>Énoncé exact.</strong> Avec la fonction <span class="math inline">\(v(S)\)</span> et les poids de la définition 5.6, (a) pour tout modèle <span class="math inline">\(f\)</span>, <span class="math inline">\(\sum_{j=1}^p\phi_j=v(\{1,\dots,p\})-v(\varnothing)=f(\mathbf x)-f(\bar{\mathbf x})\)</span> ; (b) si <span class="math inline">\(f(\mathbf x)=b+\sum_k\beta_kx_k\)</span>, alors <span class="math inline">\(\phi_j=\beta_j(x_j-\bar x_j)\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span></p>
+<ol type="a">
+<li><p>Pour un ordre donné des <span class="math inline">\(p\)</span> variables, les contributions successives se télescopent : leur somme vaut <span class="math inline">\(v(\{1,\dots,p\})-v(\varnothing)\)</span>. La valeur de Shapley de chaque variable est la moyenne de sa contribution sur les <span class="math inline">\(p!\)</span> ordres ; en sommant sur les variables puis en moyennant sur les ordres, on obtient la même quantité, <span class="math inline">\(f(\mathbf x)-f(\bar{\mathbf x})\)</span>.</p></li>
+<li><p>Pour un modèle linéaire, <span class="math inline">\(v(S)=b+\sum_{k\in S}\beta_kx_k+\sum_{k\notin S}\beta_k\bar x_k\)</span>. Pour tout <span class="math inline">\(S\)</span> ne contenant pas <span class="math inline">\(j\)</span>, <span class="math inline">\(v(S\cup\{j\})-v(S)=\beta_jx_j-\beta_j\bar x_j\)</span>, quel que soit <span class="math inline">\(S\)</span>. La valeur de Shapley est une moyenne pondérée de ces contributions, avec des poids de somme 1 : elle vaut <span class="math inline">\(\beta_j(x_j-\bar x_j)\)</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="sec-D-gan" class="level2" data-number="D.20">
+<h2 data-number="D.20" class="anchored" data-anchor-id="sec-D-gan"><span class="header-section-number">D.20</span> Le discriminateur optimal d’un GAN (résultat clé 5.4)</h2>
+<p><strong>Énoncé exact.</strong> Soient <span class="math inline">\(p\)</span> et <span class="math inline">\(q\)</span> deux lois discrètes sur un même ensemble (le cas des densités est identique, avec des intégrales). Pour <span class="math inline">\(D(x)\in[0,1]\)</span>, avec la convention <span class="math inline">\(0\ln0=0\)</span>, on pose <span class="math inline">\(V(D)=\sum_xp(x)\ln D(x)+\sum_xq(x)\ln(1-D(x))\)</span>. Alors <span class="math inline">\(V\)</span> est maximal pour <span class="math inline">\(D^*(x)=p(x)/(p(x)+q(x))\)</span> en tout <span class="math inline">\(x\)</span> où <span class="math inline">\(p(x)+q(x)&gt;0\)</span>, et <span class="math inline">\(V(D^*)=-\ln4+2\operatorname{JS}(p,q)\)</span>. Comme <span class="math inline">\(\operatorname{JS}(p,q)\ge0\)</span>, avec égalité si et seulement si <span class="math inline">\(p=q\)</span>, le minimum de <span class="math inline">\(V(D^*)\)</span> sur les lois <span class="math inline">\(q\)</span> vaut <span class="math inline">\(-\ln4\)</span> et n’est atteint qu’en <span class="math inline">\(q=p\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(V\)</span> se maximise point par point : pour chaque <span class="math inline">\(x\)</span>, la fonction <span class="math inline">\(d\mapsto a\ln d+b\ln(1-d)\)</span>, avec <span class="math inline">\(a=p(x)\)</span> et <span class="math inline">\(b=q(x)\)</span> non tous deux nuls, a pour dérivée <span class="math inline">\(a/d-b/(1-d)\)</span>, qui s’annule en <span class="math inline">\(d=a/(a+b)\)</span> quand <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> sont positifs ; elle est concave, donc c’est un maximum. Si <span class="math inline">\(b=0\)</span>, la fonction <span class="math inline">\(a\ln d\)</span> croît et le maximum est <span class="math inline">\(d=1\)</span> ; si <span class="math inline">\(a=0\)</span>, c’est <span class="math inline">\(d=0\)</span> : la formule <span class="math inline">\(a/(a+b)\)</span> reste valable. En reportant, avec <span class="math inline">\(m=(p+q)/2\)</span> : <span class="math display">\[
+\begin{aligned}
+V(D^*)&amp;=\sum_xp\ln\frac{p}{2m}+\sum_xq\ln\frac{q}{2m}=-2\ln2+\sum_xp\ln\frac pm+\sum_xq\ln\frac qm\\
+&amp;=-\ln4+2\operatorname{JS}(p,q).
+\end{aligned}
+\]</span> La divergence de Kullback-Leibler <span class="math inline">\(\sum_xp\ln(p/m)\)</span> est positive ou nulle, et nulle seulement si <span class="math inline">\(p=m\)</span> (inégalité de Gibbs) ; il en va de même pour <span class="math inline">\(q\)</span>. Donc <span class="math inline">\(\operatorname{JS}(p,q)\ge0\)</span>, avec égalité si et seulement si <span class="math inline">\(p=m=q\)</span>.</p>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-cybenko1989" class="csl-entry" role="listitem">
+Cybenko, G. (1989). Approximation by superpositions of a sigmoidal function. <em>Mathematics of Control, Signals, and Systems</em>, <em>2</em>(4), 303‑314. <a href="https://doi.org/10.1007/BF02551274">https://doi.org/10.1007/BF02551274</a>
+</div>
+<div id="ref-diebold1995" class="csl-entry" role="listitem">
+Diebold, F. X., &amp; Mariano, R. S. (1995). Comparing predictive accuracy. <em>Journal of Business &amp; Economic Statistics</em>, <em>13</em>(3), 253‑263. <a href="https://doi.org/10.1080/07350015.1995.10524599">https://doi.org/10.1080/07350015.1995.10524599</a>
+</div>
+<div id="ref-gers2000" class="csl-entry" role="listitem">
+Gers, F. A., Schmidhuber, J., &amp; Cummins, F. (2000). Learning to forget: continual prediction with <span>LSTM</span>. <em>Neural Computation</em>, <em>12</em>(10), 2451‑2471. <a href="https://doi.org/10.1162/089976600300015015">https://doi.org/10.1162/089976600300015015</a>
+</div>
+<div id="ref-gneiting2007" class="csl-entry" role="listitem">
+Gneiting, T., &amp; Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. <em>Journal of the American Statistical Association</em>, <em>102</em>(477), 359‑378. <a href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>
+</div>
+<div id="ref-harvey1997" class="csl-entry" role="listitem">
+Harvey, D., Leybourne, S., &amp; Newbold, P. (1997). Testing the equality of prediction mean squared errors. <em>International Journal of Forecasting</em>, <em>13</em>(2), 281‑291. <a href="https://doi.org/10.1016/S0169-2070(96)00719-4">https://doi.org/10.1016/S0169-2070(96)00719-4</a>
+</div>
+<div id="ref-hochreiter1997" class="csl-entry" role="listitem">
+Hochreiter, S., &amp; Schmidhuber, J. (1997). Long short-term memory. <em>Neural Computation</em>, <em>9</em>(8), 1735‑1780. <a href="https://doi.org/10.1162/neco.1997.9.8.1735">https://doi.org/10.1162/neco.1997.9.8.1735</a>
+</div>
+<div id="ref-hoeffding1948" class="csl-entry" role="listitem">
+Hoeffding, W., &amp; Robbins, H. (1948). The Central Limit Theorem for Dependent Random Variables. <em>Duke Mathematical Journal</em>, <em>15</em>(3), 773‑780. <a href="https://doi.org/10.1215/S0012-7094-48-01568-3">https://doi.org/10.1215/S0012-7094-48-01568-3</a>
+</div>
+<div id="ref-hornik1989" class="csl-entry" role="listitem">
+Hornik, K., Stinchcombe, M., &amp; White, H. (1989). Multilayer feedforward networks are universal approximators. <em>Neural Networks</em>, <em>2</em>(5), 359‑366. <a href="https://doi.org/10.1016/0893-6080(89)90020-8">https://doi.org/10.1016/0893-6080(89)90020-8</a>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./annexe_C.html" class="pagination-link" aria-label="Rappels de mathématiques et de statistique">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Rappels de mathématiques et de statistique</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./annexe_E.html" class="pagination-link" aria-label="Cours de langage : Python à partir de zéro">
+        <span class="nav-page-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Cours de langage : Python à partir de zéro</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

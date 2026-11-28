@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Annexe A — R pour ce livre – Deep Learning appliqué à la Finance et au Commerce International</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./annexe_B.html" rel="next">
+<link href="./chapitre_5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8315636155880e269ff9a8c50aeb6a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/dlfci.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annexe_A.html">Annexes</a></li><li class="breadcrumb-item"><a href="./annexe_A.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">R pour ce livre</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Deep Learning appliqué à la Finance et au Commerce International</a> 
+        <div class="sidebar-tools-main">
+    <a href="./manuel_v08.pdf" title="Télécharger PDF" class="quarto-navigation-tool px-1" aria-label="Télécharger PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comment lire ce livre</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction_generale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction générale</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Du logit au réseau de neurones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Prévoir une série : des modèles AR aux réseaux récurrents</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lire des textes : du sac de mots à l’attention</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Apprendre sur un réseau : des voisins aux réseaux de neurones sur graphes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Prévoir des intervalles, expliquer les modèles, générer des scénarios</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_A.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">R pour ce livre</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_B.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python pour ce livre</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_C.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Rappels de mathématiques et de statistique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_D.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Démonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_E.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Cours de langage : Python à partir de zéro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_F.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Cours de langage : R à partir de zéro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliographie</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-A-installer" id="toc-sec-A-installer" class="nav-link active" data-scroll-target="#sec-A-installer"><span class="header-section-number">A.1</span> Installer R, RStudio et les paquets</a></li>
+  <li><a href="#sec-A-donnees" id="toc-sec-A-donnees" class="nav-link" data-scroll-target="#sec-A-donnees"><span class="header-section-number">A.2</span> Données et vecteurs</a></li>
+  <li><a href="#sec-A-fonctions" id="toc-sec-A-fonctions" class="nav-link" data-scroll-target="#sec-A-fonctions"><span class="header-section-number">A.3</span> Fonctions et module commun</a></li>
+  <li><a href="#sec-A-classiques" id="toc-sec-A-classiques" class="nav-link" data-scroll-target="#sec-A-classiques"><span class="header-section-number">A.4</span> Les modèles classiques</a></li>
+  <li><a href="#sec-A-tenseurs" id="toc-sec-A-tenseurs" class="nav-link" data-scroll-target="#sec-A-tenseurs"><span class="header-section-number">A.5</span> Tenseurs et gradients avec torch</a></li>
+  <li><a href="#sec-A-neurone" id="toc-sec-A-neurone" class="nav-link" data-scroll-target="#sec-A-neurone"><span class="header-section-number">A.6</span> Un neurone est un logit</a></li>
+  <li><a href="#sec-A-erreurs" id="toc-sec-A-erreurs" class="nav-link" data-scroll-target="#sec-A-erreurs"><span class="header-section-number">A.7</span> Erreurs fréquentes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annexe_A.html">Annexes</a></li><li class="breadcrumb-item"><a href="./annexe_A.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">R pour ce livre</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-annexe-A" class="quarto-section-identifier">Annexe A — R pour ce livre</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Cette annexe donne ce qu’il faut de R pour lire et lancer les codes du livre, et rien de plus. Elle suppose que vous savez ouvrir RStudio et taper une commande dans la console. Ses exemples utilisent les données de l’atelier 1 : 10 000 demandes de crédit synthétiques. L’annexe B fait le même parcours en Python.</p>
+<section id="sec-A-installer" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-A-installer"><span class="header-section-number">A.1</span> Installer R, RStudio et les paquets</h2>
+<ol type="1">
+<li><p><strong>R et RStudio.</strong> Installez R 4.6 depuis le site du CRAN (<code>cran.r-project.org</code>), puis RStudio Desktop. RStudio contient Quarto, qui compile le livre. Le chapitre 1 du cours « R à partir de zéro » (annexe F) montre ces deux installations pas à pas.</p></li>
+<li><p><strong>Les paquets.</strong> Dans la console de RStudio, la liste commune à tous les supports du cours :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"forecast"</span>, <span class="st">"tseries"</span>, <span class="st">"urca"</span>, <span class="st">"lmtest"</span>, <span class="st">"sandwich"</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"quantreg"</span>, <span class="st">"ggplot2"</span>, <span class="st">"rmarkdown"</span>, <span class="st">"reticulate"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"torch"</span>, <span class="st">"luz"</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>torch<span class="sc">::</span><span class="fu">install_torch</span>()   <span class="co"># libtorch, une seule fois</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>rmarkdown</code> permet à Quarto d’exécuter les blocs R, <code>torch</code> donne les réseaux de neurones, <code>luz</code> les entraîne en quelques lignes, <code>quantreg</code> estime les régressions quantiles du chapitre 5, <code>ggplot2</code> dessine les figures et <code>reticulate</code> exécute les blocs Python du livre. <code>forecast</code>, <code>tseries</code>, <code>urca</code>, <code>lmtest</code> et <code>sandwich</code> servent aux cours de langage et au bloc d’économétrie ; l’annexe C utilise <code>urca</code>.</p></li>
+<li><p><strong>Le test.</strong> Depuis le dossier <code>manuel/</code>, lancez <code>source("scripts/test_torch_luz.R")</code>. Le script vérifie en cinq tests que <code>torch</code> et <code>luz</code> fonctionnent, et écrit un rapport. Le livre a été vérifié avec R 4.6, <code>torch</code> 0.17 et <code>luz</code> 0.5, sous Windows 10.</p></li>
+<li><p><strong>Pour compiler le livre en PDF.</strong> Installez TinyTeX avec <code>install.packages("tinytex")</code> puis <code>tinytex::install_tinytex()</code>, et les polices du livre avec <code>tinytex::tlmgr_install(c("tex-gyre", "tex-gyre-math"))</code>. Ensuite, dans le terminal de RStudio, depuis <code>manuel/</code> : <code>quarto render --to pdf</code>.</p></li>
+</ol>
+<p>Un réseau de ce livre s’entraîne en quelques secondes ou quelques minutes sur le processeur d’un ordinateur portable : aucune carte graphique n’est nécessaire.</p>
+<p>Les diaporamas du dossier <code>beamer/</code> se compilent de la même façon, un par un : <code>quarto render beamer_chapitre_1.qmd</code>. Leur code R n’utilise que R de base, et leurs figures sont tracées par R à la compilation. Ils lisent les résultats dans <code>manuel/resultats/</code> : le dossier <code>manuel/</code> doit donc rester à côté du dossier <code>beamer/</code>.</p>
+</section>
+<section id="sec-A-donnees" class="level2 page-columns page-full" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-A-donnees"><span class="header-section-number">A.2</span> Données et vecteurs</h2>
+<p><code>read.csv()</code> lit un fichier de données dans un <strong>data frame</strong> : un tableau dont chaque colonne est un vecteur. On sélectionne des lignes avec une condition entre crochets, et l’on calcule par groupe avec <code>tapply()</code>.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code A.1<span class="sous-titre"> — lire et découper les données de l’atelier 1</span></div>
+<div class="code-grille pile">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;d <- read.csv(&quot;data/credit_synthetique.csv&quot;)&quot;,&quot;dim(d)                                  # lignes, colonnes&quot;,&quot;table(d$echantillon)                    # taille des trois échantillons&quot;,&quot;round(tapply(d$defaut, d$echantillon, mean), 4)&quot;,&quot;a <- d[d$echantillon == &quot;apprentissage&quot;, ]&quot;,&quot;a$age[1:3]                              # R compte à partir de 1&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/credit_synthetique.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(d)                                  <span class="co"># lignes, colonnes</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(d<span class="sc">$</span>echantillon)                    <span class="co"># taille des trois échantillons</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(d<span class="sc">$</span>defaut, d<span class="sc">$</span>echantillon, mean), <span class="dv">4</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> d[d<span class="sc">$</span>echantillon <span class="sc">==</span> <span class="st">"apprentissage"</span>, ]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>a<span class="sc">$</span>age[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]                              <span class="co"># R compte à partir de 1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10000    10
+
+apprentissage          test    validation 
+         6000          2000          2000 
+apprentissage          test    validation 
+         0.19          0.19          0.19 
+[1] 29 22 49</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Les trois échantillons ont le même taux de défaut, 19 %. Retenez trois règles de R :</p>
+<ul>
+<li><strong>on compte à partir de 1</strong> : <code>a$age[1]</code> est le premier âge (Python compte à partir de 0) ;</li>
+<li><strong>les opérations sont vectorielles</strong> : <code>a$age / 10</code> divise tous les âges, sans boucle ;</li>
+<li><strong>une condition sélectionne</strong> : <code>d[d$defaut == 1, ]</code> garde les lignes des ménages en défaut, et toutes les colonnes.</li>
+</ul>
+</section>
+<section id="sec-A-fonctions" class="level2 page-columns page-full" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="sec-A-fonctions"><span class="header-section-number">A.3</span> Fonctions et module commun</h2>
+<p>Une fonction s’écrit <code>nom &lt;- function(arguments) { corps }</code> et renvoie sa dernière valeur. Les fonctions qui servent dans plusieurs ateliers sont rangées dans le <strong>module commun</strong> <code>scripts/outils_dlfci.R</code>, que l’on charge avec <code>source()</code>. Le module Python <code>outils_dlfci.py</code> contient les mêmes fonctions, sous les mêmes noms.</p>
+<div class="calcul c-cdef">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fonction</th>
+<th style="text-align: left;">Rôle</th>
+<th style="text-align: center;">Chapitres</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>standardiser()</code></td>
+<td style="text-align: left;">centre et réduit avec la moyenne et l’écart-type de l’apprentissage</td>
+<td style="text-align: center;">tous</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>log_loss()</code>, <code>auc()</code></td>
+<td style="text-align: left;">log-loss et AUC d’une probabilité</td>
+<td style="text-align: center;">1, 3, 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mesures_proba()</code></td>
+<td style="text-align: left;">log-loss, Brier, AUC et coût des décisions</td>
+<td style="text-align: center;">1, 3, 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mesures_prevision()</code></td>
+<td style="text-align: left;">RMSE, MAE et MASE d’une prévision</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>perte_quantile()</code></td>
+<td style="text-align: left;">perte quantile moyenne</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>test_dm()</code></td>
+<td style="text-align: left;">test de Diebold-Mariano</td>
+<td style="text-align: center;">2, 5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bootstrap_apparie()</code>, <code>ic95()</code></td>
+<td style="text-align: left;">tirages bootstrap, intervalle à 95 %</td>
+<td style="text-align: center;">tous</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>entrainer()</code>, <code>predire()</code></td>
+<td style="text-align: left;">entraînement avec arrêt anticipé, prévision</td>
+<td style="text-align: center;">1 à 5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code A.2<span class="sous-titre"> — une fonction, puis le module commun</span></div>
+<div class="code-grille pile">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;sigmoide <- function(z) 1 / (1 + exp(-z))&quot;,&quot;sigmoide(c(-2, 0, 0.9))                 # vectorielle : trois valeurs d'un coup&quot;,&quot;source(&quot;scripts/outils_dlfci.R&quot;)&quot;,&quot;y <- c(1, 0, 1, 0); p <- c(0.8, 0.3, 0.4, 0.6)&quot;,&quot;c(log_loss = log_loss(y, p), auc = auc(y, p))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sigmoide <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>z))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sigmoide</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="fl">0.9</span>))                 <span class="co"># vectorielle : trois valeurs d'un coup</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/outils_dlfci.R"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>); p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="fl">0.6</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">log_loss =</span> <span class="fu">log_loss</span>(y, p), <span class="at">auc =</span> <span class="fu">auc</span>(y, p))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1192029 0.5000000 0.7109495
+log_loss      auc 
+  0.6031   0.7500 </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>L’AUC vaut 0.75 : sur les quatre paires (défaut, non-défaut), trois sont bien ordonnées ; seule la paire (0.4, 0.6) est inversée.</p>
+</section>
+<section id="sec-A-classiques" class="level2 page-columns page-full" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="sec-A-classiques"><span class="header-section-number">A.4</span> Les modèles classiques</h2>
+<p>Les références des ateliers s’estiment avec les fonctions de R de base ou d’un paquet : <code>lm()</code> pour une régression linéaire (chapitres 2 et 3), <code>glm(..., family = binomial)</code> pour un logit (chapitres 1 et 4 ; les logits pénalisés du chapitre 3 et de l’étude de cas 4.23 sont estimés avec <code>optim()</code>), <code>rq()</code> du paquet <code>quantreg</code> pour une régression quantile (chapitre 5). Le code A.3 estime le logit linéaire de l’atelier 1 sur les variables centrées réduites, puis le juge sur l’échantillon de test.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code A.3<span class="sous-titre"> — le logit de l’atelier 1</span></div>
+<div class="code-grille pile">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;v <- c(&quot;age&quot;, &quot;log_revenu&quot;, &quot;emploi_informel&quot;, &quot;anciennete&quot;,&quot;,&quot;       &quot;ratio_dette_revenu&quot;, &quot;taux_utilisation&quot;, &quot;retards_12m&quot;)&quot;,&quot;te <- d[d$echantillon == &quot;test&quot;, ]&quot;,&quot;Xa <- standardiser(a[v], a[v]); Xt <- standardiser(te[v], a[v])&quot;,&quot;ya <- a$defaut; yt <- te$defaut&quot;,&quot;logit <- glm(ya ~ Xa, family = binomial)&quot;,&quot;round(unname(coef(logit)), 4)           # constante, puis les 7 coefficients&quot;,&quot;p_logit <- plogis(cbind(1, Xt) %*% coef(logit))&quot;,&quot;round(c(log_loss = log_loss(yt, p_logit), auc = auc(yt, p_logit)), 4)&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"log_revenu"</span>, <span class="st">"emploi_informel"</span>, <span class="st">"anciennete"</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>       <span class="st">"ratio_dette_revenu"</span>, <span class="st">"taux_utilisation"</span>, <span class="st">"retards_12m"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>te <span class="ot">&lt;-</span> d[d<span class="sc">$</span>echantillon <span class="sc">==</span> <span class="st">"test"</span>, ]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>Xa <span class="ot">&lt;-</span> <span class="fu">standardiser</span>(a[v], a[v]); Xt <span class="ot">&lt;-</span> <span class="fu">standardiser</span>(te[v], a[v])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ya <span class="ot">&lt;-</span> a<span class="sc">$</span>defaut; yt <span class="ot">&lt;-</span> te<span class="sc">$</span>defaut</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(ya <span class="sc">~</span> Xa, <span class="at">family =</span> binomial)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">unname</span>(<span class="fu">coef</span>(logit)), <span class="dv">4</span>)           <span class="co"># constante, puis les 7 coefficients</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>p_logit <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">cbind</span>(<span class="dv">1</span>, Xt) <span class="sc">%*%</span> <span class="fu">coef</span>(logit))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">log_loss =</span> <span class="fu">log_loss</span>(yt, p_logit), <span class="at">auc =</span> <span class="fu">auc</span>(yt, p_logit)), <span class="dv">4</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.7940  0.4076 -0.2461  0.7059 -0.3242  0.4399  0.2799  0.3650
+log_loss      auc 
+  0.3958   0.7857 </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Le test est centré et réduit avec la moyenne et l’écart-type de l’<strong>apprentissage</strong> : le modèle ne doit rien savoir du test. <code>plogis()</code> est la sigmoïde de R. La log-loss de test, 0.3958, est celle du logit linéaire de l’atelier 1.</p>
+</section>
+<section id="sec-A-tenseurs" class="level2 page-columns page-full" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="sec-A-tenseurs"><span class="header-section-number">A.5</span> Tenseurs et gradients avec torch</h2>
+<p>Un <strong>tenseur</strong> est un tableau de nombres que <code>torch</code> sait dériver. On le crée avec <code>torch_tensor()</code> ; ses méthodes s’appellent avec <code>$</code>. Si un tenseur est créé avec <code>requires_grad = TRUE</code>, <code>torch</code> garde la trace des calculs qui l’utilisent, et <code>$backward()</code> calcule la dérivée du résultat par rapport à lui : c’est la rétropropagation du chapitre 1.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code A.4<span class="sous-titre"> — un tenseur et sa dérivée</span></div>
+<div class="code-grille pile">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;library(torch)&quot;,&quot;x <- torch_tensor(c(1, 2, 3))&quot;,&quot;x$dtype                                 # réels en simple précision&quot;,&quot;as.numeric(x[1])                        # torch compte aussi à partir de 1 en R&quot;,&quot;z <- torch_tensor(0.5, requires_grad = TRUE)&quot;,&quot;s <- torch_sigmoid(z)&quot;,&quot;s$backward()                            # dérivée de s par rapport à z&quot;,&quot;round(c(as.numeric(s), as.numeric(z$grad)), 6)&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(torch)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">torch_tensor</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>x<span class="sc">$</span>dtype                                 <span class="co"># réels en simple précision</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(x[<span class="dv">1</span>])                        <span class="co"># torch compte aussi à partir de 1 en R</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">torch_tensor</span>(<span class="fl">0.5</span>, <span class="at">requires_grad =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">torch_sigmoid</span>(z)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">backward</span>()                            <span class="co"># dérivée de s par rapport à z</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">as.numeric</span>(s), <span class="fu">as.numeric</span>(z<span class="sc">$</span>grad)), <span class="dv">6</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>La dérivée vaut <span class="math inline">\(\sigma(0.5)\big(1-\sigma(0.5)\big)=0.622459\times0.377541=0.235004\)</span> (annexe C, <a href="annexe_C.html#sec-C-derivees" class="quarto-xref"><span>Section C.2</span></a>). Deux détails de types reviennent souvent : un vecteur R de réels devient un tenseur de réels <strong>simple précision</strong> (<code>torch_float()</code>), et un vecteur d’entiers un tenseur d’<strong>entiers</strong> (<code>torch_long()</code>), que les pertes refusent comme cible.</p>
+</section>
+<section id="sec-A-neurone" class="level2 page-columns page-full" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sec-A-neurone"><span class="header-section-number">A.6</span> Un neurone est un logit</h2>
+<p>Un neurone à sigmoïde, entraîné avec l’entropie croisée, est un logit (chapitre 1). Le code A.5 le vérifie : il entraîne une couche <code>nn_linear(7, 1)</code> sur l’apprentissage, par 500 pas de l’optimiseur Adam sur tout l’échantillon, puis compare ses poids et sa log-loss de test à ceux du code A.3.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code A.5<span class="sous-titre"> — entraîner un neurone avec torch</span></div>
+<div class="code-grille pile">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;torch_manual_seed(2026)                 # tirage des poids initiaux&quot;,&quot;neurone <- nn_linear(7, 1)&quot;,&quot;X <- torch_tensor(Xa); y <- torch_tensor(as.numeric(ya))&quot;,&quot;opt <- optim_adam(neurone$parameters, lr = 0.1)&quot;,&quot;perte <- nn_bce_with_logits_loss()      # sigmoïde et entropie croisée&quot;,&quot;for (pas in 1:500) {&quot;,&quot;  opt$zero_grad()&quot;,&quot;  l <- perte(neurone(X)$squeeze(2), y)&quot;,&quot;  l$backward()&quot;,&quot;  opt$step()&quot;,&quot;}&quot;,&quot;w <- c(as.numeric(neurone$bias$detach()), as.numeric(neurone$weight$detach()))&quot;,&quot;round(w, 4)&quot;,&quot;p_neur <- with_no_grad(as.numeric(torch_sigmoid(neurone(torch_tensor(Xt)))))&quot;,&quot;round(log_loss(yt, p_neur), 4)&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">torch_manual_seed</span>(<span class="dv">2026</span>)                 <span class="co"># tirage des poids initiaux</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>neurone <span class="ot">&lt;-</span> <span class="fu">nn_linear</span>(<span class="dv">7</span>, <span class="dv">1</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">torch_tensor</span>(Xa); y <span class="ot">&lt;-</span> <span class="fu">torch_tensor</span>(<span class="fu">as.numeric</span>(ya))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>opt <span class="ot">&lt;-</span> <span class="fu">optim_adam</span>(neurone<span class="sc">$</span>parameters, <span class="at">lr =</span> <span class="fl">0.1</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>perte <span class="ot">&lt;-</span> <span class="fu">nn_bce_with_logits_loss</span>()      <span class="co"># sigmoïde et entropie croisée</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (pas <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">500</span>) {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  opt<span class="sc">$</span><span class="fu">zero_grad</span>()</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  l <span class="ot">&lt;-</span> <span class="fu">perte</span>(<span class="fu">neurone</span>(X)<span class="sc">$</span><span class="fu">squeeze</span>(<span class="dv">2</span>), y)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  l<span class="sc">$</span><span class="fu">backward</span>()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  opt<span class="sc">$</span><span class="fu">step</span>()</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(neurone<span class="sc">$</span>bias<span class="sc">$</span><span class="fu">detach</span>()), <span class="fu">as.numeric</span>(neurone<span class="sc">$</span>weight<span class="sc">$</span><span class="fu">detach</span>()))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(w, <span class="dv">4</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>p_neur <span class="ot">&lt;-</span> <span class="fu">with_no_grad</span>(<span class="fu">as.numeric</span>(<span class="fu">torch_sigmoid</span>(<span class="fu">neurone</span>(<span class="fu">torch_tensor</span>(Xt)))))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">log_loss</span>(yt, p_neur), <span class="dv">4</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>Les poids du neurone sont ceux du logit, à la quatrième décimale près, et la log-loss de test est la même. Chaque pas suit le même schéma, dans tous les réseaux du livre : remettre les gradients à zéro (<code>zero_grad()</code>), calculer la perte, la rétropropager (<code>backward()</code>), faire un pas (<code>step()</code>).</p>
+<p>Les ateliers confient cette boucle au paquet <code>luz</code>, qui ajoute les lots, la validation et l’arrêt anticipé. Le schéma est toujours le même (atelier 1, étape 4) :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> modele <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setup</span>(<span class="at">loss =</span> <span class="fu">nn_bce_with_logits_loss</span>(),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">optimizer =</span> optim_adam) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_opt_hparams</span>(<span class="at">lr =</span> <span class="fl">1e-3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit</span>(lots_apprentissage, <span class="at">epochs =</span> <span class="dv">300</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">valid_data =</span> lots_validation,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">callbacks =</span> <span class="fu">list</span>(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">luz_callback_early_stopping</span>(<span class="at">patience =</span> <span class="dv">25</span>),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">luz_callback_keep_best_model</span>()))</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">predict</span>(ajuste, lots_test)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>modele</code> est un <code>nn_module()</code> qui décrit le réseau ; <code>lots_apprentissage</code> est un <code>dataloader()</code> qui découpe les données en lots. Si votre ordinateur a une carte graphique, <code>luz</code> l’utilise d’office ; l’option <code>accelerator = accelerator(cpu = TRUE)</code> de <code>fit()</code> force le processeur.</p>
+</section>
+<section id="sec-A-erreurs" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="sec-A-erreurs"><span class="header-section-number">A.7</span> Erreurs fréquentes</h2>
+<p>Ces erreurs ont toutes été rencontrées en préparant le livre.</p>
+<div class="calcul c-crem">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symptôme</th>
+<th style="text-align: left;">Cause</th>
+<th style="text-align: left;">Remède</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">« Float can’t be cast to … Long »</td>
+<td style="text-align: left;">la cible est un tenseur d’entiers</td>
+<td style="text-align: left;">convertir : <code>as.numeric(y)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">« Indexing starts at 1 »</td>
+<td style="text-align: left;">un indice 0, écrit comme en Python</td>
+<td style="text-align: left;">compter à partir de 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">des résultats qui changent à chaque exécution</td>
+<td style="text-align: left;">une seule des deux graines fixée</td>
+<td style="text-align: left;">fixer <code>set.seed()</code> <strong>et</strong> <code>torch_manual_seed()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">les blocs <code>torch</code> du livre ne s’exécutent pas</td>
+<td style="text-align: left;">la bibliothèque libtorch manque</td>
+<td style="text-align: left;">lancer <code>install_torch()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">une sortie un peu différente de celle de Python</td>
+<td style="text-align: left;">tirages différents (bootstrap, lots)</td>
+<td style="text-align: left;">normal : la conclusion ne change pas</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le dernier point mérite une précision. Avec la même graine, <code>torch</code> tire les mêmes nombres aléatoires en R et en Python : les données simulées du code 5.4, par exemple, sont identiques dans les deux langages. Mais <code>sample()</code> en R et le générateur de NumPy en Python ne tirent pas les mêmes échantillons bootstrap ; les intervalles diffèrent alors un peu, en général au troisième chiffre après la virgule.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapitre_5.html" class="pagination-link" aria-label="Prévoir des intervalles, expliquer les modèles, générer des scénarios">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Prévoir des intervalles, expliquer les modèles, générer des scénarios</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./annexe_B.html" class="pagination-link" aria-label="Python pour ce livre">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python pour ce livre</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

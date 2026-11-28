@@ -1,0 +1,5 @@
+/* Site : tableaux de supports lisibles, liens bien visibles. */
+table td { vertical-align: top; }
+table td:first-child { width: 58%; }
+table a { white-space: nowrap; font-weight: 500; }
+h2 { margin-top: 1.8rem; }

@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Annexe C — Rappels de mathématiques et de statistique – Deep Learning appliqué à la Finance et au Commerce International</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./annexe_D.html" rel="next">
+<link href="./annexe_B.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-982f939977104faad652763363412f77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8315636155880e269ff9a8c50aeb6a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/dlfci.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annexe_A.html">Annexes</a></li><li class="breadcrumb-item"><a href="./annexe_C.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Rappels de mathématiques et de statistique</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Deep Learning appliqué à la Finance et au Commerce International</a> 
+        <div class="sidebar-tools-main">
+    <a href="./manuel_v08.pdf" title="Télécharger PDF" class="quarto-navigation-tool px-1" aria-label="Télécharger PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comment lire ce livre</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction_generale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction générale</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Du logit au réseau de neurones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Prévoir une série : des modèles AR aux réseaux récurrents</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lire des textes : du sac de mots à l’attention</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Apprendre sur un réseau : des voisins aux réseaux de neurones sur graphes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapitre_5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Prévoir des intervalles, expliquer les modèles, générer des scénarios</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">R pour ce livre</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_B.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python pour ce livre</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_C.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Rappels de mathématiques et de statistique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_D.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Démonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_E.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Cours de langage : Python à partir de zéro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annexe_F.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Cours de langage : R à partir de zéro</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliographie</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-C-log" id="toc-sec-C-log" class="nav-link active" data-scroll-target="#sec-C-log"><span class="header-section-number">C.1</span> Logarithmes et variations en pourcentage</a></li>
+  <li><a href="#sec-C-derivees" id="toc-sec-C-derivees" class="nav-link" data-scroll-target="#sec-C-derivees"><span class="header-section-number">C.2</span> Dérivées, gradient et règle de la chaîne</a></li>
+  <li><a href="#sec-C-vecteurs" id="toc-sec-C-vecteurs" class="nav-link" data-scroll-target="#sec-C-vecteurs"><span class="header-section-number">C.3</span> Vecteurs : produit scalaire et cosinus</a></li>
+  <li><a href="#sec-C-matrices" id="toc-sec-C-matrices" class="nav-link" data-scroll-target="#sec-C-matrices"><span class="header-section-number">C.4</span> Matrices : produit et moyenne pondérée</a></li>
+  <li><a href="#sec-C-stat" id="toc-sec-C-stat" class="nav-link" data-scroll-target="#sec-C-stat"><span class="header-section-number">C.5</span> Moyenne, variance, corrélation, autocorrélation</a></li>
+  <li><a href="#sec-C-quantiles" id="toc-sec-C-quantiles" class="nav-link" data-scroll-target="#sec-C-quantiles"><span class="header-section-number">C.6</span> Quantiles et loi normale</a></li>
+  <li><a href="#sec-C-mco" id="toc-sec-C-mco" class="nav-link" data-scroll-target="#sec-C-mco"><span class="header-section-number">C.7</span> La régression linéaire</a></li>
+  <li><a href="#sec-C-logit" id="toc-sec-C-logit" class="nav-link" data-scroll-target="#sec-C-logit"><span class="header-section-number">C.8</span> Le logit et la vraisemblance</a></li>
+  <li><a href="#sec-C-bootstrap" id="toc-sec-C-bootstrap" class="nav-link" data-scroll-target="#sec-C-bootstrap"><span class="header-section-number">C.9</span> L’intervalle bootstrap</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annexe_A.html">Annexes</a></li><li class="breadcrumb-item"><a href="./annexe_C.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Rappels de mathématiques et de statistique</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-annexe-C" class="quarto-section-identifier">Annexe C — Rappels de mathématiques et de statistique</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Cette annexe reprend les outils de licence dont les chapitres ont besoin, chacun en une page : ce qu’il faut savoir, un exemple chiffré, et le chapitre qui s’en sert. Les notes « Prérequis » des ouvertures de chapitre renvoient à ses sections. Elle ne remplace pas un cours ; pour aller plus loin, <span class="citation" data-cites="deisenroth2020">Deisenroth et al. (<a href="references.html#ref-deisenroth2020" role="doc-biblioref">2020</a>)</span> couvre les mathématiques de l’apprentissage, et <span class="citation" data-cites="wooldridge2010">Wooldridge (<a href="references.html#ref-wooldridge2010" role="doc-biblioref">2010</a>)</span> l’économétrie.</p>
+<section id="sec-C-log" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="sec-C-log"><span class="header-section-number">C.1</span> Logarithmes et variations en pourcentage</h2>
+<p>Le logarithme népérien <span class="math inline">\(\ln\)</span> transforme les produits en sommes : <span class="math inline">\(\ln(ab)=\ln a+\ln b\)</span>, et <span class="math inline">\(\ln(e^x)=x\)</span>. En économie, on l’utilise surtout pour mesurer des <strong>variations relatives</strong> : si une grandeur passe de <span class="math inline">\(x_0\)</span> à <span class="math inline">\(x_1\)</span>, l’écart <span class="math inline">\(\ln x_1-\ln x_0=\ln(x_1/x_0)\)</span> est proche de la variation en pourcentage <span class="math inline">\((x_1-x_0)/x_0\)</span> quand celle-ci est petite.</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Passage</th>
+<th style="text-align: right;">Variation en %</th>
+<th style="text-align: right;">Écart des logarithmes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">de 100 à 105</td>
+<td style="text-align: right;"><span class="math inline">\(+5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln1.05=0.0488\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">de 100 à 110</td>
+<td style="text-align: right;"><span class="math inline">\(+10\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln1.10=0.0953\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">de 200 à 150</td>
+<td style="text-align: right;"><span class="math inline">\(-25\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln0.75=-0.2877\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">de 100 à 150</td>
+<td style="text-align: right;"><span class="math inline">\(+50\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln1.50=0.4055\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>L’approximation est bonne jusqu’à 10 % environ, puis se dégrade. Pour revenir d’un écart de logarithmes <span class="math inline">\(\delta\)</span> à une variation, on calcule <span class="math inline">\(e^{\delta}-1\)</span> : un écart de <span class="math inline">\(-0.24\)</span> correspond à une baisse de <span class="math inline">\(1-e^{-0.24}=21.3\,\%\)</span> (exemple 5.4). Les écarts de logarithmes ont un avantage : ils s’additionnent dans le temps. Deux hausses successives de 5 % donnent <span class="math inline">\(0.0488+0.0488=0.0976=\ln1.1025\)</span>.</p>
+<p>Le livre s’en sert pour les <strong>rendements</strong> d’un indice boursier (chapitre 2) et pour modéliser le <strong>logarithme</strong> des importations ou des ventes (chapitre 5) : une erreur de prévision en log se lit alors comme une erreur en pourcentage.</p>
+</section>
+<section id="sec-C-derivees" class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="sec-C-derivees"><span class="header-section-number">C.2</span> Dérivées, gradient et règle de la chaîne</h2>
+<p>La <strong>dérivée</strong> <span class="math inline">\(f'(x)\)</span> est la pente de <span class="math inline">\(f\)</span> au point <span class="math inline">\(x\)</span> : si <span class="math inline">\(x\)</span> augmente d’un petit <span class="math inline">\(h\)</span>, <span class="math inline">\(f\)</span> augmente d’environ <span class="math inline">\(f'(x)\,h\)</span>. Les règles usuelles suffisent pour tout le livre : <span class="math inline">\((u+v)'=u'+v'\)</span>, <span class="math inline">\((uv)'=u'v+uv'\)</span>, <span class="math inline">\((e^u)'=u'e^u\)</span>, <span class="math inline">\((\ln u)'=u'/u\)</span>.</p>
+<p>Une fonction de plusieurs variables a une <strong>dérivée partielle</strong> par variable, calculée en gardant les autres fixes. Le vecteur de ces dérivées est le <strong>gradient</strong> <span class="math inline">\(\nabla f\)</span> ; il indique la direction dans laquelle <span class="math inline">\(f\)</span> monte le plus vite. La descente de gradient du chapitre 1 fait des pas dans la direction opposée, <span class="math inline">\(-\nabla f\)</span>.</p>
+<p>La <strong>règle de la chaîne</strong> dérive une composition : si <span class="math inline">\(\ell\)</span> dépend de <span class="math inline">\(z\)</span> et <span class="math inline">\(z\)</span> de <span class="math inline">\(w\)</span>, alors <span class="math display">\[
+\frac{\mathrm d\ell}{\mathrm dw}=\frac{\mathrm d\ell}{\mathrm dz}\times\frac{\mathrm dz}{\mathrm dw}.
+\]</span> La rétropropagation (chapitre 1) n’est rien d’autre que cette règle, appliquée couche après couche.</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Étape</th>
+<th style="text-align: left;">Formule</th>
+<th style="text-align: right;">Valeur en <span class="math inline">\(w=0.25\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">entrée du neurone</td>
+<td style="text-align: left;"><span class="math inline">\(z=wx\)</span>, avec <span class="math inline">\(x=2\)</span></td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sigmoïde</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma(z)=1/(1+e^{-z})\)</span></td>
+<td style="text-align: right;">0.622459</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">perte, pour <span class="math inline">\(y=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ell=-\ln\sigma(z)\)</span></td>
+<td style="text-align: right;">0.474077</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dérivée de <span class="math inline">\(\ell\)</span> en <span class="math inline">\(z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma(z)-y\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.377541\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dérivée de <span class="math inline">\(z\)</span> en <span class="math inline">\(w\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>dérivée de <span class="math inline">\(\ell\)</span> en <span class="math inline">\(w\)</span></strong></td>
+<td style="text-align: left;"><strong>produit des deux</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{-0.755081}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La sigmoïde a une dérivée simple, <span class="math inline">\(\sigma'(z)=\sigma(z)\big(1-\sigma(z)\big)\)</span>, soit <span class="math inline">\(0.622459\times0.377541=0.235004\)</span> en <span class="math inline">\(z=0.5\)</span> (codes A.4 et B.4). Pour vérifier une dérivée calculée à la main, on la compare à une <strong>différence finie</strong> : <span class="math inline">\(\big(\ell(0.2501)-\ell(0.2499)\big)/0.0002=-0.755081\)</span>.</p>
+</section>
+<section id="sec-C-vecteurs" class="level2 page-columns page-full" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sec-C-vecteurs"><span class="header-section-number">C.3</span> Vecteurs : produit scalaire et cosinus</h2>
+<p>Pour deux vecteurs <span class="math inline">\(\mathbf u\)</span> et <span class="math inline">\(\mathbf v\)</span> de même longueur, le <strong>produit scalaire</strong> est <span class="math inline">\(\mathbf u\cdot\mathbf v=\sum_ju_jv_j\)</span>, et la <strong>norme</strong> <span class="math inline">\(\lVert\mathbf u\rVert=\sqrt{\mathbf u\cdot\mathbf u}\)</span> mesure la longueur de <span class="math inline">\(\mathbf u\)</span>. Le <strong>cosinus</strong> de l’angle entre les deux vecteurs, <span class="math display">\[
+\cos(\mathbf u,\mathbf v)=\frac{\mathbf u\cdot\mathbf v}{\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert},
+\]</span> vaut 1 si les vecteurs pointent dans la même direction, 0 s’ils sont perpendiculaires, <span class="math inline">\(-1\)</span> s’ils sont opposés. Il ne dépend pas de leur longueur. Le chapitre 3 l’utilise pour mesurer la ressemblance de deux mots représentés par des vecteurs.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code C.1<span class="sous-titre"> — produit scalaire, normes et cosinus</span></div>
+<div class="code-grille">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;u <- c(1, 2, 2); v <- c(2, 0, 1)&quot;,&quot;ps <- sum(u * v)&quot;,&quot;nu <- sqrt(sum(u^2)); nv <- sqrt(sum(v^2))&quot;,&quot;round(c(ps, nu, nv, ps / (nu * nv)), 6)&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>); v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ps <span class="ot">&lt;-</span> <span class="fu">sum</span>(u <span class="sc">*</span> v)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>nu <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(u<span class="sc">^</span><span class="dv">2</span>)); nv <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(v<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(ps, nu, nv, ps <span class="sc">/</span> (nu <span class="sc">*</span> nv)), <span class="dv">6</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.000000 3.000000 2.236068 0.596285</code></pre>
+</div>
+</div>
+</div>
+<div class="code-col">
+<span class="langage">Python</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;import numpy as np&quot;,&quot;u, v = np.array([1, 2, 2]), np.array([2, 0, 1])&quot;,&quot;ps = u @ v&quot;,&quot;nu, nv = np.linalg.norm(u), np.linalg.norm(v)&quot;,&quot;print(np.round([ps, nu, nv, ps / (nu * nv)], 6))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>u, v <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>]), np.array([<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ps <span class="op">=</span> u <span class="op">@</span> v</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>nu, nv <span class="op">=</span> np.linalg.norm(u), np.linalg.norm(v)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>([ps, nu, nv, ps <span class="op">/</span> (nu <span class="op">*</span> nv)], <span class="dv">6</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[4.       3.       2.236068 0.596285]</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Ici <span class="math inline">\(\mathbf u\cdot\mathbf v=2+0+2=4\)</span>, <span class="math inline">\(\lVert\mathbf u\rVert=3\)</span>, <span class="math inline">\(\lVert\mathbf v\rVert=\sqrt5=2.236068\)</span>, et le cosinus vaut <span class="math inline">\(4/(3\times2.236068)=0.596285\)</span>.</p>
+</section>
+<section id="sec-C-matrices" class="level2 page-columns page-full" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="sec-C-matrices"><span class="header-section-number">C.4</span> Matrices : produit et moyenne pondérée</h2>
+<p>Une matrice <span class="math inline">\(\mathbf W\)</span> à <span class="math inline">\(m\)</span> lignes et <span class="math inline">\(n\)</span> colonnes est un tableau de nombres <span class="math inline">\(W_{ij}\)</span>. Deux produits reviennent dans le livre.</p>
+<ul>
+<li><strong>Vecteur ligne fois matrice</strong>, pour une couche de réseau (chapitre 1) : <span class="math inline">\(\mathbf h\,\mathbf W\)</span>, où <span class="math inline">\(\mathbf h\)</span> a <span class="math inline">\(m\)</span> éléments, donne un vecteur de <span class="math inline">\(n\)</span> éléments, dont le <span class="math inline">\(j\)</span>-ième est <span class="math inline">\(\sum_ih_iW_{ij}\)</span>. Chaque colonne de <span class="math inline">\(\mathbf W\)</span> contient les poids d’un neurone.</li>
+<li><strong>Matrice fois vecteur colonne</strong>, pour un réseau de banques ou de pays (chapitre 4) : <span class="math inline">\(\mathbf W\mathbf x\)</span>, où <span class="math inline">\(\mathbf x\)</span> a <span class="math inline">\(n\)</span> éléments, donne un vecteur de <span class="math inline">\(m\)</span> éléments, dont le <span class="math inline">\(i\)</span>-ième est <span class="math inline">\(\sum_jW_{ij}x_j\)</span>.</li>
+</ul>
+<p>Les dimensions doivent se raccorder : le nombre d’éléments de <span class="math inline">\(\mathbf h\)</span> égale le nombre de <strong>lignes</strong> de <span class="math inline">\(\mathbf W\)</span> ; celui de <span class="math inline">\(\mathbf x\)</span> égale le nombre de <strong>colonnes</strong>. Quand chaque ligne de <span class="math inline">\(\mathbf W\)</span> a des coefficients positifs ou nuls de somme 1, <span class="math inline">\((\mathbf W\mathbf x)_i\)</span> est une <strong>moyenne pondérée</strong> des <span class="math inline">\(x_j\)</span> : c’est ainsi qu’un nœud d’un réseau « écoute » ses voisins.</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Banque</th>
+<th style="text-align: center;">Prêts à 1, 2, 3</th>
+<th style="text-align: center;">Poids <span class="math inline">\(W_{ij}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\((\mathbf W\mathbf x)_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\((0,\ 2,\ 2)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0,\ 0.5,\ 0.5)\)</span></td>
+<td style="text-align: center;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\((1,\ 0,\ 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1,\ 0,\ 0)\)</span></td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\((3,\ 1,\ 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0.75,\ 0.25,\ 0)\)</span></td>
+<td style="text-align: center;">0.25</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Seule la banque 2 fait défaut : <span class="math inline">\(\mathbf x=(0,\ 1,\ 0)\)</span>. Chaque ligne de poids est la ligne des prêts divisée par sa somme. La dernière colonne est <span class="math inline">\(\mathbf W\mathbf x\)</span> : la part des prêts de chaque banque placée chez une banque en défaut. La banque 1 a placé la moitié de ses prêts interbancaires chez la banque 2, la banque 3 un quart.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code C.2<span class="sous-titre"> — une couche et une moyenne pondérée</span></div>
+<div class="code-grille">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;h <- c(2, 1, -1)&quot;,&quot;W <- rbind(c(0.5, 1), c(-1, 0.5), c(0, 2))&quot;,&quot;h %*% W                    # couche : 3 -> 2&quot;,&quot;L <- rbind(c(0, 2, 2), c(1, 0, 0), c(3, 1, 0))&quot;,&quot;Wn <- L / rowSums(L)       # lignes de somme 1&quot;,&quot;as.vector(Wn %*% c(0, 1, 0))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">0.5</span>), <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>h <span class="sc">%*%</span> W                    <span class="co"># couche : 3 -&gt; 2</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>), <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>Wn <span class="ot">&lt;-</span> L <span class="sc">/</span> <span class="fu">rowSums</span>(L)       <span class="co"># lignes de somme 1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">as.vector</span>(Wn <span class="sc">%*%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2]
+[1,]    0  0.5
+[1] 0.50 0.00 0.25</code></pre>
+</div>
+</div>
+</div>
+<div class="code-col">
+<span class="langage">Python</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;h = np.array([2, 1, -1])&quot;,&quot;W = np.array([[0.5, 1], [-1, 0.5], [0, 2]])&quot;,&quot;print(h @ W)               # couche : 3 -> 2&quot;,&quot;L = np.array([[0, 2, 2], [1, 0, 0], [3, 1, 0]])&quot;,&quot;Wn = L / L.sum(axis=1, keepdims=True)&quot;,&quot;print(Wn @ np.array([0, 1, 0]))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> np.array([[<span class="fl">0.5</span>, <span class="dv">1</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="fl">0.5</span>], [<span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(h <span class="op">@</span> W)               <span class="co"># couche : 3 -&gt; 2</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>], [<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>]])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>Wn <span class="op">=</span> L <span class="op">/</span> L.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Wn <span class="op">@</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>]))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0.  0.5]
+[0.5  0.   0.25]</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-C-stat" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="sec-C-stat"><span class="header-section-number">C.5</span> Moyenne, variance, corrélation, autocorrélation</h2>
+<p>Pour un échantillon <span class="math inline">\(y_1,\dots,y_n\)</span> : la <strong>moyenne</strong> <span class="math inline">\(\bar y=\frac1n\sum_iy_i\)</span> ; la <strong>variance</strong> <span class="math inline">\(s^2=\frac1{n-1}\sum_i(y_i-\bar y)^2\)</span>, qui mesure la dispersion ; l’<strong>écart-type</strong> <span class="math inline">\(s\)</span>, dans l’unité de <span class="math inline">\(y\)</span>. La <strong>corrélation</strong> de deux variables, entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>, mesure leur lien linéaire : c’est le cosinus (<a href="#sec-C-vecteurs" class="quarto-xref"><span>Section C.3</span></a>) de leurs écarts à la moyenne.</p>
+<p>Pour une série temporelle, l’<strong>autocorrélation</strong> d’ordre <span class="math inline">\(k\)</span>, <span class="math inline">\(\hat\rho_k\)</span>, est la corrélation de la série avec elle-même <span class="math inline">\(k\)</span> dates plus tôt (définition 2.1). Une autocorrélation proche de 1 signale une forte mémoire : la valeur d’aujourd’hui annonce celle de demain.</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date <span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: right;">Somme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y_t\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y_t-\bar y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((y_t-\bar y)^2\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((y_t-\bar y)(y_{t-1}-\bar y)\)</span></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La moyenne vaut <span class="math inline">\(20/5=4\)</span>, la variance <span class="math inline">\(10/4=2.5\)</span>, l’écart-type <span class="math inline">\(1.581139\)</span>, et l’autocorrélation d’ordre 1 <span class="math inline">\(\hat\rho_1=1/10=0.1\)</span>. Avec <span class="math inline">\(x=(1,\ 2,\ 3,\ 4,\ 5)\)</span>, la corrélation entre <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> vaut 0.9 : la série monte avec le temps.</p>
+<p>Une série dont la moyenne ou la variance dérive avec le temps n’est pas <strong>stationnaire</strong>. Le cas typique est la <strong>racine unitaire</strong> : <span class="math inline">\(y_t=y_{t-1}+\varepsilon_t\)</span>, une marche au hasard, comme le cours d’une action ou un taux de change. Le test de <strong>Dickey-Fuller augmenté</strong> estime <span class="math inline">\(\Delta y_t=\alpha+\gamma\,y_{t-1}+\sum_{j=1}^{p}\delta_j\,\Delta y_{t-j}+\varepsilon_t\)</span> et teste <span class="math inline">\(\gamma=0\)</span> (racine unitaire) contre <span class="math inline">\(\gamma&lt;0\)</span> (stationnarité). Sa statistique se compare à des valeurs critiques propres, <span class="math inline">\(-2.86\)</span> à 5 % avec une constante, et non à celles de la loi normale <span class="citation" data-cites="hamilton1994">(<a href="references.html#ref-hamilton1994" role="doc-biblioref">Hamilton, 1994, Chapitre 17</a>)</span>. En R, <code>ur.df(y, type = "drift")</code> du paquet <code>urca</code> ; en Python, <code>adfuller()</code> du paquet <code>statsmodels</code>. Le livre travaille sur des séries stationnaires : rendements, variations ou séries synthétiques.</p>
+</section>
+<section id="sec-C-quantiles" class="level2 page-columns page-full" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="sec-C-quantiles"><span class="header-section-number">C.6</span> Quantiles et loi normale</h2>
+<p>Le <strong>quantile</strong> d’ordre <span class="math inline">\(\tau\)</span> d’une variable est la valeur qu’elle ne dépasse qu’avec la probabilité <span class="math inline">\(1-\tau\)</span> : la médiane est le quantile 0.5, le premier décile le quantile 0.1. Pour un échantillon, le quantile empirique est la plus petite valeur dont la fréquence cumulée atteint <span class="math inline">\(\tau\)</span>. Par défaut, R et NumPy interpolent entre deux valeurs ; l’option <code>type = 1</code> en R, <code>method="inverted_cdf"</code> en Python, donne la définition ci-dessus (codes 5.1 et C.3).</p>
+<p>Pour la loi normale centrée réduite, trois quantiles reviennent sans cesse :</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Niveau <span class="math inline">\(\tau\)</span></th>
+<th style="text-align: center;">0.90</th>
+<th style="text-align: center;">0.95</th>
+<th style="text-align: center;">0.975</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Quantile <span class="math inline">\(z_\tau\)</span></td>
+<td style="text-align: center;">1.281552</td>
+<td style="text-align: center;">1.644854</td>
+<td style="text-align: center;">1.959964</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Intervalle <span class="math inline">\(\mu\pm z_\tau\,\sigma\)</span> de niveau</td>
+<td style="text-align: center;">80 %</td>
+<td style="text-align: center;">90 %</td>
+<td style="text-align: center;">95 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Si une erreur de prévision suit une loi normale d’écart-type <span class="math inline">\(\sigma\)</span>, elle tombe entre <span class="math inline">\(-1.2816\,\sigma\)</span> et <span class="math inline">\(+1.2816\,\sigma\)</span> avec 80 % de chances : c’est l’intervalle de l’exemple 5.3. Le chapitre 5 apprend à prévoir des quantiles <strong>sans</strong> supposer de loi normale.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code C.3<span class="sous-titre"> — quantiles empiriques et quantiles de la loi normale</span></div>
+<div class="code-grille pile">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;z <- c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3)&quot;,&quot;quantile(z, c(0.5, 0.9), type = 1)&quot;,&quot;round(qnorm(c(0.9, 0.95, 0.975)), 6)&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(z, <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.9</span>), <span class="at">type =</span> <span class="dv">1</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">qnorm</span>(<span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.95</span>, <span class="fl">0.975</span>)), <span class="dv">6</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>50% 90% 
+  3   6 
+[1] 1.281552 1.644854 1.959964</code></pre>
+</div>
+</div>
+</div>
+<div class="code-col">
+<span class="langage">Python</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;from scipy import stats&quot;,&quot;z = np.array([3, 1, 4, 1, 5, 9, 2, 6, 5, 3])&quot;,&quot;print(np.quantile(z, [0.5, 0.9], method=&quot;inverted_cdf&quot;))&quot;,&quot;print(np.round(stats.norm.ppf([0.9, 0.95, 0.975]), 6))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>])</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.quantile(z, [<span class="fl">0.5</span>, <span class="fl">0.9</span>], method<span class="op">=</span><span class="st">"inverted_cdf"</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(stats.norm.ppf([<span class="fl">0.9</span>, <span class="fl">0.95</span>, <span class="fl">0.975</span>]), <span class="dv">6</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[3 6]
+[1.281552 1.644854 1.959964]</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Rangées, les dix valeurs sont <span class="math inline">\(1,1,2,3,3,4,5,5,6,9\)</span> : la médiane empirique est la cinquième, 3, et le quantile 0.9 la neuvième, 6.</p>
+</section>
+<section id="sec-C-mco" class="level2 page-columns page-full" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="sec-C-mco"><span class="header-section-number">C.7</span> La régression linéaire</h2>
+<p>La régression linéaire explique <span class="math inline">\(y\)</span> par des variables <span class="math inline">\(x_1,\dots,x_p\)</span> : <span class="math inline">\(y_i=\beta_0+\beta_1x_{i1}+\dots+\beta_px_{ip}+\varepsilon_i\)</span>. Les <strong>moindres carrés ordinaires</strong> (MCO) choisissent les coefficients qui minimisent la somme des carrés des résidus. En écriture matricielle, avec <span class="math inline">\(\mathbf X\)</span> la matrice des variables précédée d’une colonne de 1, <span class="math display">\[
+\hat{\boldsymbol\beta}=(\mathbf X^{\top}\mathbf X)^{-1}\mathbf X^{\top}\mathbf y .
+\]</span> Avec une seule variable, la pente vaut <span class="math inline">\(\hat\beta_1=\sum_i(x_i-\bar x)(y_i-\bar y)\big/\sum_i(x_i-\bar x)^2\)</span> et la constante <span class="math inline">\(\hat\beta_0=\bar y-\hat\beta_1\bar x\)</span>.</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((x_i-\bar x)(y_i-\bar y)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((x_i-\bar x)^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\hat y_i\)</span></th>
+<th style="text-align: right;">Résidu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;"><span class="math inline">\(-0.3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">6.1</td>
+<td style="text-align: right;"><span class="math inline">\(-0.1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Somme</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Avec <span class="math inline">\(\bar x=2.5\)</span> et <span class="math inline">\(\bar y=4\)</span> : <span class="math inline">\(\hat\beta_1=7/5=1.4\)</span> et <span class="math inline">\(\hat\beta_0=4-1.4\times2.5=0.5\)</span>. La somme des carrés des résidus vaut 0.2, celle des écarts de <span class="math inline">\(y\)</span> à sa moyenne 10 : le <span class="math inline">\(R^2\)</span> vaut <span class="math inline">\(1-0.2/10=0.98\)</span>.</p>
+<div class="encadre e-code column-page-right">
+<div class="encadre-titre">Code C.4<span class="sous-titre"> — les moindres carrés</span></div>
+<div class="code-grille">
+<div class="code-col">
+<span class="langage">R</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;x <- c(1, 2, 3, 4); y <- c(2, 3, 5, 6)&quot;,&quot;coef(lm(y ~ x))&quot;,&quot;X <- cbind(1, x)&quot;,&quot;as.vector(solve(t(X) %*% X, t(X) %*% y))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>); y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, x)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">as.vector</span>(<span class="fu">solve</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> X, <span class="fu">t</span>(X) <span class="sc">%*%</span> y))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)           x 
+        0.5         1.4 
+[1] 0.5 1.4</code></pre>
+</div>
+</div>
+</div>
+<div class="code-col">
+<span class="langage">Python</span>
+<div class="cell" data-layout-align="center" data-original.code="[&quot;x = np.array([1, 2, 3, 4]); y = np.array([2, 3, 5, 6])&quot;,&quot;X = np.column_stack([np.ones(4), x])&quot;,&quot;b, *_ = np.linalg.lstsq(X, y, rcond=None)&quot;,&quot;print(np.round(b, 6))&quot;]">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])<span class="op">;</span> y <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.column_stack([np.ones(<span class="dv">4</span>), x])</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>b, <span class="op">*</span>_ <span class="op">=</span> np.linalg.lstsq(X, y, rcond<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(b, <span class="dv">6</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0.5 1.4]</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Les modèles AR du chapitre 2 sont des régressions linéaires dont les variables sont les valeurs passées de la série ; le chapitre 3 en utilise une pour relier le rendement du lendemain à un indicateur du ton des dépêches (résultat clé 3.4).</p>
+</section>
+<section id="sec-C-logit" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="sec-C-logit"><span class="header-section-number">C.8</span> Le logit et la vraisemblance</h2>
+<p>Quand <span class="math inline">\(y\)</span> vaut 0 ou 1 (défaut ou non, exporter ou non), le <strong>logit</strong> modélise la probabilité que <span class="math inline">\(y=1\)</span> : <span class="math display">\[
+\Pr(y=1\mid\mathbf x)=\sigma(\beta_0+\beta_1x_1+\dots+\beta_px_p),\qquad \sigma(z)=\frac1{1+e^{-z}} .
+\]</span> La sigmoïde <span class="math inline">\(\sigma\)</span> ramène tout nombre entre 0 et 1. Le coefficient <span class="math inline">\(\beta_j\)</span> se lit sur la <strong>cote</strong> <span class="math inline">\(p/(1-p)\)</span> : si <span class="math inline">\(x_j\)</span> augmente d’une unité, la cote est multipliée par <span class="math inline">\(e^{\beta_j}\)</span>. Dans le logit de l’atelier 1 (code A.3), le coefficient des retards de paiement, 0.365 pour un écart-type de plus, multiplie la cote de défaut par <span class="math inline">\(e^{0.365}=1.44\)</span>.</p>
+<p>Les coefficients s’estiment par <strong>maximum de vraisemblance</strong> : on choisit les <span class="math inline">\(\beta\)</span> qui rendent les observations les plus probables. La vraisemblance est le produit, sur les observations, de la probabilité prévue de ce qui s’est produit : <span class="math inline">\(\hat p_i\)</span> si <span class="math inline">\(y_i=1\)</span>, <span class="math inline">\(1-\hat p_i\)</span> si <span class="math inline">\(y_i=0\)</span>.</p>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Observation</th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\hat p_i\)</span></th>
+<th style="text-align: center;">Probabilité de <span class="math inline">\(y_i\)</span></th>
+<th style="text-align: right;">Logarithme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: right;"><span class="math inline">\(-0.2231\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0.7</td>
+<td style="text-align: right;"><span class="math inline">\(-0.3567\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: right;"><span class="math inline">\(-0.5108\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: right;"><span class="math inline">\(-0.5108\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ensemble</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">produit : 0.2016</td>
+<td style="text-align: right;">somme : <span class="math inline">\(-1.6015\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Maximiser la vraisemblance revient à minimiser <span class="math inline">\(-\frac1n\ln\mathcal L\)</span>, ici <span class="math inline">\(1.6015/4=0.400367\)</span> : c’est la <strong>log-loss</strong>, ou entropie croisée moyenne, la perte du chapitre 1 (résultat clé 1.1). Un neurone à sigmoïde entraîné avec cette perte est donc un logit (codes A.5 et B.5).</p>
+</section>
+<section id="sec-C-bootstrap" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="sec-C-bootstrap"><span class="header-section-number">C.9</span> L’intervalle bootstrap</h2>
+<p>Un modèle a une log-loss de test plus basse qu’un autre. L’écart est-il sérieux, ou dû aux observations qui se trouvent dans le test ? Le <strong>bootstrap</strong> répond sans formule : il recrée de nouveaux échantillons de test en tirant <strong>avec remise</strong> dans l’échantillon observé, et regarde comment l’écart varie d’un tirage à l’autre <span class="citation" data-cites="efron1993">(<a href="references.html#ref-efron1993" role="doc-biblioref">Efron &amp; Tibshirani, 1993</a>)</span>.</p>
+<ol type="1">
+<li>On calcule, pour chaque observation <span class="math inline">\(i\)</span> du test, l’écart de perte <span class="math inline">\(d_i\)</span> entre les deux modèles.</li>
+<li>On tire <span class="math inline">\(n\)</span> indices au hasard, avec remise, parmi <span class="math inline">\(1,\dots,n\)</span>, et l’on calcule la moyenne des <span class="math inline">\(d_i\)</span> tirés.</li>
+<li>On répète l’étape 2 un grand nombre de fois, <span class="math inline">\(B=1000\)</span> dans le livre.</li>
+<li>L’<strong>intervalle à 95 %</strong> va du quantile 2.5 % au quantile 97.5 % des <span class="math inline">\(B\)</span> moyennes.</li>
+</ol>
+<div class="calcul c-cexm">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Échantillon</th>
+<th style="text-align: center;">Écarts <span class="math inline">\(d_i\)</span></th>
+<th style="text-align: right;">Moyenne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">observé</td>
+<td style="text-align: center;"><span class="math inline">\((0.10,\ -0.02,\ 0.05,\ 0.08,\ -0.01)\)</span></td>
+<td style="text-align: right;">0.040</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">un tirage : indices <span class="math inline">\((2,\ 2,\ 5,\ 1,\ 4)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-0.02,\ -0.02,\ -0.01,\ 0.10,\ 0.08)\)</span></td>
+<td style="text-align: right;">0.026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Dans le tirage, l’observation 2 apparaît deux fois et l’observation 3 jamais : c’est le principe du tirage avec remise. Si l’intervalle ne contient pas 0, l’écart est jugé net.</p>
+<p>Deux précisions font la qualité de l’intervalle. Le bootstrap est <strong>apparié</strong> : les deux modèles sont jugés sur les mêmes observations tirées, ce qui élimine la part de hasard qui leur est commune. Et l’on tire des <strong>blocs</strong> quand les observations ne sont pas indépendantes : des séries entières au chapitre 5, des réseaux entiers au chapitre 4, des couples de pays pour le commerce mondial. Tirer des mois ou des banques une à une ferait croire à une précision qu’on n’a pas. Pour comparer deux prévisions d’une même série, le chapitre 2 utilise plutôt le test de Diebold-Mariano, qui tient compte de l’autocorrélation des écarts.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-deisenroth2020" class="csl-entry" role="listitem">
+Deisenroth, M. P., Faisal, A. A., &amp; Ong, C. S. (2020). <em>Mathematics for machine learning</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781108679930">https://doi.org/10.1017/9781108679930</a>
+</div>
+<div id="ref-efron1993" class="csl-entry" role="listitem">
+Efron, B., &amp; Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall.
+</div>
+<div id="ref-hamilton1994" class="csl-entry" role="listitem">
+Hamilton, J. D. (1994). <em>Time Series Analysis</em>. Princeton University Press. <a href="https://doi.org/10.1515/9780691218632">https://doi.org/10.1515/9780691218632</a>
+</div>
+<div id="ref-wooldridge2010" class="csl-entry" role="listitem">
+Wooldridge, J. M. (2010). <em>Econometric analysis of cross section and panel data</em> (2ᵉ éd.). MIT Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./annexe_B.html" class="pagination-link" aria-label="Python pour ce livre">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python pour ce livre</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./annexe_D.html" class="pagination-link" aria-label="Démonstrations">
+        <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Démonstrations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
