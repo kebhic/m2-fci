@@ -178,3 +178,25 @@ ol.commencer li::marker { color: var(--or-texte); font-weight: 600; }
 .reseau .couches a:hover { background: rgba(232, 197, 90, 0.12); color: #FFFFFF; }
 .reseau .couches .num { display: block; color: #E8C55A; font-weight: 600; font-size: 1rem; }
 @media (max-width: 600px) { .reseau .couches .nom { display: none; } .reseau .couches .num { font-size: 1.05rem; } }
+
+/* ---------- Signature de l'enseignant ---------- */
+.navbar-logo { max-height: 34px; }
+.accueil-hero .auteur { display: inline-flex; align-items: center; gap: 0.7rem; margin: -0.4rem 0 1.7rem; color: #E7EBF1; text-decoration: none; font-size: 1rem; }
+.accueil-hero .auteur:hover strong { text-decoration: underline; text-decoration-color: var(--or); }
+.accueil-hero .auteur strong { color: #FFFFFF; font-weight: 600; }
+.accueil-hero .lieu { margin-bottom: 1.2rem; }
+
+.nav-footer { align-items: center; padding-top: 1rem; padding-bottom: 1rem; }
+.nav-footer a.signature { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--texte); text-align: left; line-height: 1.35; }
+.nav-footer a.signature strong { font-weight: 600; }
+.nav-footer a.signature:hover strong { text-decoration: underline; text-decoration-color: var(--or); }
+.nav-footer .pied-droit { display: inline-block; text-align: right; line-height: 1.35; color: var(--attenue); }
+
+.carte-enseignant { display: flex; align-items: center; gap: 1.5rem; padding: 1.4rem 1.5rem; margin: 0.5rem 0 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--or); border-radius: 12px; background: var(--panneau); max-width: 760px; }
+.carte-enseignant p { margin: 0; }
+.carte-enseignant .nom { font-size: 1.5rem; font-weight: 600; color: var(--texte); margin-bottom: 0.2rem; }
+@media (max-width: 560px) { .carte-enseignant { flex-direction: column; align-items: flex-start; } .nav-footer .pied-droit { text-align: left; } }
+
+/* Retour en haut de page */
+#quarto-back-to-top { background: var(--nuit); color: #FFFFFF; border: 1px solid var(--or); }
+body.quarto-dark #quarto-back-to-top { background: var(--or); color: #0B1F4B; }

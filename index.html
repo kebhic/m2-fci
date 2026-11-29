@@ -33,7 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./logo.svg" rel="icon" type="image/svg+xml">
+<link href="./monogramme-petit.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -76,9 +76,22 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<meta name="theme-color" content="#0B1F4B">
+<meta name="author" content="Hicham Kebieche">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="M2 FCI — Deep learning, langages et économétrie">
+<meta property="og:image" content="https://kebhic.github.io/m2-fci/partage.png">
+<meta property="og:site_name" content="M2 FCI">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="M2 FCI — Deep learning, langages et économétrie">
+<meta name="twitter:image" content="https://kebhic.github.io/m2-fci/partage.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -251,8 +264,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo light-content">
-    <img src="./logo.svg" alt="Accueil du site" class="navbar-logo dark-content">
+    <img src="./monogramme-petit.svg" alt="Accueil du site" class="navbar-logo light-content">
+    <img src="./monogramme-petit.svg" alt="Accueil du site" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">M2 FCI</span>
@@ -295,6 +308,11 @@ ul.task-list li input[type="checkbox"] {
 </i> 
 <span class="menu-text">Manuel</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./enseignant.html"> <i class="bi bi-person" role="img">
+</i> 
+<span class="menu-text">L’enseignant</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -320,6 +338,7 @@ ul.task-list li input[type="checkbox"] {
       <h1>Deep learning appliqué à la finance et au commerce international</h1>
       <p class="intro">Le manuel, les cours de Python et de R, les séances d'économétrie, les guides d'installation et les mémoires&nbsp;: tout le semestre, au même endroit.</p>
       <p class="lieu">Master 2 FCI, Université Abderrahmane Mira de Béjaïa, 2026-2027</p>
+      <a class="auteur" href="enseignant.html"><img src="monogramme-petit.svg" alt="" width="40" height="40"><span>Un cours de <strong>Hicham Kebieche</strong></span></a>
       <div class="actions">
         <a class="bouton bouton-or" href="programme.html"><i class="bi bi-calendar3" aria-hidden="true"></i>Voir le programme</a>
         <a class="bouton bouton-ligne" href="manuel/index.html"><i class="bi bi-book" aria-hidden="true"></i>Lire le manuel</a>
@@ -541,7 +560,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kebhic\.github\.io\/m2-fci\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -877,13 +896,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Hicham Kebieche, Université Abderrahmane Mira de Béjaïa, FSECSG</p>
+<p><a class="signature" href="enseignant.html"><img src="monogramme-petit.svg" alt="" width="34" height="34"><span><strong>Hicham Kebieche</strong><br>Université Abderrahmane Mira de Béjaïa, FSECSG</span></a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Année universitaire 2026-2027</p>
+<p><span class="pied-droit">Master 2 FCI<br>Année universitaire 2026-2027</span></p>
 </div>
   </div>
 </footer>

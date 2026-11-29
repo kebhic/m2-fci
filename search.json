@@ -14,6 +14,83 @@
     "text": "Préparer Visual Studio Code pour Python Installation, environnement virtuel, première utilisation.\n\n\nmanuel clair sombre animé\n\n\n\n\nPréparer l’environnement Python avec Spyder Miniforge, l’environnement conda du cours, Spyder.\n\n\nmanuel clair sombre animé\n\n\n\n\nPréparer l’environnement R avec RStudio Installer R et RStudio, projets et scripts, Python dans RStudio, puis Markdown et Quarto : un rapport PDF et une présentation Beamer.\n\n\nmanuel clair sombre animé projet modèle (.zip) sa présentation, animée\n\n\n\n\nSéance : Quarto pour les M2 FCI 1 h 30 dans RStudio : un premier document Quarto par l’exemple du logit, puis un rapport et une présentation.\n\n\nguide de révision clair sombre animé\n\n\n\nÉtape suivanteLangages"
   },
   {
+    "objectID": "memoires.html",
+    "href": "memoires.html",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+  },
+  {
+    "objectID": "memoires.html#les-thèmes",
+    "href": "memoires.html#les-thèmes",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+  },
+  {
+    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
+    "href": "memoires.html#le-mémoire-projet-dentreprise",
+    "title": "Mémoires",
+    "section": "Le mémoire « projet d’entreprise »",
+    "text": "Le mémoire « projet d’entreprise »\n\n\n\nGuide du mémoire et catalogue des projets FCI Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.\n\n\nguide clair sombre animé\n\n\n\n\nGabarit Quarto du mémoire Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\n\n\ngabarit (.zip) exemple compilé\n\n\n\nÉtape précédenteDeep learning"
+  },
+  {
+    "objectID": "deep_learning.html",
+    "href": "deep_learning.html",
+    "title": "Deep learning",
+    "section": "",
+    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
+  },
+  {
+    "objectID": "deep_learning.html#le-manuel",
+    "href": "deep_learning.html#le-manuel",
+    "title": "Deep learning",
+    "section": "",
+    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
+  },
+  {
+    "objectID": "deep_learning.html#les-beamer",
+    "href": "deep_learning.html#les-beamer",
+    "title": "Deep learning",
+    "section": "Les Beamer",
+    "text": "Les Beamer\n\n\n\nIntroduction Séance 1.\n\n\nclair sombre animé\n\n\n\n\nChapitre 1 : Du logit au réseau de neurones\n\n\nclair sombre animé\n\n\n\n\nChapitre 2 : Prévoir une série : des modèles AR aux réseaux récurrents\n\n\nclair sombre animé\n\n\n\n\nChapitre 3 : Lire des textes : du sac de mots à l’attention\n\n\nclair sombre animé\n\n\n\n\nChapitre 4 : Apprendre sur un réseau : des voisins aux GNN\n\n\nclair sombre animé\n\n\n\n\nChapitre 5 : Prévoir des intervalles, expliquer les modèles, générer des scénarios\n\n\nclair sombre animé"
+  },
+  {
+    "objectID": "deep_learning.html#les-fiches-de-td",
+    "href": "deep_learning.html#les-fiches-de-td",
+    "title": "Deep learning",
+    "section": "Les fiches de TD",
+    "text": "Les fiches de TD\n\n\n\nFiche du chapitre 1\n\n\nfiche\n\n\n\n\nFiche du chapitre 2\n\n\nfiche\n\n\n\n\nFiche du chapitre 3\n\n\nfiche\n\n\n\n\nFiche du chapitre 4\n\n\nfiche\n\n\n\n\nFiche du chapitre 5\n\n\nfiche\n\n\n\nÉtape précédenteÉconométrieÉtape suivanteMémoires"
+  },
+  {
+    "objectID": "enseignant.html",
+    "href": "enseignant.html",
+    "title": "L’enseignant",
+    "section": "",
+    "text": "Hicham Kebieche\n    Enseignant-chercheur en économie quantitative, Université Abderrahmane Mira de Béjaïa (FSECSG)."
+  },
+  {
+    "objectID": "enseignant.html#ce-que-jenseigne",
+    "href": "enseignant.html#ce-que-jenseigne",
+    "title": "L’enseignant",
+    "section": "Ce que j’enseigne",
+    "text": "Ce que j’enseigne\nEn licence et en master : la programmation avec R et Python, l’économétrie, la statistique et la science des données. Pour le Master 2 Finance et Commerce International, ce site réunit le cours de deep learning, les langages, l’économétrie et l’encadrement des mémoires."
+  },
+  {
+    "objectID": "enseignant.html#mes-recherches",
+    "href": "enseignant.html#mes-recherches",
+    "title": "L’enseignant",
+    "section": "Mes recherches",
+    "text": "Mes recherches\nL’économétrie, les méthodes du Big Data et la macroéconomie appliquée, avec un accent sur l’économie algérienne. J’encadre aussi des mémoires de master, de recherche ou de projet d’entreprise : voir la page Mémoires."
+  },
+  {
+    "objectID": "enseignant.html#comment-ces-supports-sont-faits",
+    "href": "enseignant.html#comment-ces-supports-sont-faits",
+    "title": "L’enseignant",
+    "section": "Comment ces supports sont faits",
+    "text": "Comment ces supports sont faits\nChaque séance part d’une question économique, la calcule à la main, puis la programme en R et en Python. Les nombres des Beamer, du manuel et des présentations animées sont les mêmes partout, et viennent toujours des calculs."
+  },
+  {
     "objectID": "programme.html",
     "href": "programme.html",
     "title": "Programme du semestre",
@@ -54,55 +131,6 @@
     "title": "Programme du semestre",
     "section": "Les volumes",
     "text": "Les volumes\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nDeep learning (cours et ateliers)\n17\n25 h 30\n\n\nLangages et économétrie (TP)\n12\n18 h\n\n\nRattrapage\n1\n1 h 30\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
-  },
-  {
-    "objectID": "deep_learning.html",
-    "href": "deep_learning.html",
-    "title": "Deep learning",
-    "section": "",
-    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
-  },
-  {
-    "objectID": "deep_learning.html#le-manuel",
-    "href": "deep_learning.html#le-manuel",
-    "title": "Deep learning",
-    "section": "",
-    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
-  },
-  {
-    "objectID": "deep_learning.html#les-beamer",
-    "href": "deep_learning.html#les-beamer",
-    "title": "Deep learning",
-    "section": "Les Beamer",
-    "text": "Les Beamer\n\n\n\nIntroduction Séance 1.\n\n\nclair sombre animé\n\n\n\n\nChapitre 1 : Du logit au réseau de neurones\n\n\nclair sombre animé\n\n\n\n\nChapitre 2 : Prévoir une série : des modèles AR aux réseaux récurrents\n\n\nclair sombre animé\n\n\n\n\nChapitre 3 : Lire des textes : du sac de mots à l’attention\n\n\nclair sombre animé\n\n\n\n\nChapitre 4 : Apprendre sur un réseau : des voisins aux GNN\n\n\nclair sombre animé\n\n\n\n\nChapitre 5 : Prévoir des intervalles, expliquer les modèles, générer des scénarios\n\n\nclair sombre animé"
-  },
-  {
-    "objectID": "deep_learning.html#les-fiches-de-td",
-    "href": "deep_learning.html#les-fiches-de-td",
-    "title": "Deep learning",
-    "section": "Les fiches de TD",
-    "text": "Les fiches de TD\n\n\n\nFiche du chapitre 1\n\n\nfiche\n\n\n\n\nFiche du chapitre 2\n\n\nfiche\n\n\n\n\nFiche du chapitre 3\n\n\nfiche\n\n\n\n\nFiche du chapitre 4\n\n\nfiche\n\n\n\n\nFiche du chapitre 5\n\n\nfiche\n\n\n\nÉtape précédenteÉconométrieÉtape suivanteMémoires"
-  },
-  {
-    "objectID": "memoires.html",
-    "href": "memoires.html",
-    "title": "Mémoires",
-    "section": "",
-    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
-  },
-  {
-    "objectID": "memoires.html#les-thèmes",
-    "href": "memoires.html#les-thèmes",
-    "title": "Mémoires",
-    "section": "",
-    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
-  },
-  {
-    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
-    "href": "memoires.html#le-mémoire-projet-dentreprise",
-    "title": "Mémoires",
-    "section": "Le mémoire « projet d’entreprise »",
-    "text": "Le mémoire « projet d’entreprise »\n\n\n\nGuide du mémoire et catalogue des projets FCI Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.\n\n\nguide clair sombre animé\n\n\n\n\nGabarit Quarto du mémoire Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\n\n\ngabarit (.zip) exemple compilé\n\n\n\nÉtape précédenteDeep learning"
   },
   {
     "objectID": "econometrie.html",

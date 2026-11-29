@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Monogramme de Hicham Kebieche">
+  <circle cx="32" cy="32" r="30.5" fill="#0B1F4B" stroke="#E8C55A" stroke-width="2"/>
+  <g stroke="#F4F6F8" stroke-width="3.4" stroke-linecap="round" fill="none">
+    <path d="M16.5 19.5 V44.5 M28.5 19.5 V44.5 M16.5 32 H28.5"/>
+    <path d="M36.5 19.5 V44.5 M36.5 32 L48 19.5 M36.5 32 L48 44.5"/>
+  </g>
+  <g fill="#E8C55A">
+    <circle cx="16.5" cy="19.5" r="2.9"/><circle cx="16.5" cy="44.5" r="2.9"/>
+    <circle cx="28.5" cy="19.5" r="2.9"/><circle cx="28.5" cy="44.5" r="2.9"/>
+    <circle cx="36.5" cy="19.5" r="2.9"/><circle cx="36.5" cy="44.5" r="2.9"/>
+    <circle cx="48" cy="19.5" r="2.9"/><circle cx="48" cy="44.5" r="2.9"/>
+  </g>
+  <g fill="#0B1F4B" stroke="#E8C55A" stroke-width="1.6">
+    <circle cx="16.5" cy="32" r="2.4"/><circle cx="28.5" cy="32" r="2.4"/><circle cx="36.5" cy="32" r="2.4"/>
+  </g>
+</svg>
