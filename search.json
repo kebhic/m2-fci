@@ -14,53 +14,53 @@
     "text": "Préparer Visual Studio Code pour Python Installation, environnement virtuel, première utilisation.\n\n\nmanuel clair sombre animé\n\n\n\n\nPréparer l’environnement Python avec Spyder Miniforge, l’environnement conda du cours, Spyder.\n\n\nmanuel clair sombre animé\n\n\n\n\nPréparer l’environnement R avec RStudio Installer R et RStudio, projets et scripts, Python dans RStudio, puis Markdown et Quarto : un rapport PDF et une présentation Beamer.\n\n\nmanuel clair sombre animé projet modèle (.zip) sa présentation, animée\n\n\n\n\nSéance : Quarto pour les M2 FCI 1 h 30 dans RStudio : un premier document Quarto par l’exemple du logit, puis un rapport et une présentation.\n\n\nguide de révision clair sombre animé\n\n\n\nÉtape suivanteLangages"
   },
   {
-    "objectID": "memoires.html",
-    "href": "memoires.html",
-    "title": "Mémoires",
+    "objectID": "programme.html",
+    "href": "programme.html",
+    "title": "Programme du semestre",
     "section": "",
-    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+    "text": "Le parcours du semestre, séance par séance : le support à projeter, sa durée, ce qu’il faut préparer. Il suit l’ordre du dossier : l’environnement, les langages, l’économétrie, le deep learning ; les mémoires se lancent en parallèle, dès les premières semaines.\nHypothèse de calendrier, à adapter à celui de la faculté. Quinze semaines, deux créneaux de 1 h 30 par semaine : un créneau de cours (deep learning) et un créneau de TP (langages et économétrie). Le TP de Python dure 2 h. La séance Quarto et les séances d’information sur les mémoires s’ajoutent hors module.\nLes Beamer existent en deux thèmes : on projette _clair.pdf (salle éclairée) ou _sombre.pdf."
   },
   {
-    "objectID": "memoires.html#les-thèmes",
-    "href": "memoires.html#les-thèmes",
-    "title": "Mémoires",
-    "section": "",
-    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+    "objectID": "programme.html#avant-la-première-séance-en-autonomie",
+    "href": "programme.html#avant-la-première-séance-en-autonomie",
+    "title": "Programme du semestre",
+    "section": "Avant la première séance (en autonomie)",
+    "text": "Avant la première séance (en autonomie)\n\n\n\nÀ faire\nSupport\nDurée\n\n\n\n\nInstaller Python 3.15.2 et VS Code, créer l’environnement .venv\nguide vscode\n1 h à 2 h\n\n\nou installer Python 3.12 et Spyder (voie conda)\nguide spyder\n1 h à 2 h\n\n\nInstaller R 4.6 et RStudio, créer son premier projet, relier RStudio au Python du cours\nguide rstudio, étapes 1 à 46\n1 h à 1 h 30"
   },
   {
-    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
-    "href": "memoires.html#le-mémoire-projet-dentreprise",
-    "title": "Mémoires",
-    "section": "Le mémoire « projet d’entreprise »",
-    "text": "Le mémoire « projet d’entreprise »\n\n\n\nGuide du mémoire et catalogue des projets FCI Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.\n\n\nguide clair sombre animé\n\n\n\n\nGabarit Quarto du mémoire Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\n\n\ngabarit (.zip) exemple compilé\n\n\n\nÉtape précédenteDeep learning"
+    "objectID": "programme.html#les-quinze-semaines",
+    "href": "programme.html#les-quinze-semaines",
+    "title": "Programme du semestre",
+    "section": "Les quinze semaines",
+    "text": "Les quinze semaines\n\n\n\nSem.\nCréneau\nSéance\nSupport\nDurée\nÀ préparer\n\n\n\n\n1\nCours\nS1 Introduction au deep learning pour la finance et le commerce\nclair sombre animé\n1 h 30\nRien\n\n\n1\nTP\nInstallation vérifiée, premiers pas dans l’IDE\nclair sombre animé (ou Spyder) ; chapitres 1 de R et de Python (01_langages/*/ch1/)\n1 h 30\nLes guides, chez soi\n\n\n2\nCours\nS2 Chapitre 1, sections 1.1 et 1.2 : le neurone, le réseau multicouche\nclair sombre animé (1re partie)\n1 h 30\nManuel, annexe C (logit)\n\n\n2\nTP\nSéance-pont : du logit au réseau de neurones, en R\nclair sombre animé\n1 h 30\nLire « Relation fondamentale », chapitres 1 et 2\n\n\n3\nCours\nS3 Chapitre 1, sections 1.3 et 1.4, étude de cas 1.6\nbeamer_chapitre_1 (2e partie)\n1 h 30\nExercices de compréhension du chapitre 1\n\n\n3\nTP\nPython à partir de zéro\nclair sombre animé\n2 h\nPolycopié Python, chapitre 1\n\n\n4\nCours\nS4 Atelier 1 : crédit aux ménages, logit contre MLP\nManuel, section 1.5 ; manuel/scripts/atelier1_credit.R ou .py\n1 h 30\nFiche td chapitre 1\n\n\n4\nTP\nAnalyse des séries temporelles sous R\nclair sombre animé\n1 h\nCours R, chapitre 5 (ts)\n\n\n5\nCours\nS5 Chapitre 2, sections 2.1 et 2.2 : prévoir une série, le réseau récurrent\nclair sombre animé (1re partie)\n1 h 30\nSéries temporelles (semaine 4)\n\n\n5\nTP\nRégression, logit, AR(1) avec R de base\nclair sombre animé\n1 h 30\nCours R, chapitre 7\n\n\n6\nCours\nS6 Chapitre 2, sections 2.3 et 2.4, étude de cas 2.6\nbeamer_chapitre_2 (2e partie)\n1 h 30\nExercices du chapitre 2\n\n\n6\nTP\nPython, chapitre 2 : calculer, nommer, afficher\nclair sombre animé\n1 h 30\nPolycopié Python, chapitre 2\n\n\n7\nCours\nS7 Atelier 2 : activité portuaire, AR et ARX contre LSTM et GRU\nManuel, section 2.5 ; atelier2_series.R ou .py\n1 h 30\nFiche td chapitre 2\n\n\n7\nTP\nPython, chapitre 3 : listes, dictionnaires, boucles, fonctions\nclair sombre animé\n1 h 30\nPolycopié, chapitre 3\n\n\n8\nCours\nS8 Chapitre 3, sections 3.1 et 3.2 : du texte aux nombres, les plongements\nclair sombre animé (1re partie)\n1 h 30\n—\n\n\n8\nTP\nPython, chapitre 4 : NumPy, vecteurs et matrices\nclair sombre animé\n1 h 30\nPolycopié, chapitre 4\n\n\n9\nCours\nS9 Chapitre 3, sections 3.3 et 3.4, étude de cas 3.6\nbeamer_chapitre_3 (2e partie)\n1 h 30\nExercices du chapitre 3\n\n\n9\nTP\nPython, chapitre 5 : pandas, tableaux et séries temporelles\nclair sombre animé\n1 h 30\nPolycopié, chapitre 5\n\n\n10\nCours\nS10 Atelier 3 : le ton des dépêches, logit TF-IDF contre réseaux\nManuel, section 3.5 ; atelier3_texte.R ou .py\n1 h 30\nFiche td chapitre 3\n\n\n10\nTP\nPython, chapitre 6 : matplotlib\nclair sombre animé\n1 h 30\nPolycopié, chapitre 6\n\n\n11\nCours\nS11 Chapitre 4, sections 4.1 et 4.2 : un réseau en matrices, les voisins\nclair sombre animé (1re partie)\n1 h 30\n—\n\n\n11\nTP\nPython, chapitre 7 : statsmodels, la régression et l’AR(1)\nclair sombre animé\n1 h 30\nTP régression (semaine 5)\n\n\n12\nCours\nS12 Chapitre 4, sections 4.3 et 4.4, étude de cas 4.6\nbeamer_chapitre_4 (2e partie)\n1 h 30\nExercices du chapitre 4\n\n\n12\nTP\nPython, chapitre 8 : scikit-learn et PyTorch\nclair sombre animé\n1 h 30\nPolycopié, chapitre 8\n\n\n13\nCours\nS13 Atelier 4 : le défaut dans les réseaux interbancaires\nManuel, section 4.5 ; atelier4_reseau.R ou .py\n1 h 30\nFiche td chapitre 4\n\n\n13\nTP\nS14 Chapitre 5, sections 5.1 et 5.2 : prévoir un intervalle, plusieurs mois\nclair sombre animé (1re partie)\n1 h 30\n—\n\n\n14\nCours\nS15 Chapitre 5, sections 5.3 et 5.4, étude de cas 5.6\nbeamer_chapitre_5 (2e partie)\n1 h 30\nExercices du chapitre 5\n\n\n14\nTP\nS16 Atelier 5 : les importations à 1-6 mois, quantiles contre LSTM\nManuel, section 5.5 ; atelier5_quantiles.R ou .py\n1 h 30\nFiche td chapitre 5\n\n\n15\nCours\nS17 Présentation des projets (études de cas en binôme)\nLes travaux des étudiants\n1 h 30\nLe projet\n\n\n15\nTP\nRattrapage, questions sur les projets\n—\n1 h 30\n—\n\n\n\nLes numéros S1 à S17 sont ceux de la diapositive « L’organisation du cours » du Beamer d’introduction. Chaque chapitre du manuel prend trois séances : deux de cours (deux sections chacune, la seconde finit par l’étude de cas), puis une d’atelier, où l’on lance les scripts. Les ateliers et les études de cas se font en R ou en Python : les deux versions donnent les mêmes résultats."
   },
   {
-    "objectID": "deep_learning.html",
-    "href": "deep_learning.html",
-    "title": "Deep learning",
-    "section": "",
-    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
+    "objectID": "programme.html#les-séances-hors-module-quarto-et-mémoires",
+    "href": "programme.html#les-séances-hors-module-quarto-et-mémoires",
+    "title": "Programme du semestre",
+    "section": "Les séances hors module : Quarto et mémoires",
+    "text": "Les séances hors module : Quarto et mémoires\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 2\nÉcrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)\nclair sombre animé, étapes 47 à 61 ; manuel guide_rstudio.pdf, chapitres 9 à 13 ; projet modèle premier_projet/\n1 h 30\n\n\nSemaine 2 ou 3\nChoisir son thème de mémoire (les trois spécialités)\nclair sombre animé ; polycopié themes_memoires.pdf\n1 h 30\n\n\nSemaine 3 ou 4\nLe mémoire « projet d’entreprise » (Startup ou PME)\nclair sombre animé ; guide et gabarit\n1 h 30\n\n\n\nLa séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 15 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.\nLe dépôt des projets d’entreprise auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université) : la seconde séance doit la précéder."
   },
   {
-    "objectID": "deep_learning.html#le-manuel",
-    "href": "deep_learning.html#le-manuel",
-    "title": "Deep learning",
-    "section": "",
-    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
+    "objectID": "programme.html#lévaluation",
+    "href": "programme.html#lévaluation",
+    "title": "Programme du semestre",
+    "section": "L’évaluation",
+    "text": "L’évaluation\n\n\n\nPart\nCe qu’il faut faire\nSupport\n\n\n\n\nTravail à remettre (TD/TP, sur 10)\nune étude de cas en Quarto sur les chapitres 1 et 2, d’après un projet modèle\ntravail a remettre\n\n\nSéance de préparation (1 h 30 à 2 h)\ntout ce qu’il faut savoir faire, avant l’examen\nclair sombre\n\n\nExamen écrit (1 h 30)\ndes questions de cours, puis des calculs ; dix sujets types pour réviser, avec leurs corrigés, sur la page Évaluation\nexamen 1"
   },
   {
-    "objectID": "deep_learning.html#les-beamer",
-    "href": "deep_learning.html#les-beamer",
-    "title": "Deep learning",
-    "section": "Les Beamer",
-    "text": "Les Beamer\n\n\n\nIntroduction Séance 1.\n\n\nclair sombre animé\n\n\n\n\nChapitre 1 : Du logit au réseau de neurones\n\n\nclair sombre animé\n\n\n\n\nChapitre 2 : Prévoir une série : des modèles AR aux réseaux récurrents\n\n\nclair sombre animé\n\n\n\n\nChapitre 3 : Lire des textes : du sac de mots à l’attention\n\n\nclair sombre animé\n\n\n\n\nChapitre 4 : Apprendre sur un réseau : des voisins aux GNN\n\n\nclair sombre animé\n\n\n\n\nChapitre 5 : Prévoir des intervalles, expliquer les modèles, générer des scénarios\n\n\nclair sombre animé"
+    "objectID": "programme.html#les-supports-dappui",
+    "href": "programme.html#les-supports-dappui",
+    "title": "Programme du semestre",
+    "section": "Les supports d’appui",
+    "text": "Les supports d’appui\n\nCours R (01_langages/r/) : les étudiants du M2 FCI ont déjà suivi R. Le polycopié et les huit Beamer servent à la remise à niveau, en autonomie ; le chapitre 5 prépare la semaine 4, le chapitre 7 la semaine 5.\n« Relation fondamentale » (relation fondamentale) : le document de cadrage qui relie économétrie, apprentissage automatique et deep learning ; à lire pendant le chapitre 1.\nManuel (manuel v08) : la référence de chaque séance de cours ; ses annexes E et F reprennent les cours de Python et de R."
   },
   {
-    "objectID": "deep_learning.html#les-fiches-de-td",
-    "href": "deep_learning.html#les-fiches-de-td",
-    "title": "Deep learning",
-    "section": "Les fiches de TD",
-    "text": "Les fiches de TD\n\n\n\nFiche du chapitre 1\n\n\nfiche\n\n\n\n\nFiche du chapitre 2\n\n\nfiche\n\n\n\n\nFiche du chapitre 3\n\n\nfiche\n\n\n\n\nFiche du chapitre 4\n\n\nfiche\n\n\n\n\nFiche du chapitre 5\n\n\nfiche\n\n\n\nÉtape précédenteÉconométrieÉtape suivanteMémoires"
+    "objectID": "programme.html#les-volumes",
+    "href": "programme.html#les-volumes",
+    "title": "Programme du semestre",
+    "section": "Les volumes",
+    "text": "Les volumes\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nDeep learning (cours et ateliers)\n17\n25 h 30\n\n\nLangages et économétrie (TP)\n12\n18 h\n\n\nRattrapage\n1\n1 h 30\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
   },
   {
     "objectID": "enseignant.html",
@@ -91,46 +91,74 @@
     "text": "Comment ces supports sont faits\nChaque séance part d’une question économique, la calcule à la main, puis la programme en R et en Python. Les nombres des Beamer, du manuel et des présentations animées sont les mêmes partout, et viennent toujours des calculs."
   },
   {
-    "objectID": "programme.html",
-    "href": "programme.html",
-    "title": "Programme du semestre",
+    "objectID": "deep_learning.html",
+    "href": "deep_learning.html",
+    "title": "Deep learning",
     "section": "",
-    "text": "Le parcours du semestre, séance par séance : le support à projeter, sa durée, ce qu’il faut préparer. Il suit l’ordre du dossier : l’environnement, les langages, l’économétrie, le deep learning ; les mémoires se lancent en parallèle, dès les premières semaines.\nHypothèse de calendrier, à adapter à celui de la faculté. Quinze semaines, deux créneaux de 1 h 30 par semaine : un créneau de cours (deep learning) et un créneau de TP (langages et économétrie). Le TP de Python dure 2 h. La séance Quarto et les séances d’information sur les mémoires s’ajoutent hors module.\nLes Beamer existent en deux thèmes : on projette _clair.pdf (salle éclairée) ou _sombre.pdf."
+    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
   },
   {
-    "objectID": "programme.html#avant-la-première-séance-en-autonomie",
-    "href": "programme.html#avant-la-première-séance-en-autonomie",
-    "title": "Programme du semestre",
-    "section": "Avant la première séance (en autonomie)",
-    "text": "Avant la première séance (en autonomie)\n\n\n\nÀ faire\nSupport\nDurée\n\n\n\n\nInstaller Python 3.15.2 et VS Code, créer l’environnement .venv\nguide vscode\n1 h à 2 h\n\n\nou installer Python 3.12 et Spyder (voie conda)\nguide spyder\n1 h à 2 h\n\n\nInstaller R 4.6 et RStudio, créer son premier projet, relier RStudio au Python du cours\nguide rstudio, étapes 1 à 46\n1 h à 1 h 30"
+    "objectID": "deep_learning.html#le-manuel",
+    "href": "deep_learning.html#le-manuel",
+    "title": "Deep learning",
+    "section": "",
+    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
   },
   {
-    "objectID": "programme.html#les-quinze-semaines",
-    "href": "programme.html#les-quinze-semaines",
-    "title": "Programme du semestre",
-    "section": "Les quinze semaines",
-    "text": "Les quinze semaines\n\n\n\nSem.\nCréneau\nSéance\nSupport\nDurée\nÀ préparer\n\n\n\n\n1\nCours\nS1 Introduction au deep learning pour la finance et le commerce\nclair sombre animé\n1 h 30\nRien\n\n\n1\nTP\nInstallation vérifiée, premiers pas dans l’IDE\nclair sombre animé (ou Spyder) ; chapitres 1 de R et de Python (01_langages/*/ch1/)\n1 h 30\nLes guides, chez soi\n\n\n2\nCours\nS2 Chapitre 1, sections 1.1 et 1.2 : le neurone, le réseau multicouche\nclair sombre animé (1re partie)\n1 h 30\nManuel, annexe C (logit)\n\n\n2\nTP\nSéance-pont : du logit au réseau de neurones, en R\nclair sombre animé\n1 h 30\nLire « Relation fondamentale », chapitres 1 et 2\n\n\n3\nCours\nS3 Chapitre 1, sections 1.3 et 1.4, étude de cas 1.6\nbeamer_chapitre_1 (2e partie)\n1 h 30\nExercices de compréhension du chapitre 1\n\n\n3\nTP\nPython à partir de zéro\nclair sombre animé\n2 h\nPolycopié Python, chapitre 1\n\n\n4\nCours\nS4 Atelier 1 : crédit aux ménages, logit contre MLP\nManuel, section 1.5 ; manuel/scripts/atelier1_credit.R ou .py\n1 h 30\nFiche td chapitre 1\n\n\n4\nTP\nAnalyse des séries temporelles sous R\nclair sombre animé\n1 h\nCours R, chapitre 5 (ts)\n\n\n5\nCours\nS5 Chapitre 2, sections 2.1 et 2.2 : prévoir une série, le réseau récurrent\nclair sombre animé (1re partie)\n1 h 30\nSéries temporelles (semaine 4)\n\n\n5\nTP\nRégression, logit, AR(1) avec R de base\nclair sombre animé\n1 h 30\nCours R, chapitre 7\n\n\n6\nCours\nS6 Chapitre 2, sections 2.3 et 2.4, étude de cas 2.6\nbeamer_chapitre_2 (2e partie)\n1 h 30\nExercices du chapitre 2\n\n\n6\nTP\nPython, chapitre 2 : calculer, nommer, afficher\nclair sombre animé\n1 h 30\nPolycopié Python, chapitre 2\n\n\n7\nCours\nS7 Atelier 2 : activité portuaire, AR et ARX contre LSTM et GRU\nManuel, section 2.5 ; atelier2_series.R ou .py\n1 h 30\nFiche td chapitre 2\n\n\n7\nTP\nPython, chapitre 3 : listes, dictionnaires, boucles, fonctions\nclair sombre animé\n1 h 30\nPolycopié, chapitre 3\n\n\n8\nCours\nS8 Chapitre 3, sections 3.1 et 3.2 : du texte aux nombres, les plongements\nclair sombre animé (1re partie)\n1 h 30\n—\n\n\n8\nTP\nPython, chapitre 4 : NumPy, vecteurs et matrices\nclair sombre animé\n1 h 30\nPolycopié, chapitre 4\n\n\n9\nCours\nS9 Chapitre 3, sections 3.3 et 3.4, étude de cas 3.6\nbeamer_chapitre_3 (2e partie)\n1 h 30\nExercices du chapitre 3\n\n\n9\nTP\nPython, chapitre 5 : pandas, tableaux et séries temporelles\nclair sombre animé\n1 h 30\nPolycopié, chapitre 5\n\n\n10\nCours\nS10 Atelier 3 : le ton des dépêches, logit TF-IDF contre réseaux\nManuel, section 3.5 ; atelier3_texte.R ou .py\n1 h 30\nFiche td chapitre 3\n\n\n10\nTP\nPython, chapitre 6 : matplotlib\nclair sombre animé\n1 h 30\nPolycopié, chapitre 6\n\n\n11\nCours\nS11 Chapitre 4, sections 4.1 et 4.2 : un réseau en matrices, les voisins\nclair sombre animé (1re partie)\n1 h 30\n—\n\n\n11\nTP\nPython, chapitre 7 : statsmodels, la régression et l’AR(1)\nclair sombre animé\n1 h 30\nTP régression (semaine 5)\n\n\n12\nCours\nS12 Chapitre 4, sections 4.3 et 4.4, étude de cas 4.6\nbeamer_chapitre_4 (2e partie)\n1 h 30\nExercices du chapitre 4\n\n\n12\nTP\nPython, chapitre 8 : scikit-learn et PyTorch\nclair sombre animé\n1 h 30\nPolycopié, chapitre 8\n\n\n13\nCours\nS13 Atelier 4 : le défaut dans les réseaux interbancaires\nManuel, section 4.5 ; atelier4_reseau.R ou .py\n1 h 30\nFiche td chapitre 4\n\n\n13\nTP\nS14 Chapitre 5, sections 5.1 et 5.2 : prévoir un intervalle, plusieurs mois\nclair sombre animé (1re partie)\n1 h 30\n—\n\n\n14\nCours\nS15 Chapitre 5, sections 5.3 et 5.4, étude de cas 5.6\nbeamer_chapitre_5 (2e partie)\n1 h 30\nExercices du chapitre 5\n\n\n14\nTP\nS16 Atelier 5 : les importations à 1-6 mois, quantiles contre LSTM\nManuel, section 5.5 ; atelier5_quantiles.R ou .py\n1 h 30\nFiche td chapitre 5\n\n\n15\nCours\nS17 Présentation des projets (études de cas en binôme)\nLes travaux des étudiants\n1 h 30\nLe projet\n\n\n15\nTP\nRattrapage, questions sur les projets\n—\n1 h 30\n—\n\n\n\nLes numéros S1 à S17 sont ceux de la diapositive « L’organisation du cours » du Beamer d’introduction. Chaque chapitre du manuel prend trois séances : deux de cours (deux sections chacune, la seconde finit par l’étude de cas), puis une d’atelier, où l’on lance les scripts. Les ateliers et les études de cas se font en R ou en Python : les deux versions donnent les mêmes résultats."
+    "objectID": "deep_learning.html#les-beamer",
+    "href": "deep_learning.html#les-beamer",
+    "title": "Deep learning",
+    "section": "Les Beamer",
+    "text": "Les Beamer\n\n\n\nIntroduction Séance 1.\n\n\nclair sombre animé\n\n\n\n\nChapitre 1 : Du logit au réseau de neurones\n\n\nclair sombre animé\n\n\n\n\nChapitre 2 : Prévoir une série : des modèles AR aux réseaux récurrents\n\n\nclair sombre animé\n\n\n\n\nChapitre 3 : Lire des textes : du sac de mots à l’attention\n\n\nclair sombre animé\n\n\n\n\nChapitre 4 : Apprendre sur un réseau : des voisins aux GNN\n\n\nclair sombre animé\n\n\n\n\nChapitre 5 : Prévoir des intervalles, expliquer les modèles, générer des scénarios\n\n\nclair sombre animé"
   },
   {
-    "objectID": "programme.html#les-séances-hors-module-quarto-et-mémoires",
-    "href": "programme.html#les-séances-hors-module-quarto-et-mémoires",
-    "title": "Programme du semestre",
-    "section": "Les séances hors module : Quarto et mémoires",
-    "text": "Les séances hors module : Quarto et mémoires\n\n\n\nQuand\nSéance\nSupport\nDurée\n\n\n\n\nSemaine 2\nÉcrire avec Quarto : un rapport PDF et une présentation Beamer, avec R et Python (les trois spécialités)\nclair sombre animé, étapes 47 à 61 ; manuel guide_rstudio.pdf, chapitres 9 à 13 ; projet modèle premier_projet/\n1 h 30\n\n\nSemaine 2 ou 3\nChoisir son thème de mémoire (les trois spécialités)\nclair sombre animé ; polycopié themes_memoires.pdf\n1 h 30\n\n\nSemaine 3 ou 4\nLe mémoire « projet d’entreprise » (Startup ou PME)\nclair sombre animé ; guide et gabarit\n1 h 30\n\n\n\nLa séance Quarto vient tôt : les comptes rendus de TP, les projets de la semaine 15 et le mémoire s’écrivent ensuite en Quarto. Le guide RStudio est le même pour les Master 2 EQS, EA et FCI.\nLe dépôt des projets d’entreprise auprès de la cellule d’orientation se fait en octobre et novembre (date fixée par l’université) : la seconde séance doit la précéder."
+    "objectID": "deep_learning.html#les-fiches-de-td",
+    "href": "deep_learning.html#les-fiches-de-td",
+    "title": "Deep learning",
+    "section": "Les fiches de TD",
+    "text": "Les fiches de TD\n\n\n\nFiche du chapitre 1\n\n\nfiche\n\n\n\n\nFiche du chapitre 2\n\n\nfiche\n\n\n\n\nFiche du chapitre 3\n\n\nfiche\n\n\n\n\nFiche du chapitre 4\n\n\nfiche\n\n\n\n\nFiche du chapitre 5\n\n\nfiche\n\n\n\nÉtape précédenteÉconométrieÉtape suivanteMémoires"
   },
   {
-    "objectID": "programme.html#les-supports-dappui",
-    "href": "programme.html#les-supports-dappui",
-    "title": "Programme du semestre",
-    "section": "Les supports d’appui",
-    "text": "Les supports d’appui\n\nCours R (01_langages/r/) : les étudiants du M2 FCI ont déjà suivi R. Le polycopié et les huit Beamer servent à la remise à niveau, en autonomie ; le chapitre 5 prépare la semaine 4, le chapitre 7 la semaine 5.\n« Relation fondamentale » (relation fondamentale) : le document de cadrage qui relie économétrie, apprentissage automatique et deep learning ; à lire pendant le chapitre 1.\nManuel (manuel v08) : la référence de chaque séance de cours ; ses annexes E et F reprennent les cours de Python et de R."
+    "objectID": "memoires.html",
+    "href": "memoires.html",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
   },
   {
-    "objectID": "programme.html#les-volumes",
-    "href": "programme.html#les-volumes",
-    "title": "Programme du semestre",
-    "section": "Les volumes",
-    "text": "Les volumes\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nDeep learning (cours et ateliers)\n17\n25 h 30\n\n\nLangages et économétrie (TP)\n12\n18 h\n\n\nRattrapage\n1\n1 h 30\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
+    "objectID": "memoires.html#les-thèmes",
+    "href": "memoires.html#les-thèmes",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+  },
+  {
+    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
+    "href": "memoires.html#le-mémoire-projet-dentreprise",
+    "title": "Mémoires",
+    "section": "Le mémoire « projet d’entreprise »",
+    "text": "Le mémoire « projet d’entreprise »\n\n\n\nGuide du mémoire et catalogue des projets FCI Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.\n\n\nguide clair sombre animé\n\n\n\n\nGabarit Quarto du mémoire Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\n\n\ngabarit (.zip) exemple compilé\n\n\n\nÉtape précédenteDeep learning"
+  },
+  {
+    "objectID": "evaluation.html",
+    "href": "evaluation.html",
+    "title": "Évaluation",
+    "section": "",
+    "text": "Consignes, barème et liste des sujets Ce qu’il faut faire, comment c’est noté, les 29 sujets et leurs données.\n\n\nconsignes\n\n\n\n\nProjet modèle, version Python Le Brent : prévoir le rendement du mois prochain et repérer les mois agités. Le dossier se copie, puis on remplace les données et le texte.\n\n\nprojet modèle dossier Python (.zip)\n\n\n\n\nProjet modèle, version R Le même projet, le même plan, en R.\n\n\nprojet modèle dossier R (.zip)\n\n\n\n\nLes données des sujets Un fichier par sujet (date, valeur, échantillon) et le dictionnaire des sources.\n\n\ndonnées (.zip)"
+  },
+  {
+    "objectID": "evaluation.html#le-travail-à-remettre-note-de-tdtp-sur-10",
+    "href": "evaluation.html#le-travail-à-remettre-note-de-tdtp-sur-10",
+    "title": "Évaluation",
+    "section": "",
+    "text": "Consignes, barème et liste des sujets Ce qu’il faut faire, comment c’est noté, les 29 sujets et leurs données.\n\n\nconsignes\n\n\n\n\nProjet modèle, version Python Le Brent : prévoir le rendement du mois prochain et repérer les mois agités. Le dossier se copie, puis on remplace les données et le texte.\n\n\nprojet modèle dossier Python (.zip)\n\n\n\n\nProjet modèle, version R Le même projet, le même plan, en R.\n\n\nprojet modèle dossier R (.zip)\n\n\n\n\nLes données des sujets Un fichier par sujet (date, valeur, échantillon) et le dictionnaire des sources.\n\n\ndonnées (.zip)"
+  },
+  {
+    "objectID": "evaluation.html#lexamen-écrit-1-h-30",
+    "href": "evaluation.html#lexamen-écrit-1-h-30",
+    "title": "Évaluation",
+    "section": "L’examen écrit (1 h 30)",
+    "text": "L’examen écrit (1 h 30)\n\n\n\nLa séance de préparation : du neurone au réseau récurrent Tout ce qu’il faut savoir faire, en trois gestes : construire la formule, la calculer, la tracer.\n\n\nclair sombre\n\n\n\n\nSujet d’examen type n° 1 Cours : neurone et logit, entropie croisée, stationnarité, trois échantillons. Calculs : neurone, perte, seuil ; AR(1), autocorrélations.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 2 Cours : réseau multicouche, rôle de l’activation, AR(p), RMSE, MAE, MASE. Calculs : propagation avant, paramètres ; prévisions d’un AR(1).\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 3 Cours : descente de gradient, régularisation, réseau récurrent, gradients qui s’évanouissent. Calculs : descente, ridge ; réseau récurrent sur trois jours.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 4 Cours : seuil optimal, log-loss, Brier, AUC, LSTM, Koyck. Calculs : AUC, confusion, coût ; Koyck, demi-vie.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 5 Cours : rétropropagation, approximation universelle, GRU, Diebold-Mariano. Calculs : pertes, réseau ReLU ; test de Diebold-Mariano.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 6 Cours : activations, OU exclusif, fenêtre et horizon, validation chronologique. Calculs : exporter, OU exclusif ; réseau récurrent.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 7 Cours : standardisation, dropout et arrêt anticipé, lissage et demi-vie, bonne référence. Calculs : gradient d’un logit, pas ; cellule LSTM.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 8 Cours : viser la vraie probabilité, fuite de données, ARX et fenêtres, LSTM et GRU. Calculs : noter, décider ; mesures, paramètres.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 9 Cours : couche cachée, pénalité L2 et ridge, poids partagé, mémoire du LSTM. Calculs : rétropropagation ; rétropropagation dans le temps, Koyck.\n\n\nsujet corrigé\n\n\n\n\nSujet d’examen type n° 10 Cours : seuil de 50 %, calibration, rendements, portée du test DM. Calculs : MLP ou logit ; autocorrélation, Diebold-Mariano.\n\n\nsujet corrigé"
   },
   {
     "objectID": "econometrie.html",

@@ -200,3 +200,19 @@ ol.commencer li::marker { color: var(--or-texte); font-weight: 600; }
 /* Retour en haut de page */
 #quarto-back-to-top { background: var(--nuit); color: #FFFFFF; border: 1px solid var(--or); }
 body.quarto-dark #quarto-back-to-top { background: var(--or); color: #0B1F4B; }
+
+/* L'évaluation, sur l'accueil : trois entrées vers la page Évaluation */
+.evaluation-bande { margin: 2.6rem 0 0.4rem; }
+.evaluation-bande > p { color: var(--attenue); max-width: 46rem; }
+.evaluation-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--filet); }
+.evaluation-item { display: block; padding: 1.1rem 1.1rem 1.2rem 0; border-right: 1px solid var(--filet); color: var(--texte); text-decoration: none; }
+.evaluation-item + .evaluation-item { padding-left: 1.1rem; }
+.evaluation-item:last-child { border-right: none; }
+.evaluation-item .bi { display: block; font-size: 1.6rem; color: var(--or-texte); margin-bottom: 0.5rem; }
+.evaluation-item strong { display: block; font-size: 1.05rem; font-weight: 600; }
+.evaluation-item span { display: block; font-size: 0.93rem; color: var(--attenue); margin-top: 0.35rem; }
+.evaluation-item:hover strong { text-decoration: underline; text-decoration-color: var(--or); }
+@media (max-width: 991px) {
+  .evaluation-items { grid-template-columns: 1fr; }
+  .evaluation-item, .evaluation-item + .evaluation-item { border-right: none; border-bottom: 1px solid var(--filet); padding: 1rem 0; }
+}
