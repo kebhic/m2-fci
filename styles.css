@@ -216,3 +216,36 @@ body.quarto-dark #quarto-back-to-top { background: var(--or); color: #0B1F4B; }
   .evaluation-items { grid-template-columns: 1fr; }
   .evaluation-item, .evaluation-item + .evaluation-item { border-right: none; border-bottom: 1px solid var(--filet); padding: 1rem 0; }
 }
+
+/* ---------- Barre de navigation : chaque rubrique tient sur une ligne ---------- */
+.navbar .nav-link, .navbar .menu-text, .navbar-brand .navbar-title { white-space: nowrap; }
+.navbar .nav-link { display: inline-flex; align-items: center; gap: 0.3rem; }
+.navbar .nav-link .bi { line-height: 1; }
+.navbar-brand { flex-shrink: 0; }
+.navbar-brand .navbar-title { overflow: visible; text-overflow: clip; }
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navbar .navbar-nav .nav-link { padding-left: 0.45rem; padding-right: 0.45rem; font-size: 0.95rem; }
+}
+/* Menu replié (sous 1200 px) : une rubrique par ligne, alignées à gauche */
+@media (max-width: 1199.98px) {
+  .navbar-collapse .navbar-nav .nav-link { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .navbar .nav-link.active { box-shadow: inset 3px 0 0 var(--or); padding-left: 0.6rem; }
+}
+/* Tableaux larges (programme du semestre) : ils défilent dans leur cadre sur un petit écran */
+@media (max-width: 991.98px) {
+  main.content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+/* Pastilles d'un support : jamais coupées, jamais collées au texte */
+.support-liens a.puce { flex: 0 0 auto; }
+/* Page Évaluation : les documents sur une ligne, la présentation (clair, sombre, animé) sur la suivante */
+.support-liens .groupe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; width: 100%; }
+.support-liens .groupe p { display: contents; }
+.support-liens .groupe-titre { font-size: 0.82rem; color: var(--attenue); margin-right: 0.15rem; }
+.supports.empile .support { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+.supports.empile .support-liens { gap: 0.4rem; }
+@media (max-width: 480px) { .support-liens .groupe-titre { flex-basis: 100%; margin-bottom: -0.15rem; } }
+/* Menu replié : bouton, logo et réglages à gauche, recherche à droite (comme sur téléphone) */
+@media (max-width: 1199.98px) {
+  .navbar-brand-container { margin-left: 0.5rem !important; margin-right: 0 !important; }
+  .quarto-navbar-tools { margin-left: 0.4rem !important; margin-right: auto !important; }
+}
