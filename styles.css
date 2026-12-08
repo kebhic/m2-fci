@@ -224,7 +224,13 @@ body.quarto-dark #quarto-back-to-top { background: var(--or); color: #0B1F4B; }
 .navbar-brand { flex-shrink: 0; }
 .navbar-brand .navbar-title { overflow: visible; text-overflow: clip; }
 @media (min-width: 1200px) and (max-width: 1399.98px) {
-  .navbar .navbar-nav .nav-link { padding-left: 0.45rem; padding-right: 0.45rem; font-size: 0.95rem; }
+  .navbar .navbar-nav .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 0.93rem; }
+  .navbar-brand .navbar-title { font-size: 1.05rem; }
+  .navbar .quarto-navbar-tools { margin-left: 0.25rem; }
+}
+@media (min-width: 1200px) and (max-width: 1299.98px) {
+  .navbar .navbar-nav .nav-link { padding-left: 0.3rem; padding-right: 0.3rem; font-size: 0.89rem; }
+  .navbar .navbar-nav .nav-link .bi { display: none; }       /* icônes de « Manuel » et « L'enseignant » : le texte suffit */
 }
 /* Menu replié (sous 1200 px) : une rubrique par ligne, alignées à gauche */
 @media (max-width: 1199.98px) {
@@ -249,3 +255,21 @@ body.quarto-dark #quarto-back-to-top { background: var(--or); color: #0B1F4B; }
   .navbar-brand-container { margin-left: 0.5rem !important; margin-right: 0 !important; }
   .quarto-navbar-tools { margin-left: 0.4rem !important; margin-right: auto !important; }
 }
+
+/* ---------- Vidéos : le spot sur l'accueil, la page Vidéos ---------- */
+.video-cadre { margin: 0; border-radius: 12px; overflow: hidden; background: #071533; border: 1px solid var(--filet); box-shadow: 0 10px 28px rgba(7, 21, 51, 0.18); }
+.video-cadre video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #071533; }
+.video-cadre figcaption { padding: 0.55rem 0.9rem; font-size: 0.9rem; color: var(--attenue); background: var(--puce-fond); }
+.accueil-spot { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin: 0.6rem 0 2.6rem; }
+.accueil-spot-texte h2 { margin-top: 0; }
+.accueil-spot-texte p { color: var(--texte); }
+.videos-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin: 0.8rem 0 2rem; }
+.video-carte { display: flex; flex-direction: column; gap: 0.45rem; }
+.video-carte video, .video-bientot { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #071533; border: 1px solid var(--filet); }
+.video-bientot { display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: #AAB4C3; font-size: 0.95rem; }
+.video-carte h3 { font-size: 1.08rem; margin: 0.35rem 0 0; }
+.video-carte p { margin: 0; color: var(--attenue); font-size: 0.93rem; }
+.video-renvois { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.2rem; }
+.video-renvois > span { font-size: 0.82rem; color: var(--attenue); margin-right: 0.15rem; }
+@media (max-width: 991.98px) { .accueil-spot { grid-template-columns: 1fr; gap: 1rem; } }
+@media (max-width: 720px) { .videos-grille { grid-template-columns: 1fr; } }

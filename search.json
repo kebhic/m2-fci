@@ -14,6 +14,125 @@
     "text": "Préparer Visual Studio Code pour Python Installation, environnement virtuel, première utilisation.\n\n\nmanuel clair sombre animé\n\n\n\n\nPréparer l’environnement Python avec Spyder Miniforge, l’environnement conda du cours, Spyder.\n\n\nmanuel clair sombre animé\n\n\n\n\nPréparer l’environnement R avec RStudio Installer R et RStudio, projets et scripts, Python dans RStudio, puis Markdown et Quarto : un rapport PDF et une présentation Beamer.\n\n\nmanuel clair sombre animé projet modèle (.zip) sa présentation, animée\n\n\n\n\nSéance : Quarto pour les M2 FCI 1 h 30 dans RStudio : un premier document Quarto par l’exemple du logit, puis un rapport et une présentation.\n\n\nguide de révision clair sombre animé\n\n\n\nÉtape suivanteLangages"
   },
   {
+    "objectID": "videos.html",
+    "href": "videos.html",
+    "title": "Vidéos",
+    "section": "",
+    "text": "Chaque vidéo explique une méthode avec des figures, des calculs et des courbes qui se construisent sous vos yeux. Elle se termine toujours par les documents du site où la méthode est expliquée, avec la théorie, les exemples et le cas pratique."
+  },
+  {
+    "objectID": "videos.html#le-site-en-une-minute-et-demie",
+    "href": "videos.html#le-site-en-une-minute-et-demie",
+    "title": "Vidéos",
+    "section": "Le site en une minute et demie",
+    "text": "Le site en une minute et demie\nOù aller, sur quoi cliquer : la visite guidée du site."
+  },
+  {
+    "objectID": "videos.html#les-méthodes-du-cours",
+    "href": "videos.html#les-méthodes-du-cours",
+    "title": "Vidéos",
+    "section": "Les méthodes du cours",
+    "text": "Les méthodes du cours\n\n\n\n1. Le neurone et le logit\nPourquoi une courbe en S, ce que calcule un neurone, la probabilité qu'une entreprise exporte, l'entropie croisée.\nPour approfondir Manuel, section 1.1 Atelier 1.5 Sujets types 1, 6, 8\n\n\n\n2. Le réseau multicouche et la rétropropagation\nLe OU exclusif, une couche qui fabrique des variables, compter les paramètres, l'erreur qui remonte le réseau.\nPour approfondir Manuel, section 1.2 Manuel, section 1.3 Sujets types 2, 5, 9\n\n\n\n3. La descente de gradient et la régularisation\nUne itération calculée, le pas qui converge ou diverge, standardiser, la ridge, le dropout, l'arrêt anticipé.\nPour approfondir Manuel, section 1.3 Manuel, section 1.4 Sujets types 3, 7\n\n\n\n4. Décider : seuil, confusion, AUC\nLe seuil qui vient des coûts, la matrice de confusion, la log-loss et le Brier, l'AUC par les paires, la courbe ROC.\nPour approfondir Manuel, section 1.4 Étude de cas 1.6 Sujets types 4, 10\n\n\n\n5. Prévoir une série : l'AR et ses prévisions\nL'autocorrélation, l'AR(1) à un, deux, trois jours, le retour vers la moyenne, les fenêtres, la coupe dans le temps.\nPour approfondir Manuel, section 2.1 Atelier 2.5 Sujets types 1, 2\n\n\n\n6. Réseaux récurrents : RNN, LSTM, GRU\nL'état qui résume le passé, Koyck, des gradients qui s'évanouissent, les portes du LSTM et du GRU.\nPour approfondir Manuel, section 2.2 Manuel, section 2.3 Sujets types 3, 6, 7, 9\n\n\n\n7. Évaluer une prévision : RMSE, MASE, Diebold-Mariano\nTrois mesures d'erreur, la bonne référence, le test de Diebold et Mariano pas à pas, la validation chronologique.\nPour approfondir Manuel, section 2.4 Étude de cas 2.6 Sujets types 5, 8, 10\n\n\n\n8. Du projet modèle au rapport Quarto\nLe plan en cinq parties, le projet modèle du Brent, un fichier .qmd, le barème et le calendrier.\nPour approfondir Le travail à remettre Guides d'installation"
+  },
+  {
+    "objectID": "evaluation.html",
+    "href": "evaluation.html",
+    "title": "Évaluation",
+    "section": "",
+    "text": "Consignes, barème et liste des sujets Ce qu’il faut faire, comment c’est noté, les 29 sujets et leurs données. La présentation reprend tout, pas à pas.\n\n\n\nconsignes\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version Python Le Brent : prévoir le rendement du mois prochain et repérer les mois agités. Le dossier se copie, puis on remplace les données et le texte. La présentation suit le projet, du code aux résultats.\n\n\n\nprojet modèle dossier Python (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version R Le même projet, le même plan, en R, avec sa présentation.\n\n\n\nprojet modèle dossier R (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nLes données des sujets Un fichier par sujet (date, valeur, échantillon) et le dictionnaire des sources.\n\n\n\ndonnées (.zip)"
+  },
+  {
+    "objectID": "evaluation.html#le-travail-à-remettre-note-de-tdtp-sur-10",
+    "href": "evaluation.html#le-travail-à-remettre-note-de-tdtp-sur-10",
+    "title": "Évaluation",
+    "section": "",
+    "text": "Consignes, barème et liste des sujets Ce qu’il faut faire, comment c’est noté, les 29 sujets et leurs données. La présentation reprend tout, pas à pas.\n\n\n\nconsignes\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version Python Le Brent : prévoir le rendement du mois prochain et repérer les mois agités. Le dossier se copie, puis on remplace les données et le texte. La présentation suit le projet, du code aux résultats.\n\n\n\nprojet modèle dossier Python (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version R Le même projet, le même plan, en R, avec sa présentation.\n\n\n\nprojet modèle dossier R (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nLes données des sujets Un fichier par sujet (date, valeur, échantillon) et le dictionnaire des sources.\n\n\n\ndonnées (.zip)"
+  },
+  {
+    "objectID": "evaluation.html#lexamen-écrit-1-h-30",
+    "href": "evaluation.html#lexamen-écrit-1-h-30",
+    "title": "Évaluation",
+    "section": "L’examen écrit (1 h 30)",
+    "text": "L’examen écrit (1 h 30)\n\n\n\nLa séance de préparation : du neurone au réseau récurrent Tout ce qu’il faut savoir faire, en trois gestes : construire la formule, la calculer, la tracer.\n\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 1 Cours : neurone et logit, entropie croisée, stationnarité, trois échantillons. Calculs : neurone, perte, seuil ; AR(1), autocorrélations. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 2 Cours : réseau multicouche, rôle de l’activation, AR(p), RMSE, MAE, MASE. Calculs : propagation avant, paramètres ; prévisions d’un AR(1). La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 3 Cours : descente de gradient, régularisation, réseau récurrent, gradients qui s’évanouissent. Calculs : descente, ridge ; réseau récurrent sur trois jours. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 4 Cours : seuil optimal, log-loss, Brier, AUC, LSTM, Koyck. Calculs : AUC, confusion, coût ; Koyck, demi-vie. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 5 Cours : rétropropagation, approximation universelle, GRU, Diebold-Mariano. Calculs : pertes, réseau ReLU ; test de Diebold-Mariano. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 6 Cours : activations, OU exclusif, fenêtre et horizon, validation chronologique. Calculs : exporter, OU exclusif ; réseau récurrent. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 7 Cours : standardisation, dropout et arrêt anticipé, lissage et demi-vie, bonne référence. Calculs : gradient d’un logit, pas ; cellule LSTM. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 8 Cours : viser la vraie probabilité, fuite de données, ARX et fenêtres, LSTM et GRU. Calculs : noter, décider ; mesures, paramètres. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 9 Cours : couche cachée, pénalité L2 et ridge, poids partagé, mémoire du LSTM. Calculs : rétropropagation ; rétropropagation dans le temps, Koyck. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 10 Cours : seuil de 50 %, calibration, rendements, portée du test DM. Calculs : MLP ou logit ; autocorrélation, Diebold-Mariano. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé"
+  },
+  {
+    "objectID": "memoires.html",
+    "href": "memoires.html",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+  },
+  {
+    "objectID": "memoires.html#les-thèmes",
+    "href": "memoires.html#les-thèmes",
+    "title": "Mémoires",
+    "section": "",
+    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
+  },
+  {
+    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
+    "href": "memoires.html#le-mémoire-projet-dentreprise",
+    "title": "Mémoires",
+    "section": "Le mémoire « projet d’entreprise »",
+    "text": "Le mémoire « projet d’entreprise »\n\n\n\nGuide du mémoire et catalogue des projets FCI Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.\n\n\nguide clair sombre animé\n\n\n\n\nGabarit Quarto du mémoire Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\n\n\ngabarit (.zip) exemple compilé\n\n\n\nÉtape précédenteDeep learning"
+  },
+  {
+    "objectID": "deep_learning.html",
+    "href": "deep_learning.html",
+    "title": "Deep learning",
+    "section": "",
+    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
+  },
+  {
+    "objectID": "deep_learning.html#le-manuel",
+    "href": "deep_learning.html#le-manuel",
+    "title": "Deep learning",
+    "section": "",
+    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
+  },
+  {
+    "objectID": "deep_learning.html#les-beamer",
+    "href": "deep_learning.html#les-beamer",
+    "title": "Deep learning",
+    "section": "Les Beamer",
+    "text": "Les Beamer\n\n\n\nIntroduction Séance 1.\n\n\nclair sombre animé\n\n\n\n\nChapitre 1 : Du logit au réseau de neurones\n\n\nclair sombre animé\n\n\n\n\nChapitre 2 : Prévoir une série : des modèles AR aux réseaux récurrents\n\n\nclair sombre animé\n\n\n\n\nChapitre 3 : Lire des textes : du sac de mots à l’attention\n\n\nclair sombre animé\n\n\n\n\nChapitre 4 : Apprendre sur un réseau : des voisins aux GNN\n\n\nclair sombre animé\n\n\n\n\nChapitre 5 : Prévoir des intervalles, expliquer les modèles, générer des scénarios\n\n\nclair sombre animé"
+  },
+  {
+    "objectID": "deep_learning.html#les-fiches-de-td",
+    "href": "deep_learning.html#les-fiches-de-td",
+    "title": "Deep learning",
+    "section": "Les fiches de TD",
+    "text": "Les fiches de TD\n\n\n\nFiche du chapitre 1\n\n\nfiche\n\n\n\n\nFiche du chapitre 2\n\n\nfiche\n\n\n\n\nFiche du chapitre 3\n\n\nfiche\n\n\n\n\nFiche du chapitre 4\n\n\nfiche\n\n\n\n\nFiche du chapitre 5\n\n\nfiche\n\n\n\nÉtape précédenteÉconométrieÉtape suivanteMémoires"
+  },
+  {
+    "objectID": "enseignant.html",
+    "href": "enseignant.html",
+    "title": "L’enseignant",
+    "section": "",
+    "text": "Hicham Kebieche\n    Enseignant-chercheur en économie quantitative, Université Abderrahmane Mira de Béjaïa (FSECSG)."
+  },
+  {
+    "objectID": "enseignant.html#ce-que-jenseigne",
+    "href": "enseignant.html#ce-que-jenseigne",
+    "title": "L’enseignant",
+    "section": "Ce que j’enseigne",
+    "text": "Ce que j’enseigne\nEn licence et en master : la programmation avec R et Python, l’économétrie, la statistique et la science des données. Pour le Master 2 Finance et Commerce International, ce site réunit le cours de deep learning, les langages, l’économétrie et l’encadrement des mémoires."
+  },
+  {
+    "objectID": "enseignant.html#mes-recherches",
+    "href": "enseignant.html#mes-recherches",
+    "title": "L’enseignant",
+    "section": "Mes recherches",
+    "text": "Mes recherches\nL’économétrie, les méthodes du Big Data et la macroéconomie appliquée, avec un accent sur l’économie algérienne. J’encadre aussi des mémoires de master, de recherche ou de projet d’entreprise : voir la page Mémoires."
+  },
+  {
+    "objectID": "enseignant.html#comment-ces-supports-sont-faits",
+    "href": "enseignant.html#comment-ces-supports-sont-faits",
+    "title": "L’enseignant",
+    "section": "Comment ces supports sont faits",
+    "text": "Comment ces supports sont faits\nChaque séance part d’une question économique, la calcule à la main, puis la programme en R et en Python. Les nombres des Beamer, du manuel et des présentations animées sont les mêmes partout, et viennent toujours des calculs."
+  },
+  {
     "objectID": "programme.html",
     "href": "programme.html",
     "title": "Programme du semestre",
@@ -61,104 +180,6 @@
     "title": "Programme du semestre",
     "section": "Les volumes",
     "text": "Les volumes\n\n\n\nBloc\nSéances\nHeures\n\n\n\n\nDeep learning (cours et ateliers)\n17\n25 h 30\n\n\nLangages et économétrie (TP)\n12\n18 h\n\n\nRattrapage\n1\n1 h 30\n\n\nQuarto et mémoires (hors module)\n3\n4 h 30"
-  },
-  {
-    "objectID": "enseignant.html",
-    "href": "enseignant.html",
-    "title": "L’enseignant",
-    "section": "",
-    "text": "Hicham Kebieche\n    Enseignant-chercheur en économie quantitative, Université Abderrahmane Mira de Béjaïa (FSECSG)."
-  },
-  {
-    "objectID": "enseignant.html#ce-que-jenseigne",
-    "href": "enseignant.html#ce-que-jenseigne",
-    "title": "L’enseignant",
-    "section": "Ce que j’enseigne",
-    "text": "Ce que j’enseigne\nEn licence et en master : la programmation avec R et Python, l’économétrie, la statistique et la science des données. Pour le Master 2 Finance et Commerce International, ce site réunit le cours de deep learning, les langages, l’économétrie et l’encadrement des mémoires."
-  },
-  {
-    "objectID": "enseignant.html#mes-recherches",
-    "href": "enseignant.html#mes-recherches",
-    "title": "L’enseignant",
-    "section": "Mes recherches",
-    "text": "Mes recherches\nL’économétrie, les méthodes du Big Data et la macroéconomie appliquée, avec un accent sur l’économie algérienne. J’encadre aussi des mémoires de master, de recherche ou de projet d’entreprise : voir la page Mémoires."
-  },
-  {
-    "objectID": "enseignant.html#comment-ces-supports-sont-faits",
-    "href": "enseignant.html#comment-ces-supports-sont-faits",
-    "title": "L’enseignant",
-    "section": "Comment ces supports sont faits",
-    "text": "Comment ces supports sont faits\nChaque séance part d’une question économique, la calcule à la main, puis la programme en R et en Python. Les nombres des Beamer, du manuel et des présentations animées sont les mêmes partout, et viennent toujours des calculs."
-  },
-  {
-    "objectID": "deep_learning.html",
-    "href": "deep_learning.html",
-    "title": "Deep learning",
-    "section": "",
-    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
-  },
-  {
-    "objectID": "deep_learning.html#le-manuel",
-    "href": "deep_learning.html#le-manuel",
-    "title": "Deep learning",
-    "section": "",
-    "text": "Manuel de deep learning À lire en ligne, ou en PDF.\n\n\nen ligne PDF"
-  },
-  {
-    "objectID": "deep_learning.html#les-beamer",
-    "href": "deep_learning.html#les-beamer",
-    "title": "Deep learning",
-    "section": "Les Beamer",
-    "text": "Les Beamer\n\n\n\nIntroduction Séance 1.\n\n\nclair sombre animé\n\n\n\n\nChapitre 1 : Du logit au réseau de neurones\n\n\nclair sombre animé\n\n\n\n\nChapitre 2 : Prévoir une série : des modèles AR aux réseaux récurrents\n\n\nclair sombre animé\n\n\n\n\nChapitre 3 : Lire des textes : du sac de mots à l’attention\n\n\nclair sombre animé\n\n\n\n\nChapitre 4 : Apprendre sur un réseau : des voisins aux GNN\n\n\nclair sombre animé\n\n\n\n\nChapitre 5 : Prévoir des intervalles, expliquer les modèles, générer des scénarios\n\n\nclair sombre animé"
-  },
-  {
-    "objectID": "deep_learning.html#les-fiches-de-td",
-    "href": "deep_learning.html#les-fiches-de-td",
-    "title": "Deep learning",
-    "section": "Les fiches de TD",
-    "text": "Les fiches de TD\n\n\n\nFiche du chapitre 1\n\n\nfiche\n\n\n\n\nFiche du chapitre 2\n\n\nfiche\n\n\n\n\nFiche du chapitre 3\n\n\nfiche\n\n\n\n\nFiche du chapitre 4\n\n\nfiche\n\n\n\n\nFiche du chapitre 5\n\n\nfiche\n\n\n\nÉtape précédenteÉconométrieÉtape suivanteMémoires"
-  },
-  {
-    "objectID": "memoires.html",
-    "href": "memoires.html",
-    "title": "Mémoires",
-    "section": "",
-    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
-  },
-  {
-    "objectID": "memoires.html#les-thèmes",
-    "href": "memoires.html#les-thèmes",
-    "title": "Mémoires",
-    "section": "",
-    "text": "Thèmes de mémoire 24 thèmes adossés aux modules, les projets d’entreprise, la première liste.\n\n\npolycopié clair sombre animé"
-  },
-  {
-    "objectID": "memoires.html#le-mémoire-projet-dentreprise",
-    "href": "memoires.html#le-mémoire-projet-dentreprise",
-    "title": "Mémoires",
-    "section": "Le mémoire « projet d’entreprise »",
-    "text": "Le mémoire « projet d’entreprise »\n\n\n\nGuide du mémoire et catalogue des projets FCI Cadre, parcours, annexe en six axes, BMC, prototype, notation, calendrier.\n\n\nguide clair sombre animé\n\n\n\n\nGabarit Quarto du mémoire Dossier autonome à copier : page de garde, partie théorique, annexe, plan financier calculé en R.\n\n\ngabarit (.zip) exemple compilé\n\n\n\nÉtape précédenteDeep learning"
-  },
-  {
-    "objectID": "evaluation.html",
-    "href": "evaluation.html",
-    "title": "Évaluation",
-    "section": "",
-    "text": "Consignes, barème et liste des sujets Ce qu’il faut faire, comment c’est noté, les 29 sujets et leurs données. La présentation reprend tout, pas à pas.\n\n\n\nconsignes\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version Python Le Brent : prévoir le rendement du mois prochain et repérer les mois agités. Le dossier se copie, puis on remplace les données et le texte. La présentation suit le projet, du code aux résultats.\n\n\n\nprojet modèle dossier Python (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version R Le même projet, le même plan, en R, avec sa présentation.\n\n\n\nprojet modèle dossier R (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nLes données des sujets Un fichier par sujet (date, valeur, échantillon) et le dictionnaire des sources.\n\n\n\ndonnées (.zip)"
-  },
-  {
-    "objectID": "evaluation.html#le-travail-à-remettre-note-de-tdtp-sur-10",
-    "href": "evaluation.html#le-travail-à-remettre-note-de-tdtp-sur-10",
-    "title": "Évaluation",
-    "section": "",
-    "text": "Consignes, barème et liste des sujets Ce qu’il faut faire, comment c’est noté, les 29 sujets et leurs données. La présentation reprend tout, pas à pas.\n\n\n\nconsignes\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version Python Le Brent : prévoir le rendement du mois prochain et repérer les mois agités. Le dossier se copie, puis on remplace les données et le texte. La présentation suit le projet, du code aux résultats.\n\n\n\nprojet modèle dossier Python (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nProjet modèle, version R Le même projet, le même plan, en R, avec sa présentation.\n\n\n\nprojet modèle dossier R (.zip)\n\n\nprésentation clair sombre animé\n\n\n\n\n\nLes données des sujets Un fichier par sujet (date, valeur, échantillon) et le dictionnaire des sources.\n\n\n\ndonnées (.zip)"
-  },
-  {
-    "objectID": "evaluation.html#lexamen-écrit-1-h-30",
-    "href": "evaluation.html#lexamen-écrit-1-h-30",
-    "title": "Évaluation",
-    "section": "L’examen écrit (1 h 30)",
-    "text": "L’examen écrit (1 h 30)\n\n\n\nLa séance de préparation : du neurone au réseau récurrent Tout ce qu’il faut savoir faire, en trois gestes : construire la formule, la calculer, la tracer.\n\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 1 Cours : neurone et logit, entropie croisée, stationnarité, trois échantillons. Calculs : neurone, perte, seuil ; AR(1), autocorrélations. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 2 Cours : réseau multicouche, rôle de l’activation, AR(p), RMSE, MAE, MASE. Calculs : propagation avant, paramètres ; prévisions d’un AR(1). La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 3 Cours : descente de gradient, régularisation, réseau récurrent, gradients qui s’évanouissent. Calculs : descente, ridge ; réseau récurrent sur trois jours. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 4 Cours : seuil optimal, log-loss, Brier, AUC, LSTM, Koyck. Calculs : AUC, confusion, coût ; Koyck, demi-vie. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 5 Cours : rétropropagation, approximation universelle, GRU, Diebold-Mariano. Calculs : pertes, réseau ReLU ; test de Diebold-Mariano. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 6 Cours : activations, OU exclusif, fenêtre et horizon, validation chronologique. Calculs : exporter, OU exclusif ; réseau récurrent. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 7 Cours : standardisation, dropout et arrêt anticipé, lissage et demi-vie, bonne référence. Calculs : gradient d’un logit, pas ; cellule LSTM. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 8 Cours : viser la vraie probabilité, fuite de données, ARX et fenêtres, LSTM et GRU. Calculs : noter, décider ; mesures, paramètres. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 9 Cours : couche cachée, pénalité L2 et ridge, poids partagé, mémoire du LSTM. Calculs : rétropropagation ; rétropropagation dans le temps, Koyck. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé\n\n\n\n\n\nSujet d’examen type n° 10 Cours : seuil de 50 %, calibration, rendements, portée du test DM. Calculs : MLP ou logit ; autocorrélation, Diebold-Mariano. La présentation va de l’énoncé au corrigé, pas à pas.\n\n\n\nsujet corrigé\n\n\nprésentation clair sombre animé"
   },
   {
     "objectID": "econometrie.html",

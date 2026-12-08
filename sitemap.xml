@@ -2,38 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kebhic.github.io/m2-fci/environnement.html</loc>
-    <lastmod>2026-12-07T20:56:04.361Z</lastmod>
+    <lastmod>2026-12-08T02:41:01.119Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/m2-fci/index.html</loc>
-    <lastmod>2026-12-06T11:26:03.782Z</lastmod>
+    <lastmod>2026-12-07T21:43:46.400Z</lastmod>
   </url>
   <url>
-    <loc>https://kebhic.github.io/m2-fci/programme.html</loc>
-    <lastmod>2026-12-07T20:56:04.591Z</lastmod>
+    <loc>https://kebhic.github.io/m2-fci/videos.html</loc>
+    <lastmod>2026-12-08T02:41:12.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/m2-fci/evaluation.html</loc>
+    <lastmod>2026-12-08T02:41:01.121Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/m2-fci/memoires.html</loc>
+    <lastmod>2026-12-08T02:41:01.121Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/m2-fci/deep_learning.html</loc>
+    <lastmod>2026-12-08T02:41:01.121Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/m2-fci/enseignant.html</loc>
     <lastmod>2026-11-29T00:29:18.734Z</lastmod>
   </url>
   <url>
-    <loc>https://kebhic.github.io/m2-fci/deep_learning.html</loc>
-    <lastmod>2026-12-07T20:56:04.361Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/m2-fci/memoires.html</loc>
-    <lastmod>2026-12-07T20:56:04.362Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/m2-fci/evaluation.html</loc>
-    <lastmod>2026-12-07T20:56:04.362Z</lastmod>
+    <loc>https://kebhic.github.io/m2-fci/programme.html</loc>
+    <lastmod>2026-12-08T02:41:02.404Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/m2-fci/econometrie.html</loc>
-    <lastmod>2026-12-07T20:56:04.361Z</lastmod>
+    <lastmod>2026-12-08T02:41:01.120Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/m2-fci/langages.html</loc>
-    <lastmod>2026-12-07T20:56:04.361Z</lastmod>
+    <lastmod>2026-12-08T02:41:01.120Z</lastmod>
   </url>
 </urlset>
